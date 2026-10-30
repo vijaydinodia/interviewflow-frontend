@@ -22,6 +22,7 @@ import DsaProfileTab from "@/components/DsaProfileTab/page";
 import ReportBugTab from "@/components/ReportBugTab/page";
 import LoginSessionsTab from "@/components/LoginSessionsTab/page";
 import CandidateJobsTab from "./_components/CandidateJobsTab";
+import ComplaintManagerTab from "@/components/ComplaintManagerTab/page";
 import { api } from "@/api";
 
 /**
@@ -301,6 +302,7 @@ const SIDEBAR_ITEMS = [
   { id: "resume-review",label: "Resume Review",         icon: FileText,        badge: null },
   { id: "analytics",    label: "Analytics",             icon: BarChart2,       badge: null },
   { id: "requests",     label: "History & Sessions",    icon: History,         badge: "requestCount" },
+  { id: "complaints",   label: "Help & Complaints",     icon: MessageSquare,   badge: null },
   { id: "readiness",    label: "Profile Settings",      icon: Settings,        badge: "pct" },
 ];
 
@@ -2698,6 +2700,9 @@ export default function CandidateDashboard() {
 
               {/* ══════════════ TAB 9: LOGIN SESSIONS & SECURITY ══════════════ */}
               {activeTab === "sessions" && <LoginSessionsTab user={user} isAdmin={false} />}
+
+              {/* ══════════════ TAB 10: AI COMPLAINT RESOLVER & SUPPORT ══════════════ */}
+              {activeTab === "complaints" && <ComplaintManagerTab user={user} isAdmin={false} />}
             </>
           )}
         </main>

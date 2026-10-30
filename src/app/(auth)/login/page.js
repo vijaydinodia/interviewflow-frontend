@@ -9,6 +9,7 @@ import AuthLayout from "../_components/AuthLayout";
 import GuestRoute from "@/components/GuestRoute/page";
 import { useTheme } from "@/custom_hook/UseTheme";
 import { api } from "@/api";
+import LinkedInButton from "@/components/LinkedInButton";
 
 const initialData = {
   email: "",
@@ -286,6 +287,21 @@ export default function LoginPage() {
         >
           {isLoading ? "Signing In..." : "Sign In"}
         </button>
+
+        {/* Social Login Divider */}
+        <div className="relative my-4">
+          <div className="absolute inset-0 flex items-center">
+            <div className={`w-full border-t ${isDark ? "border-white/10" : "border-slate-200"}`} />
+          </div>
+          <div className="relative flex justify-center text-[11px] uppercase">
+            <span className={`px-2.5 font-bold tracking-wider ${isDark ? "bg-[#0B151E] text-slate-400" : "bg-white text-slate-500"}`}>
+              or continue with
+            </span>
+          </div>
+        </div>
+
+        {/* LinkedIn OAuth Sign In */}
+        <LinkedInButton role="candidate" label="Sign in with LinkedIn" />
 
         <p className="text-center text-xs text-slate-400 pt-2">
           Don't have an account?{" "}

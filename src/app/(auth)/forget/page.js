@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Lock, Mail, KeyRound, Eye, EyeOff, CheckCircle2, ArrowLeft, AlertCircle, RefreshCw } from "lucide-react";
 import AuthLayout from "../_components/AuthLayout";
@@ -13,6 +13,14 @@ export default function ForgotPasswordPage() {
 
   const [step, setStep] = useState("email");
   const [email, setEmail] = useState("");
+  const emailInputRef = useRef(null);
+
+  // Focus email input safely on client-side after mount to prevent SSR hydration mismatch
+  useEffect(() => {
+    if (step === "email" && emailInputRef.current) {
+      emailInputRef.current.focus();
+    }
+  }, [step]);
   const [otpDigits, setOtpDigits] = useState(["", "", "", "", "", ""]);
   const [newPassword, setNewPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -269,13 +277,15 @@ export default function ForgotPasswordPage() {
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
                 <input
+                  ref={emailInputRef}
                   id="forgot-email"
                   type="email"
                   value={email}
                   onChange={(e) => { setEmail(e.target.value); setError(""); }}
                   placeholder="name@company.com"
                   className={inputCls}
-                  autoFocus
+                  autoComplete="email"
+                  suppressHydrationWarning
                 />
               </div>
             </div>
@@ -350,7 +360,7 @@ export default function ForgotPasswordPage() {
                         : "bg-white border-slate-200 text-slate-900 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20"
                     } ${digit ? (isDark ? "border-cyan-400/50 bg-cyan-500/10" : "border-indigo-400 bg-indigo-50") : ""}`}
                     style={{ height: "52px" }}
-                    autoFocus={index === 0}
+                    suppressHydrationWarning
                   />
                 ))}
               </div>
@@ -423,7 +433,8 @@ export default function ForgotPasswordPage() {
                   onChange={(e) => { setNewPassword(e.target.value); setError(""); }}
                   placeholder="Min. 6 characters"
                   className={inputCls + " pr-10"}
-                  autoFocus
+                  autoComplete="new-password"
+                  suppressHydrationWarning
                 />
                 <button
                   type="button"

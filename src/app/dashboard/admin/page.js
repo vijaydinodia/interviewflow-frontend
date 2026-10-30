@@ -8,13 +8,14 @@ import {
   FileText, Code2, Check, ShieldCheck, RefreshCw, Upload, Image as ImageIcon,
   ExternalLink, Bug, Copy, ArrowUpRight, TrendingUp, Users, Award,
   ChevronRight, ChevronLeft, Shield, Layers, HelpCircle, Eye, EyeOff, Share2,
-  Menu, PlusCircle, UserCheck, Settings
+  Menu, PlusCircle, UserCheck, Settings, MessageSquare
 } from "lucide-react";
 import { useTheme } from "@/custom_hook/UseTheme";
 import ProtectedRoute from "@/components/ProtectedRoute/page";
 import DashboardHeader from "../_components/DashboardHeader";
 import ReportBugTab from "@/components/ReportBugTab/page";
 import LoginSessionsTab from "@/components/LoginSessionsTab/page";
+import ComplaintManagerTab from "@/components/ComplaintManagerTab/page";
 import CompanyQuestionBankTab from "./_components/CompanyQuestionBankTab";
 import CompanyCandidateSubmissionsTab from "./_components/CompanyCandidateSubmissionsTab";
 import CompanyJobsTab from "./_components/CompanyJobsTab";
@@ -249,6 +250,7 @@ export default function AdminDashboard() {
     {
       group: "System & Support",
       items: [
+        { id: "complaints", label: "Complaints & AI", icon: MessageSquare, count: null, description: "Customer Support & AI Copilot" },
         { id: "bugs", label: "Report Bug", icon: Bug, count: null, description: "Submit feedback & issues" },
         { id: "sessions", label: "Login Sessions", icon: ShieldCheck, count: null, description: "Security & devices" },
       ]
@@ -996,6 +998,13 @@ export default function AdminDashboard() {
                 {activeTab === "assessments" && (
                   <div className="animate-in fade-in duration-200">
                     <CompanyCandidateSubmissionsTab user={user} isDark={isDark} />
+                  </div>
+                )}
+
+                {/* ── COMPLAINTS TAB ── */}
+                {activeTab === "complaints" && (
+                  <div className="animate-in fade-in duration-200">
+                    <ComplaintManagerTab user={user} isAdmin={true} />
                   </div>
                 )}
 

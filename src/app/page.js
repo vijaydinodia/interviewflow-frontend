@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Header from "@/components/Header/page";
 import Footer from "@/components/Footer/page";
+import LandingChatbot from "@/components/LandingChatbot/page";
 import { useTheme } from "@/custom_hook/UseTheme";
 import {
   Sparkles, ArrowRight, Video as VideoIcon, ShieldCheck, Code2, Play, Users,
@@ -575,6 +576,7 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
       </main>
 
       <Footer />
+      <LandingChatbot />
     </div>
   );
 }

@@ -9,7 +9,7 @@ import {
   ExternalLink, Globe, MapPin, Mail, Phone, Calendar, Code2,
   Award, Clock, FileText, CheckCircle, Tag, Sparkles, Layers, User,
   ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight,
-  ArrowUpDown, ArrowUp, ArrowDown, Bug, Activity, LayoutDashboard
+  ArrowUpDown, ArrowUp, ArrowDown, Bug, Activity, LayoutDashboard, MessageSquare
 } from "lucide-react";
 import { useTheme } from "@/custom_hook/UseTheme";
 import ProtectedRoute from "@/components/ProtectedRoute/page";
@@ -19,6 +19,7 @@ import ReportBugTab from "@/components/ReportBugTab/page";
 import LoginSessionsTab from "@/components/LoginSessionsTab/page";
 import QuestionManagerTab from "@/components/QuestionManagerTab/page";
 import SystemMonitoringTab from "@/components/SystemMonitoringTab/page";
+import ComplaintManagerTab from "@/components/ComplaintManagerTab/page";
 import { api } from "@/api";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
@@ -29,6 +30,7 @@ const SIDEBAR_TABS = [
   { id: "interviewers", label: "Interviewers",   icon: UserCog },
   { id: "candidates",   label: "Candidates",     icon: Briefcase },
   { id: "questions",    label: "Questions",      icon: Code2 },
+  { id: "complaints",   label: "Complaint Resolver", icon: MessageSquare },
   { id: "bugs",         label: "Bug Reports",    icon: Bug },
   { id: "sessions",     label: "Login Sessions", icon: ShieldAlert },
   { id: "monitoring",   label: "System Monitoring", icon: Activity },
@@ -612,6 +614,8 @@ export default function SuperAdminDashboard() {
               onRefresh={() => fetchAllData(token)}
               loading={loading}
             />
+          ) : activeSection === "complaints" ? (
+            <ComplaintManagerTab user={user} isAdmin={true} isSuperAdmin={true} />
           ) : activeSection === "bugs" ? (
             <ReportBugTab user={user} isAdmin={true} />
           ) : activeSection === "sessions" ? (
