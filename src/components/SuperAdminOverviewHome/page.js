@@ -5,7 +5,7 @@ import {
   Building2, UserCog, Briefcase, Code2, Bug, ShieldAlert, Activity,
   Users, ShieldCheck, Clock, CheckCircle2, XCircle, ChevronRight,
   TrendingUp, Zap, Database, Server, Cpu, Video, Send, Eye,
-  AlertTriangle, ArrowUpRight, Check, RefreshCw
+  AlertTriangle, ArrowUpRight, Check, RefreshCw, Bot, Sparkles
 } from "lucide-react";
 import { useTheme } from "@/custom_hook/UseTheme";
 
@@ -135,6 +135,30 @@ export default function SuperAdminOverviewHome({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* AI Interview Operations Card (New) */}
+          <div
+            onClick={() => onNavigateSection("ai-interviews")}
+            className={`p-5 rounded-2xl border ${cardBg} hover:border-indigo-400/50 cursor-pointer transition-all hover:scale-[1.01] space-y-3 group shadow-xl relative overflow-hidden bg-gradient-to-tr from-indigo-950/20 via-transparent to-purple-950/20`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-3 h-3 text-amber-400" />
+                AI Interview Hub
+              </span>
+              <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 group-hover:bg-indigo-500 group-hover:text-white transition-colors">
+                <Bot className="h-4 w-4" />
+              </div>
+            </div>
+            <div className="flex items-baseline justify-between">
+              <p className="text-3xl font-black text-white">Vijay Dinodia</p>
+              <span className="text-xs text-emerald-400 font-bold">Live AI Engine</span>
+            </div>
+            <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-white/5">
+              <span>CV-Based Technical Audits</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-slate-500 group-hover:text-indigo-400 transition-colors" />
+            </div>
+          </div>
+
           {/* Companies Card */}
           <div
             onClick={() => onNavigateSection("companies")}

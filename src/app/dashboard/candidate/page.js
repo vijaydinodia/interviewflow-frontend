@@ -23,6 +23,8 @@ import ReportBugTab from "@/components/ReportBugTab/page";
 import LoginSessionsTab from "@/components/LoginSessionsTab/page";
 import CandidateJobsTab from "./_components/CandidateJobsTab";
 import ComplaintManagerTab from "@/components/ComplaintManagerTab/page";
+import AIInterviewerTab from "@/components/AIInterviewerTab/page";
+import ResumeAnalyzerCore from "@/components/ResumeAnalyzer/ResumeAnalyzerCore";
 import { api } from "@/api";
 
 /**
@@ -295,6 +297,7 @@ const MENTORSHIP_TRACKS = [
 const SIDEBAR_ITEMS = [
   { id: "home",         label: "Dashboard",             icon: LayoutDashboard, badge: null },
   { id: "interviewers", label: "1:1 Mock Interview",    icon: Users,           badge: "matchCount" },
+  { id: "ai-interview", label: "AI Interviewer",        icon: Bot,             badge: "AI" },
   { id: "flowcode",     label: "Coding Practice",       icon: Terminal,        badge: null },
   { id: "problems",     label: "Problems",              icon: CheckSquare,     badge: null },
   { id: "connections",  label: "Company Invites",       icon: Building2,       badge: "connections" },
@@ -1147,8 +1150,8 @@ export default function CandidateDashboard() {
                     </p>
                   </div>
 
-                  {/* 3 Top Action Cards */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {/* 4 Top Action Cards */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
                     {/* Card 1: 1:1 Live Mock Interviews (Dark Premium Card) */}
                     <div className="rounded-3xl p-6 bg-gradient-to-br from-[#0C1E3A] via-[#0E274A] to-[#123363] border border-cyan-500/40 text-white shadow-xl flex flex-col justify-between relative overflow-hidden group hover:border-cyan-400 transition-all">
                       <div className="space-y-4">
@@ -1249,6 +1252,43 @@ export default function CandidateDashboard() {
                           className="px-5 py-2.5 rounded-full border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 font-extrabold text-xs flex items-center gap-1.5 transition-all hover:scale-105"
                         >
                           <span>View Invites ({connectionsCount})</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Card 4: AI Technical Mock Interviewer (Powered by SambaNova) */}
+                    <div className="rounded-3xl p-6 bg-gradient-to-br from-[#1A0B2E] via-[#2A104E] to-[#3B156B] border border-purple-500/40 text-white shadow-xl flex flex-col justify-between relative overflow-hidden group hover:border-purple-400 transition-all">
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <span className="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-purple-500/20 text-purple-300 border border-purple-400/40 backdrop-blur-sm">
+                            AI POWERED (SAMBANOVA)
+                          </span>
+                        </div>
+
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="max-w-[180px] sm:max-w-[200px]">
+                            <h3 className="text-lg font-black text-white leading-tight">
+                              AI Technical<br />Interviewer
+                            </h3>
+                            <p className="text-xs text-purple-200 mt-2 leading-relaxed">
+                              Adaptive questions, instant feedback, and detailed Bar Raiser report.
+                            </p>
+                          </div>
+                          <div className="shrink-0 -mr-1">
+                            <div className="w-14 h-14 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300">
+                              <Bot className="w-8 h-8" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="pt-4">
+                        <button
+                          onClick={() => setActiveTab("ai-interview")}
+                          className="px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-300 hover:to-pink-300 text-black font-black text-xs shadow-lg shadow-purple-500/20 flex items-center gap-1.5 transition-all hover:scale-105"
+                        >
+                          <span>Start AI Interview</span>
                           <ArrowRight className="h-3.5 w-3.5" />
                         </button>
                       </div>
@@ -2424,6 +2464,13 @@ export default function CandidateDashboard() {
                 </div>
               )}
 
+              {/* ══════════════ TAB: RESUME REVIEW & ATS SCORE ══════════════ */}
+              {activeTab === "resume-review" && (
+                <div className="space-y-6">
+                  <ResumeAnalyzerCore user={user} isDark={isDark} />
+                </div>
+              )}
+
               {/* ══════════════ TAB 5: PROFILE & READINESS ══════════════ */}
               {activeTab === "readiness" && (
                 <div className="space-y-6">
@@ -2602,6 +2649,15 @@ export default function CandidateDashboard() {
                     roomCode={activeSession?.roomCode || null}
                   />
                 </div>
+              )}
+
+              {/* ══════════════ TAB: AI TECHNICAL INTERVIEWER (SAMBANOVA) ══════════════ */}
+              {activeTab === "ai-interview" && (
+                <AIInterviewerTab
+                  user={user}
+                  isDark={isDark}
+                  onNavigateTab={setActiveTab}
+                />
               )}
 
               {/* Tab: Companies Connected With You */}

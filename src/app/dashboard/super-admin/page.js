@@ -9,7 +9,7 @@ import {
   ExternalLink, Globe, MapPin, Mail, Phone, Calendar, Code2,
   Award, Clock, FileText, CheckCircle, Tag, Sparkles, Layers, User,
   ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight,
-  ArrowUpDown, ArrowUp, ArrowDown, Bug, Activity, LayoutDashboard, MessageSquare
+  ArrowUpDown, ArrowUp, ArrowDown, Bug, Activity, LayoutDashboard, MessageSquare, Bot
 } from "lucide-react";
 import { useTheme } from "@/custom_hook/UseTheme";
 import ProtectedRoute from "@/components/ProtectedRoute/page";
@@ -20,20 +20,22 @@ import LoginSessionsTab from "@/components/LoginSessionsTab/page";
 import QuestionManagerTab from "@/components/QuestionManagerTab/page";
 import SystemMonitoringTab from "@/components/SystemMonitoringTab/page";
 import ComplaintManagerTab from "@/components/ComplaintManagerTab/page";
+import AIInterviewsManagerTab from "@/components/AIInterviewsManagerTab/page";
 import { api } from "@/api";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 const SIDEBAR_TABS = [
-  { id: "overview",     label: "Overview Home",  icon: LayoutDashboard },
-  { id: "companies",    label: "Companies",      icon: Building2 },
-  { id: "interviewers", label: "Interviewers",   icon: UserCog },
-  { id: "candidates",   label: "Candidates",     icon: Briefcase },
-  { id: "questions",    label: "Questions",      icon: Code2 },
-  { id: "complaints",   label: "Complaint Resolver", icon: MessageSquare },
-  { id: "bugs",         label: "Bug Reports",    icon: Bug },
-  { id: "sessions",     label: "Login Sessions", icon: ShieldAlert },
-  { id: "monitoring",   label: "System Monitoring", icon: Activity },
+  { id: "overview",       label: "Overview Home",    icon: LayoutDashboard },
+  { id: "ai-interviews",  label: "AI Interview Hub", icon: Bot, badge: "New" },
+  { id: "companies",      label: "Companies",        icon: Building2 },
+  { id: "interviewers",   label: "Interviewers",     icon: UserCog },
+  { id: "candidates",     label: "Candidates",       icon: Briefcase },
+  { id: "questions",      label: "Questions",        icon: Code2 },
+  { id: "complaints",     label: "Complaint Resolver", icon: MessageSquare },
+  { id: "bugs",           label: "Bug Reports",      icon: Bug },
+  { id: "sessions",       label: "Login Sessions",   icon: ShieldAlert },
+  { id: "monitoring",     label: "System Monitoring", icon: Activity },
 ];
 
 export default function SuperAdminDashboard() {
@@ -504,6 +506,7 @@ export default function SuperAdminDashboard() {
               const Icon  = tab.icon;
               const count =
                 tab.id === "overview"     ? "All" :
+                tab.id === "ai-interviews"? "AI" :
                 tab.id === "companies"    ? companies.length :
                 tab.id === "interviewers" ? interviewers.length :
                 tab.id === "candidates"   ? candidates.length :
@@ -614,6 +617,8 @@ export default function SuperAdminDashboard() {
               onRefresh={() => fetchAllData(token)}
               loading={loading}
             />
+          ) : activeSection === "ai-interviews" ? (
+            <AIInterviewsManagerTab user={user} isSuperAdmin={true} />
           ) : activeSection === "complaints" ? (
             <ComplaintManagerTab user={user} isAdmin={true} isSuperAdmin={true} />
           ) : activeSection === "bugs" ? (
