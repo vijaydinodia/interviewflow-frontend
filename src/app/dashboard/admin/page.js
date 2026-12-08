@@ -263,204 +263,139 @@ export default function AdminDashboard() {
 
   return (
     <ProtectedRoute allowedRoles={["admin", "company"]}>
-      <div className={`min-h-screen transition-colors ${isDark ? "bg-[#0B151E] text-slate-100" : "bg-slate-50 text-slate-900"}`}>
-        <DashboardHeader title="Company Workspace" roleBadge="Company Admin" />
-
-        {/* Toast Alert */}
-        {toast && (
-          <div className={`fixed top-5 right-5 z-[100] flex items-center gap-3 px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold border backdrop-blur-md animate-in slide-in-from-top-3 duration-200 ${
-            toast.type === "success"
-              ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300"
-              : "bg-red-500/20 border-red-400/40 text-red-300"
-          }`}>
-            {toast.type === "success" ? <Check className="h-4 w-4 shrink-0" /> : <AlertCircle className="h-4 w-4 shrink-0" />}
-            <span>{toast.message}</span>
-          </div>
+      <div className={`flex h-screen overflow-hidden ${isDark ? "bg-[#04080F] text-white" : "bg-slate-50 text-slate-900"}`}>
+        {/* Mobile Overlay Backdrop */}
+        {mobileSidebarOpen && (
+          <div
+            onClick={() => setMobileSidebarOpen(false)}
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden transition-opacity"
+          />
         )}
 
-        {/* ═══════════════════════════════════════════════════════════
-            MAIN WRAPPER: SIDEBAR + CONTENT
-           ═══════════════════════════════════════════════════════════ */}
-        <div className="flex min-h-[calc(100vh-4.5rem)] relative">
-
-          {/* Mobile Overlay Backdrop */}
-          {mobileSidebarOpen && (
-            <div
+        {/* Sidebar */}
+        <aside className={`${sidebarOpen ? "w-64" : "w-16"} fixed lg:sticky top-0 z-50 lg:z-auto h-screen flex flex-col justify-between transition-all duration-300 border-r shrink-0 overflow-hidden ${
+          isDark ? "bg-[#080E18] border-white/8 text-white" : "bg-white border-slate-200 text-slate-900"
+        } ${
+          mobileSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+        }`}>
+          {/* Logo & Header */}
+          <div className="flex items-center justify-between h-14 px-4 border-b border-inherit flex-shrink-0">
+            <div className="flex items-center gap-2.5 overflow-hidden">
+              <div className="h-8 w-8 flex-shrink-0 rounded-xl bg-gradient-to-tr from-sky-400 via-cyan-400 to-teal-400 flex items-center justify-center font-black text-xs text-[#0B151E]">iF</div>
+              {sidebarOpen && <span className="font-extrabold text-sm tracking-tight whitespace-nowrap">Interview<span className="text-cyan-400">Flow</span></span>}
+            </div>
+            <button
               onClick={() => setMobileSidebarOpen(false)}
-              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden transition-opacity"
-            />
-          )}
+              className="p-1 rounded-lg hover:bg-white/10 text-slate-400 lg:hidden"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
 
-          {/* ─────────────────────────────────────────────────────────
-              SIDEBAR NAVIGATION
-             ───────────────────────────────────────────────────────── */}
-          <aside className={`fixed lg:sticky top-0 lg:top-[4.5rem] z-50 lg:z-10 h-screen lg:h-[calc(100vh-4.5rem)] flex flex-col justify-between transition-all duration-300 border-r shrink-0 ${
-            isDark ? "bg-[#080E18] border-white/10" : "bg-white border-slate-200"
-          } ${
-            sidebarOpen ? "w-64" : "w-20"
-          } ${
-            mobileSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
-          }`}>
-
-            {/* Sidebar Top / Brand Card */}
-            <div className="p-4 space-y-4">
-              
-              {/* Header row inside sidebar */}
-              <div className="flex items-center justify-between">
-                {sidebarOpen ? (
-                  <div className="flex items-center gap-2.5 overflow-hidden">
-                    <div className="h-9 w-9 rounded-xl p-0.5 bg-gradient-to-tr from-cyan-400 to-teal-400 shrink-0 flex items-center justify-center">
-                      {profile.logoUrl ? (
-                        <img src={profile.logoUrl} alt={displayName} className="h-full w-full rounded-[10px] object-cover" />
-                      ) : (
-                        <div className="h-full w-full rounded-[10px] bg-[#0B151E] flex items-center justify-center font-black text-sm text-cyan-400">
-                          {initial}
-                        </div>
-                      )}
-                    </div>
-                    <div className="truncate">
-                      <h2 className="text-xs font-black truncate">{displayName}</h2>
-                      <span className={`text-[10px] font-bold ${isVerified ? "text-emerald-400" : "text-amber-400"}`}>
-                        {isVerified ? "✓ Verified Partner" : "⏳ Review Pending"}
-                      </span>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="h-9 w-9 mx-auto rounded-xl p-0.5 bg-gradient-to-tr from-cyan-400 to-teal-400 flex items-center justify-center">
-                    {profile.logoUrl ? (
-                      <img src={profile.logoUrl} alt={displayName} className="h-full w-full rounded-[10px] object-cover" />
-                    ) : (
-                      <div className="h-full w-full rounded-[10px] bg-[#0B151E] flex items-center justify-center font-black text-sm text-cyan-400">
-                        {initial}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Desktop Collapse / Mobile Close */}
-                <div className="flex items-center gap-1">
-                  <button
-                    onClick={() => setMobileSidebarOpen(false)}
-                    className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 lg:hidden"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                  <button
-                    onClick={() => setSidebarOpen(!sidebarOpen)}
-                    title={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
-                    className="hidden lg:flex p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
-                  >
-                    {sidebarOpen ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
-                  </button>
+          {/* Profile Strength / Brand preview */}
+          {sidebarOpen && (
+            <div className="px-3 pt-3">
+              <div
+                onClick={() => { setActiveTab("profile"); setMobileSidebarOpen(false); }}
+                className={`p-2.5 rounded-xl border cursor-pointer transition-all hover:border-cyan-400/40 ${isDark ? "bg-[#0B151E]/90 border-white/5" : "bg-slate-50 border-slate-100"}`}
+              >
+                <div className="flex items-center justify-between text-[11px] font-bold">
+                  <span className="text-slate-400">Profile Strength</span>
+                  <span className="text-cyan-400 font-extrabold">{pct}%</span>
+                </div>
+                <div className="mt-1.5 w-full h-1.5 rounded-full bg-slate-700/30 overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all duration-500 ${
+                      pct === 100 ? "bg-emerald-400" : pct >= 50 ? "bg-cyan-400" : "bg-amber-400"
+                    }`}
+                    style={{ width: `${pct}%` }}
+                  />
                 </div>
               </div>
-
-              {/* Sidebar Profile Progress Ring */}
-              {sidebarOpen && (
-                <div
-                  onClick={() => { setActiveTab("profile"); setMobileSidebarOpen(false); }}
-                  className={`p-3 rounded-2xl border cursor-pointer transition-all hover:border-cyan-400/40 ${innerBg}`}
-                >
-                  <div className="flex items-center justify-between text-[11px] font-bold">
-                    <span className="text-slate-400">Profile Strength</span>
-                    <span className="text-cyan-400 font-extrabold">{pct}%</span>
-                  </div>
-                  <div className="mt-2 w-full h-1.5 rounded-full bg-slate-700/30 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full transition-all duration-500 ${
-                        pct === 100 ? "bg-emerald-400" : pct >= 50 ? "bg-cyan-400" : "bg-amber-400"
-                      }`}
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Navigation Items */}
-              <nav className="space-y-4 pt-1">
-                {sidebarNavItems.map((group) => (
-                  <div key={group.group} className="space-y-1">
-                    {sidebarOpen && (
-                      <p className="px-3 text-[10px] font-black uppercase tracking-wider text-slate-500">
-                        {group.group}
-                      </p>
-                    )}
-                    {group.items.map((tab) => {
-                      const Icon = tab.icon;
-                      const isActive = activeTab === tab.id;
-                      return (
-                        <button
-                          key={tab.id}
-                          onClick={() => {
-                            setActiveTab(tab.id);
-                            setMobileSidebarOpen(false);
-                          }}
-                          title={!sidebarOpen ? tab.label : undefined}
-                          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all relative ${
-                            isActive
-                              ? "bg-gradient-to-r from-cyan-400 to-teal-400 text-black shadow-md font-extrabold"
-                              : isDark
-                              ? "text-slate-300 hover:text-white hover:bg-white/5"
-                              : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-                          } ${!sidebarOpen ? "justify-center" : ""}`}
-                        >
-                          <Icon className={`h-4 w-4 shrink-0 ${isActive ? "text-black" : "text-cyan-400"}`} />
-                          
-                          {sidebarOpen && (
-                            <>
-                              <span className="truncate flex-1 text-left">{tab.label}</span>
-                              {tab.count !== null && tab.count > 0 && (
-                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                                  isActive
-                                    ? "bg-black/20 text-black"
-                                    : isDark
-                                    ? "bg-white/10 text-slate-300"
-                                    : "bg-slate-200 text-slate-700"
-                                }`}>
-                                  {tab.count}
-                                </span>
-                              )}
-                            </>
-                          )}
-
-                          {!sidebarOpen && tab.count !== null && tab.count > 0 && (
-                            <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-cyan-400 ring-2 ring-[#080E18]" />
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                ))}
-              </nav>
-
             </div>
+          )}
 
-            {/* Sidebar Bottom CTA */}
-            <div className="p-3 border-t border-white/10 space-y-2">
-              {sidebarOpen ? (
-                <button
-                  onClick={() => { setActiveTab("jobs"); setMobileSidebarOpen(false); }}
-                  className="w-full py-2 px-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 text-cyan-400 font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-95"
-                >
-                  <Briefcase className="h-3.5 w-3.5" /> Post Job Opening
-                </button>
-              ) : (
-                <button
-                  onClick={() => { setActiveTab("jobs"); setMobileSidebarOpen(false); }}
-                  title="Post Job Opening"
-                  className="w-full py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 text-cyan-400 flex items-center justify-center"
-                >
-                  <Briefcase className="h-4 w-4" />
-                </button>
-              )}
+          {/* Nav Items */}
+          <nav className="flex-1 py-3 px-2 space-y-3 overflow-y-auto min-h-0">
+            {sidebarNavItems.map((group) => (
+              <div key={group.group} className="space-y-1">
+                {sidebarOpen && (
+                  <p className="px-2 text-[10px] font-black uppercase tracking-wider text-slate-500">
+                    {group.group}
+                  </p>
+                )}
+                {group.items.map((tab) => {
+                  const Icon = tab.icon;
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => {
+                        setActiveTab(tab.id);
+                        setMobileSidebarOpen(false);
+                      }}
+                      title={!sidebarOpen ? tab.label : undefined}
+                      className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl transition-all text-xs font-medium cursor-pointer ${
+                        isActive
+                          ? isDark ? "bg-cyan-500/15 text-cyan-300 border border-cyan-500/20 font-bold" : "bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold"
+                          : isDark ? "text-slate-400 hover:bg-white/5 hover:text-slate-200 border border-transparent" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent"
+                      } ${!sidebarOpen ? "justify-center !px-0" : ""}`}
+                    >
+                      <Icon className={`h-4 w-4 shrink-0 ${isActive ? (isDark ? "text-cyan-300" : "text-indigo-600") : "text-slate-400"}`} />
+                      {sidebarOpen && <span className="truncate flex-1 text-left">{tab.label}</span>}
+                      {sidebarOpen && tab.count !== null && tab.count > 0 && (
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+                          isActive
+                            ? "bg-cyan-400/20 text-cyan-300"
+                            : isDark ? "bg-white/10 text-slate-300" : "bg-slate-200 text-slate-700"
+                        }`}>
+                          {tab.count}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </nav>
+
+          {/* Bottom toggle + CTA */}
+          <div className={`p-3 border-t space-y-2 flex-shrink-0 ${isDark ? "border-white/8" : "border-slate-200"}`}>
+            {sidebarOpen && (
+              <button
+                onClick={() => { setActiveTab("jobs"); setMobileSidebarOpen(false); }}
+                className="w-full py-2 px-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 text-cyan-400 font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-95"
+              >
+                <Briefcase className="h-3.5 w-3.5" /> Post Job Opening
+              </button>
+            )}
+            <button
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              className={`w-full hidden lg:flex items-center justify-center h-9 rounded-xl border text-xs font-bold transition-all ${
+                isDark ? "border-white/10 bg-white/5 text-slate-400 hover:text-white" : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+              }`}
+            >
+              {sidebarOpen ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+            </button>
+          </div>
+        </aside>
+
+        <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+          <DashboardHeader title="Company Workspace" roleBadge="Company Admin" />
+
+          {/* Toast Alert */}
+          {toast && (
+            <div className={`fixed top-5 right-5 z-[100] flex items-center gap-3 px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold border backdrop-blur-md animate-in slide-in-from-top-3 duration-200 ${
+              toast.type === "success"
+                ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300"
+                : "bg-red-500/20 border-red-400/40 text-red-300"
+            }`}>
+              {toast.type === "success" ? <Check className="h-4 w-4 shrink-0" /> : <AlertCircle className="h-4 w-4 shrink-0" />}
+              <span>{toast.message}</span>
             </div>
+          )}
 
-          </aside>
-
-          {/* ─────────────────────────────────────────────────────────
-              MAIN CONTENT PANE
-             ───────────────────────────────────────────────────────── */}
-          <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full space-y-6">
+          <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full space-y-6">
 
             {/* Top Bar for Mobile Toggle & Breadcrumb */}
             <div className="flex items-center justify-between gap-4 pb-2 border-b border-white/10 lg:border-none">

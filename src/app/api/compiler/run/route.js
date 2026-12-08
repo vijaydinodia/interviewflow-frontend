@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
  * Supported languages — fixed whitelist mapped to Judge0 CE language IDs.
  * Free public instance: https://ce.judge0.com (no API key needed)
  */
+
 const SUPPORTED_LANGUAGES = {
   63:  { name: "JavaScript (Node.js 12)" },
   71:  { name: "Python 3"                },

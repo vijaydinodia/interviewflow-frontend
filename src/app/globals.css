@@ -1,18 +1,112 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────────
+   DESIGN SYSTEM TOKENS (InterviewFlow Design Tokens)
+   ───────────────────────────────────────────────────────────── */
+
 :root {
-  --background: #0B151E;
-  --foreground: #ffffff;
+  --background: #04080F;
+  --foreground: #F1F5F9;
+
+  /* Theme Color Tokens */
+  --color-bg-base: #04080F;
+  --color-bg-elevated: #080E18;
+  --color-bg-overlay: #0B151E;
+  --color-bg-subtle: #111827;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-muted: rgba(255, 255, 255, 0.04);
+
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #475569;
+
+  --color-accent-primary: #00bcd4;
+  --color-accent-secondary: #a855f7;
+
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 25px rgba(0, 188, 212, 0.25);
+
+  /* Border Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
 }
 
 html[data-theme="dark"] {
-  --background: #0B151E;
-  --foreground: #ffffff;
+  --background: #04080F;
+  --foreground: #F1F5F9;
+
+  --color-bg-base: #04080F;
+  --color-bg-elevated: #080E18;
+  --color-bg-overlay: #0B151E;
+  --color-bg-subtle: #111827;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-muted: rgba(255, 255, 255, 0.04);
+
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #475569;
+
+  --color-accent-primary: #00bcd4;
+  --color-accent-secondary: #a855f7;
+
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 25px rgba(0, 188, 212, 0.25);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
 }
 
 html[data-theme="light"] {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+
+  --color-bg-base: #F8FAFC;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-overlay: #F1F5F9;
+  --color-bg-subtle: #E2E8F0;
+
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-muted: rgba(0, 0, 0, 0.04);
+
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748B;
+
+  --color-accent-primary: #0284c7;
+  --color-accent-secondary: #7c3aed;
+
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 0 25px rgba(2, 132, 199, 0.2);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
 }
 
 @theme inline {
@@ -26,6 +120,131 @@ body {
   color: var(--foreground);
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   DESIGN SYSTEM UTILITIES
+   ───────────────────────────────────────────────────────────── */
+
+.if-card {
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.if-card:hover {
+  border-color: rgba(0, 188, 212, 0.3);
+}
+
+.if-btn-primary {
+  background: linear-gradient(135deg, #00bcd4 0%, #06b6d4 100%);
+  color: #04080F;
+  font-weight: 700;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-glow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.if-btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(0, 188, 212, 0.4);
+}
+
+.if-btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  font-weight: 600;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-lg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.if-btn-ghost:hover {
+  background: var(--color-bg-overlay);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.if-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(0, 188, 212, 0.1);
+  border: 1px solid rgba(0, 188, 212, 0.25);
+  color: var(--color-accent-primary);
+}
+
+.if-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(0, 188, 212, 0.08);
+  border: 1px solid rgba(0, 188, 212, 0.2);
+  color: var(--color-accent-primary);
+}
+
+.if-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ANIMATIONS & KEYFRAMES
+   ───────────────────────────────────────────────────────────── */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -58,11 +277,15 @@ html[data-theme="light"] footer {
 }
 
 /* Background containers (matching exact and opacity class selectors) */
+html[data-theme="light"] .bg-\[\#04080F\],
+html[data-theme="light"] [class*="bg-[#04080F]"],
 html[data-theme="light"] .bg-\[\#0B151E\],
 html[data-theme="light"] [class*="bg-[#0B151E]"] {
   background-color: #F8FAFC !important;
 }
 
+html[data-theme="light"] .bg-\[\#080E18\],
+html[data-theme="light"] [class*="bg-[#080E18]"],
 html[data-theme="light"] .bg-\[\#111C28\],
 html[data-theme="light"] [class*="bg-[#111C28]"] {
   background-color: #FFFFFF !important;
@@ -88,7 +311,8 @@ html[data-theme="light"] .bg-white\/5:hover {
   background-color: #E2E8F0 !important;
 }
 
-html[data-theme="light"] .border-cyan-500\/25 {
+html[data-theme="light"] .border-cyan-500\/25,
+html[data-theme="light"] .border-cyan-500\/30 {
   border-color: #CBD5E1 !important;
 }
 
@@ -159,11 +383,11 @@ html[data-theme="light"] .bg-\[\#0B151E\]\/90 span {
 
 /* ── Marquee Side Fade Overlays ─────────────────────────────── */
 .marquee-fade-left {
-  background: linear-gradient(to right, #0B151E 0%, transparent 100%);
+  background: linear-gradient(to right, #04080F 0%, transparent 100%);
 }
 
 .marquee-fade-right {
-  background: linear-gradient(to left, #0B151E 0%, transparent 100%);
+  background: linear-gradient(to left, #04080F 0%, transparent 100%);
 }
 
 html[data-theme="light"] .marquee-fade-left {
@@ -175,11 +399,11 @@ html[data-theme="light"] .marquee-fade-right {
 }
 
 .marquee-fade-box-left {
-  background: linear-gradient(to right, #0E1B27 0%, transparent 100%);
+  background: linear-gradient(to right, #080E18 0%, transparent 100%);
 }
 
 .marquee-fade-box-right {
-  background: linear-gradient(to left, #0E1B27 0%, transparent 100%);
+  background: linear-gradient(to left, #080E18 0%, transparent 100%);
 }
 
 html[data-theme="light"] .marquee-fade-box-left {
@@ -365,4 +589,3 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-

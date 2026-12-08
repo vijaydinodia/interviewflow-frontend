@@ -458,50 +458,18 @@ export default function SuperAdminDashboard() {
 
   return (
     <ProtectedRoute allowedRoles={["superadmin"]}>
-      <div className={`h-screen flex flex-col ${pageBg} transition-colors overflow-hidden`}>
-      <DashboardHeader title="Super Admin Dashboard" roleBadge="Super Admin" />
-
-      {/* ── Toast ── */}
-      {toast && (
-        <div className={`fixed top-5 right-5 z-[100] flex items-center gap-3 px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold border ${
-          toast.type === "success"
-            ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300"
-            : "bg-red-500/20 border-red-400/40 text-red-300"
+      <div className={`flex h-screen overflow-hidden ${isDark ? "bg-[#04080F] text-white" : "bg-slate-50 text-slate-900"}`}>
+        {/* Sidebar */}
+        <aside className={`${sidebarOpen ? "w-56" : "w-16"} hidden lg:flex flex-col flex-shrink-0 h-screen sticky top-0 border-r transition-all duration-300 overflow-hidden ${
+          isDark ? "bg-[#080E18] border-white/8" : "bg-white border-slate-200"
         }`}>
-          {toast.type === "success" ? <Check className="h-4 w-4" /> : <AlertCircle className="h-4 w-4" />}
-          {toast.message}
-        </div>
-      )}
-
-      <div className="flex flex-1 overflow-hidden relative min-h-0">
-
-        {/* ══════════════════ SIDEBAR ══════════════════ */}
-        <aside className={`h-full flex-shrink-0 flex flex-col border-r transition-all duration-300 ${sideBg} ${sidebarOpen ? "w-64" : "w-18 sm:w-20"} hidden md:flex overflow-hidden`}>
-
-          {/* Sidebar Top */}
-          <div className={`flex-shrink-0 flex items-center justify-between px-4 py-4 border-b ${isDark ? "border-white/10" : "border-slate-200"}`}>
-            {sidebarOpen && (
-              <div className="flex items-center gap-2">
-                <div className="h-7 w-7 rounded-xl bg-gradient-to-tr from-amber-400 to-orange-400 flex items-center justify-center font-black text-xs text-black">
-                  SA
-                </div>
-                <span className="font-extrabold text-xs uppercase tracking-wider text-amber-400">
-                  Governance
-                </span>
-              </div>
-            )}
-            <button
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className={`p-1.5 rounded-xl border text-slate-400 hover:text-white transition-colors ${
-                isDark ? "border-white/10 hover:bg-white/5" : "border-slate-200 hover:bg-slate-100"
-              } ${!sidebarOpen ? "mx-auto" : ""}`}
-            >
-              {sidebarOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
+          {/* Logo */}
+          <div className="flex items-center gap-2.5 h-14 px-4 border-b border-inherit flex-shrink-0">
+            <div className="h-8 w-8 flex-shrink-0 rounded-xl bg-gradient-to-tr from-sky-400 via-cyan-400 to-teal-400 flex items-center justify-center font-black text-xs text-[#0B151E]">iF</div>
+            {sidebarOpen && <span className="font-extrabold text-sm tracking-tight whitespace-nowrap">Interview<span className="text-cyan-400">Flow</span></span>}
           </div>
-
-          {/* Nav Tabs */}
-          <nav className="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto min-h-0">
+          {/* Nav Items */}
+          <nav className="flex-1 py-3 space-y-0.5 overflow-y-auto">
             {SIDEBAR_TABS.map((tab) => {
               const Icon  = tab.icon;
               const count =
@@ -525,52 +493,51 @@ export default function SuperAdminDashboard() {
                     setFilterTab("all");
                     setSearchTerm("");
                   }}
-                  className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-xs font-bold transition-all ${
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 mx-auto rounded-xl transition-all text-sm font-medium ${
                     active
-                      ? "bg-gradient-to-r from-amber-400 to-orange-400 text-black font-black shadow-lg shadow-amber-400/20"
-                      : isDark
-                      ? "text-slate-400 hover:bg-white/5 hover:text-slate-100"
-                      : "text-slate-600 hover:bg-slate-100"
-                  } ${!sidebarOpen ? "justify-center px-2" : ""}`}
-                >
-                  <Icon className={`h-4.5 w-4.5 shrink-0 ${active ? "text-black" : "text-amber-400"}`} />
+                      ? isDark ? "bg-cyan-500/15 text-cyan-300 border border-cyan-500/20" : "bg-indigo-50 text-indigo-700 border border-indigo-200"
+                      : isDark ? "text-slate-400 hover:bg-white/5 hover:text-slate-200" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  }`}>
+                  <Icon className="h-4.5 w-4.5 flex-shrink-0" />
+                  {sidebarOpen && <span className="whitespace-nowrap truncate text-xs">{tab.label}</span>}
                   {sidebarOpen && (
-                    <>
-                      <span className="flex-1 text-left truncate">{tab.label}</span>
-                      <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
-                        active ? "bg-black/20 text-black" : "bg-white/10 text-slate-300"
-                      }`}>
-                        {count}
-                      </span>
-                    </>
+                    <span className={`ml-auto text-[10px] font-black px-2 py-0.5 rounded-full ${
+                      active ? "bg-cyan-400/20 text-cyan-300" : "bg-white/10 text-slate-300"
+                    }`}>
+                      {count}
+                    </span>
                   )}
                 </button>
               );
             })}
           </nav>
-
-          {/* Sidebar Footer */}
-          <div className={`flex-shrink-0 p-3.5 border-t ${isDark ? "border-white/10 bg-white/2" : "border-slate-200 bg-slate-50"}`}>
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-amber-400 to-orange-400 p-0.5 shrink-0">
-                <div className={`h-full w-full rounded-[10px] ${isDark ? "bg-[#060D16]" : "bg-white"} flex items-center justify-center font-black text-xs text-amber-400`}>
-                  SA
-                </div>
-              </div>
-              {sidebarOpen && (
-                <div className="min-w-0 flex-1">
-                  <p className="font-extrabold text-xs truncate text-slate-100">
-                    {user?.fullName || user?.username || "Super Admin"}
-                  </p>
-                  <p className="text-[10px] text-amber-400 font-bold">System Super Admin</p>
-                </div>
-              )}
-            </div>
+          {/* Bottom toggle */}
+          <div className={`p-3 border-t ${isDark ? "border-white/8" : "border-slate-200"}`}>
+            <button onClick={() => setSidebarOpen(!sidebarOpen)}
+              className={`w-full flex items-center justify-center h-9 rounded-xl border text-xs font-bold transition-all ${
+                isDark ? "border-white/10 bg-white/5 text-slate-400 hover:text-white" : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+              }`}>
+              {sidebarOpen ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+            </button>
           </div>
         </aside>
 
-        {/* ══════════════════ MAIN WORKSPACE ══════════════════ */}
-        <main className="flex-1 h-full overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 min-h-0">
+        <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+          <DashboardHeader title="Super Admin Dashboard" roleBadge="Super Admin" />
+
+          {/* ── Toast ── */}
+          {toast && (
+            <div className={`fixed top-5 right-5 z-[100] flex items-center gap-3 px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold border ${
+              toast.type === "success"
+                ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300"
+                : "bg-red-500/20 border-red-400/40 text-red-300"
+            }`}>
+              {toast.type === "success" ? <Check className="h-4 w-4" /> : <AlertCircle className="h-4 w-4" />}
+              {toast.message}
+            </div>
+          )}
+
+          <main className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
 
           {/* Page Heading & Refresh Button */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">

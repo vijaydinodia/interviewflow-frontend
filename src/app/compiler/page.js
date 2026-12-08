@@ -168,10 +168,10 @@ export default function CompilerPage() {
   const errOut = result?.stderr || "";
   const compileErr = result?.compile_output || "";
 
-  const containerBg = isDark ? "bg-[#0B151E] text-white" : "bg-slate-100 text-slate-900";
-  const headerBg = isDark ? "bg-[#080E18] border-white/10" : "bg-white border-slate-200 shadow-sm";
-  const panelBg = isDark ? "bg-[#080E18] border-white/10" : "bg-white border-slate-200 shadow-md";
-  const subHeaderBg = isDark ? "bg-[#090F1A] border-white/10" : "bg-slate-50 border-slate-200";
+  const containerBg = isDark ? "bg-[var(--color-bg-base)] text-[var(--color-text-primary)]" : "bg-[var(--color-bg-base)] text-[var(--color-text-primary)]";
+  const headerBg = isDark ? "bg-[var(--color-bg-elevated)] border-[var(--color-border)]" : "bg-[var(--color-bg-base)] border-[var(--color-border-muted)] shadow-sm";
+  const panelBg = isDark ? "bg-[var(--color-bg-elevated)] border-[var(--color-border)]" : "bg-[var(--color-bg-base)] border-[var(--color-border-muted)] shadow-md";
+  const subHeaderBg = isDark ? "bg-[var(--color-bg-subtle)] border-[var(--color-border)]" : "bg-[var(--color-bg-subtle)] border-[var(--color-border-muted)]";
 
   const getDashboardUrl = () => {
     if (!user) return "/login";
@@ -306,9 +306,7 @@ export default function CompilerPage() {
             <button
               onClick={handleReset}
               title="Reset code template"
-              className={`flex h-8 w-8 items-center justify-center rounded-xl border transition-all ${
-                isDark ? "bg-white/5 border-white/10 text-slate-400 hover:text-white" : "bg-slate-100 border-slate-300 text-slate-700"
-              }`}
+              className="if-btn-ghost"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -316,9 +314,7 @@ export default function CompilerPage() {
             <button
               onClick={handleCopy}
               title="Copy code"
-              className={`flex h-8 w-8 items-center justify-center rounded-xl border transition-all ${
-                isDark ? "bg-white/5 border-white/10 text-slate-400 hover:text-white" : "bg-slate-100 border-slate-300 text-slate-700"
-              }`}
+              className="if-btn-ghost"
             >
               {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
             </button>
@@ -327,7 +323,7 @@ export default function CompilerPage() {
             <button
               onClick={handleRun}
               disabled={loading}
-              className="flex items-center gap-2 rounded-xl bg-[#00b8a3] hover:bg-[#00a390] px-4 py-1.5 text-xs font-black text-black shadow-lg active:scale-95 disabled:opacity-60 transition-all cursor-pointer"
+              className="flex items-center gap-2 if-btn-primary"
             >
               {loading ? (
                 <>

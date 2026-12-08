@@ -38,7 +38,7 @@ export default function ConversationPanel({
 
   return (
     <div
-      className={`w-full rounded-2xl sm:rounded-3xl bg-[#0b0e17]/95 border border-slate-800/80 shadow-2xl backdrop-blur-xl flex flex-col overflow-hidden select-none ${className}`}
+      className={`w-full h-full rounded-2xl bg-[#0b0e17]/95 border border-slate-800/80 shadow-xl backdrop-blur-xl flex flex-col overflow-hidden select-none ${className}`}
     >
       {/* ── Section Title Bar ── */}
       <div className="flex items-center justify-between px-5 sm:px-6 py-3 border-b border-slate-800/80 bg-[#0d111a]/70">
@@ -72,7 +72,7 @@ export default function ConversationPanel({
       {/* ── Scrollable Messages Container ── */}
       <div
         ref={scrollRef}
-        className="p-4 sm:p-5 space-y-3.5 overflow-y-auto max-h-[220px] sm:max-h-[260px] scroll-smooth"
+        className="flex-1 min-h-0 p-4 space-y-3 overflow-y-auto scroll-smooth"
         style={{ scrollbarWidth: "thin", scrollbarColor: "#334155 transparent" }}
       >
         {messages.length === 0 && !candidateSpeechText && !interimTranscript && (
@@ -163,15 +163,6 @@ export default function ConversationPanel({
             </div>
           </div>
         )}
-      </div>
-
-      {/* ── Status Footer Pill ── */}
-      <div className="px-5 py-2 border-t border-slate-800/80 bg-[#0a0d14]/60 flex items-center justify-between text-[11px] text-slate-500">
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <span>Speech Recognition &amp; Bar Raiser Logging Active</span>
-        </div>
-        <span>Auto-scroll enabled</span>
       </div>
     </div>
   );

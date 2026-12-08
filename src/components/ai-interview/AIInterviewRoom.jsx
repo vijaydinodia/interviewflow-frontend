@@ -11,8 +11,9 @@ import {
   Send,
   AlertCircle,
   FileText,
+  RefreshCw,
 } from "lucide-react";
-import { getBestFemaleInterviewerVoice, cancelSpeech } from "@/services/ttsService";
+import { speakText as speakWithTTS, cancelSpeech } from "@/services/ttsService";
 
 /**
  * AIInterviewRoom (InterviewPage)
@@ -63,6 +64,7 @@ export default function AIInterviewRoom({
   const [speechCharIndex, setSpeechCharIndex] = useState(0);
   const [lastEvaluation, setLastEvaluation] = useState(null);
   const [interruptionMessage, setInterruptionMessage] = useState(null);
+  const [apiError, setApiError] = useState(null);
 
   // Audio Context & Analyser for Candidate Mic Waveform
   const [audioAnalyser, setAudioAnalyser] = useState(null);
@@ -75,25 +77,32 @@ export default function AIInterviewRoom({
   const speechAccumulatorRef = useRef("");
   const isSpeechSupportedRef = useRef(false);
   const stopAISpeechRef = useRef(null);
+  const speechIdRef = useRef(0);
 
   // Candidate Name
   const candidateName = user?.fullName || user?.name || sessionData?.candidateProfile?.candidate?.name || "Candidate";
 
-  // Add a message to the live conversation transcript
+  // Add a message to the live conversation transcript (deduplicate consecutive identical messages)
   const addTranscriptMessage = useCallback((role, content, extra = {}) => {
     const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    setMessages((prev) => [
-      ...prev,
-      {
-        role, // "interviewer" | "candidate"
-        content,
-        timestamp: time,
-        ...extra,
-      },
-    ]);
+    setMessages((prev) => {
+      const last = prev[prev.length - 1];
+      if (last && last.role === role && last.content === content) {
+        return prev;
+      }
+      return [
+        ...prev,
+        {
+          role, // "interviewer" | "candidate"
+          content,
+          timestamp: time,
+          ...extra,
+        },
+      ];
+    });
   }, []);
 
-  // Text-To-Speech (Sarah Jenkins Female Voice & Phoneme Timing)
+  // Text-To-Speech (Single Soft Girl Voice & Phoneme Timing)
   const speakText = useCallback(
     (textToSpeak, onFinished = null) => {
       if (!textToSpeak) {
@@ -101,6 +110,7 @@ export default function AIInterviewRoom({
         return;
       }
 
+      const currentSpeechId = ++speechIdRef.current;
       setCurrentSubtitle(textToSpeak);
       setSpeechCharIndex(0);
       setRoomState("AI_SPEAKING");
@@ -119,6 +129,7 @@ export default function AIInterviewRoom({
         const simulatedDurationMs = Math.min(8000, Math.max(2000, words * 190));
         setTimeout(() => {
           clearInterval(fallbackTimer);
+          if (speechIdRef.current !== currentSpeechId) return;
           setSpeechCharIndex(0);
           setCurrentSubtitle("");
           setRoomState("WAITING_FOR_CANDIDATE");
@@ -127,57 +138,40 @@ export default function AIInterviewRoom({
         return;
       }
 
-      try {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(textToSpeak);
-        utterance.rate = 0.96;
-        utterance.pitch = 1.05;
-        utterance.lang = "en-US";
-
-        const femaleVoice = getBestFemaleInterviewerVoice();
-        if (femaleVoice) {
-          utterance.voice = femaleVoice;
-        }
-
-        // Drive mouth phonemes on word/syllable boundary
-        utterance.onboundary = (event) => {
-          if (event.charIndex !== undefined) {
-            setSpeechCharIndex(event.charIndex);
-          }
-        };
-
-        utterance.onstart = () => {
-          setRoomState("AI_SPEAKING");
-          setSpeechCharIndex(0);
-        };
-
-        utterance.onend = () => {
-          setCurrentSubtitle("");
-          setSpeechCharIndex(0);
-          setRoomState("WAITING_FOR_CANDIDATE");
-          if (onFinished) onFinished();
-        };
-
-        utterance.onerror = () => {
-          setCurrentSubtitle("");
-          setSpeechCharIndex(0);
-          setRoomState("WAITING_FOR_CANDIDATE");
-          if (onFinished) onFinished();
-        };
-
-        window.speechSynthesis.speak(utterance);
-      } catch (err) {
-        console.warn("Speech synthesis error:", err);
+      const finishSpeech = () => {
+        if (speechIdRef.current !== currentSpeechId) return;
         setCurrentSubtitle("");
+        setSpeechCharIndex(0);
         setRoomState("WAITING_FOR_CANDIDATE");
         if (onFinished) onFinished();
-      }
+      };
+
+      speakWithTTS({
+        text: textToSpeak,
+        rate: 0.92,
+        pitch: 1.08,
+        volume: 0.85,
+        onBoundary: (event) => {
+          if (speechIdRef.current === currentSpeechId && event.charIndex !== undefined) {
+            setSpeechCharIndex(event.charIndex);
+          }
+        },
+        onStart: () => {
+          if (speechIdRef.current === currentSpeechId) {
+            setRoomState("AI_SPEAKING");
+            setSpeechCharIndex(0);
+          }
+        },
+        onEnd: finishSpeech,
+        onError: finishSpeech,
+      });
     },
     [speakerMuted]
   );
 
   // Stop AI Speech (e.g. on candidate interruption)
   const stopAISpeech = useCallback(() => {
+    speechIdRef.current += 1;
     cancelSpeech();
     setCurrentSubtitle("");
     setSpeechCharIndex(0);
@@ -348,15 +342,18 @@ export default function AIInterviewRoom({
   }, [stopListening]);
 
   // Submit Answer to Backend (Evaluated by SambaNova)
-  const submitCandidateAnswer = async (answerText) => {
+  const submitCandidateAnswer = async (answerText, { skipTranscript = false } = {}) => {
     const textToSubmit = (answerText || candidateSpeechText || manualTextAnswer).trim();
     if (!textToSubmit) return;
 
     stopListening();
+    setApiError(null);
     setRoomState("PROCESSING");
 
-    // Add candidate's answer to the conversation transcript
-    addTranscriptMessage("candidate", textToSubmit);
+    // Add candidate's answer to the conversation transcript (avoid duplicates on retry)
+    if (!skipTranscript) {
+      addTranscriptMessage("candidate", textToSubmit);
+    }
     setCandidateSpeechText("");
     setManualTextAnswer("");
     speechAccumulatorRef.current = "";
@@ -409,6 +406,7 @@ export default function AIInterviewRoom({
           });
           return;
         }
+        throw new Error(res.data?.message || "AI interviewer did not return a valid response.");
       }
 
       // Standard Mock Interview Progression Fallback
@@ -432,9 +430,24 @@ export default function AIInterviewRoom({
             handleAdvanceToNextQuestion();
           }
         });
+      } else {
+        throw new Error(res.data?.message || "AI evaluation failed. Please retry.");
       }
     } catch (err) {
       console.error("Submit answer error:", err);
+      const isTimeoutOrNetwork = !err.response || err.code === "ECONNABORTED";
+      const msg =
+        err.response?.data?.code === "AI_SERVICE_UNAVAILABLE"
+          ? "AI evaluation service is temporarily unavailable. Your answer is saved — please retry."
+          : isTimeoutOrNetwork
+          ? "No response from the AI server. Please check your connection and retry."
+          : err.response?.data?.message || err.message || "Failed to evaluate your answer. Please retry.";
+
+      setApiError({
+        message: msg,
+        retryAction: "submit",
+        failedAnswer: textToSubmit,
+      });
       setRoomState("WAITING_FOR_CANDIDATE");
       startListening();
     }
@@ -443,6 +456,7 @@ export default function AIInterviewRoom({
   // Advance to Next Question
   const handleAdvanceToNextQuestion = async () => {
     try {
+      setApiError(null);
       setRoomState("PROCESSING");
       const interviewId = sessionData?.interviewId;
 
@@ -467,9 +481,21 @@ export default function AIInterviewRoom({
         speakText(questionSpeech, () => {
           startListening();
         });
+      } else {
+        throw new Error(res.data?.message || "Could not load the next question.");
       }
     } catch (err) {
       console.error("Next question error:", err);
+      const isTimeoutOrNetwork = !err.response || err.code === "ECONNABORTED";
+      const msg = isTimeoutOrNetwork
+        ? "No response from the AI server while loading the next question. Please retry."
+        : err.response?.data?.message || err.message || "Failed to load the next question. Please retry.";
+
+      setApiError({
+        message: msg,
+        retryAction: "next",
+      });
+      setRoomState("WAITING_FOR_CANDIDATE");
       startListening();
     }
   };
@@ -478,6 +504,7 @@ export default function AIInterviewRoom({
   const handleInterviewCompletion = async () => {
     stopListening();
     stopAISpeech();
+    setApiError(null);
     setRoomState("PROCESSING");
 
     try {
@@ -489,10 +516,21 @@ export default function AIInterviewRoom({
         if (onComplete) {
           onComplete(res.data.data?.feedback);
         }
+      } else {
+        throw new Error(res.data?.message || "Failed to generate your final feedback report.");
       }
     } catch (err) {
       console.error("Interview completion error:", err);
-      if (onExit) onExit();
+      const isTimeoutOrNetwork = !err.response || err.code === "ECONNABORTED";
+      const msg = isTimeoutOrNetwork
+        ? "No response from the AI server while generating your feedback report. Please retry."
+        : err.response?.data?.message || err.message || "Failed to complete the interview. Please retry.";
+
+      setApiError({
+        message: msg,
+        retryAction: "complete",
+      });
+      setRoomState("WAITING_FOR_CANDIDATE");
     }
   };
 
@@ -551,13 +589,18 @@ export default function AIInterviewRoom({
     "";
 
   return (
-    <div className="w-full flex flex-col gap-4 max-w-7xl mx-auto select-none min-h-[92vh] justify-between pb-6">
+    <div
+      className={`fixed inset-0 z-50 h-screen w-screen overflow-hidden flex flex-col justify-between p-3 sm:p-4 gap-3 select-none ${
+        isDark ? "bg-[#06080e] text-white" : "bg-slate-50 text-slate-900"
+      }`}
+    >
+      <div className="w-full max-w-7xl mx-auto flex-1 min-h-0 flex flex-col gap-3">
       {/* ══════════════ 1. MINIMAL HEADER BAR ══════════════ */}
       <InterviewHeader
         questionNumber={questionNumber}
         totalQuestions={totalQuestions}
         interviewTopic={sessionData?.candidateProfile?.candidate?.headline || `${sessionData?.technology || "Technical"} Interview`}
-        isConnected={!interruptionMessage}
+        isConnected={!interruptionMessage && !apiError}
         isTimerRunning={roomState !== "COMPLETED"}
       />
 
@@ -591,10 +634,74 @@ export default function AIInterviewRoom({
         </div>
       )}
 
-      {/* ══════════════ 2. 16:9 INTERVIEW STAGE ══════════════ */}
-      {/* Top-Left: AI Interviewer (1:1) | Center: Clean Status | Top-Right: Candidate (1:1) */}
-      {/* Middle: Wide Horizontal ConversationPanel */}
+      {/* API Connection / Timeout Error Alert */}
+      {apiError && (
+        <div
+          className={`w-full p-4 rounded-2xl border text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in ${
+            isDark
+              ? "bg-rose-500/10 border-rose-500/30 text-rose-200"
+              : "bg-rose-50 border-rose-200 text-rose-900"
+          }`}
+        >
+          <div className="flex items-center gap-2.5">
+            <AlertCircle className={`w-5 h-5 shrink-0 ${isDark ? "text-rose-400" : "text-rose-600"}`} />
+            <div>
+              <span className={`font-bold block ${isDark ? "text-rose-100" : "text-rose-950"}`}>
+                AI Service Connection Issue
+              </span>
+              <span className={`text-xs ${isDark ? "text-rose-300/90" : "text-rose-700"}`}>
+                {apiError.message}
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                if (apiError.retryAction === "submit" && apiError.failedAnswer) {
+                  submitCandidateAnswer(apiError.failedAnswer, { skipTranscript: true });
+                } else if (apiError.retryAction === "next") {
+                  handleAdvanceToNextQuestion();
+                } else if (apiError.retryAction === "complete") {
+                  handleInterviewCompletion();
+                }
+              }}
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-md transition-colors cursor-pointer"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Retry</span>
+            </button>
+            {apiError.retryAction === "complete" && onExit ? (
+              <button
+                type="button"
+                onClick={onExit}
+                className={`px-3 py-2 rounded-xl border font-semibold text-xs transition-colors cursor-pointer ${
+                  isDark
+                    ? "border-rose-500/30 hover:bg-rose-500/20 text-rose-200"
+                    : "border-rose-300 hover:bg-rose-100 text-rose-800"
+                }`}
+              >
+                Exit Room
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setApiError(null)}
+                className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                  isDark ? "hover:bg-rose-500/20 text-rose-300" : "hover:bg-rose-100 text-rose-700"
+                }`}
+                title="Dismiss"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ══════════════ 2. CLEAN 2-COLUMN STAGE (CHAT LEFT, VIDEOS RIGHT) ══════════════ */}
       <InterviewStage
+        className="flex-1 min-h-0"
         state={roomState}
         interviewerAvatar="/avatars/female_interviewer_hd.jpg"
         interviewerName="AI Interviewer"
@@ -834,6 +941,7 @@ export default function AIInterviewRoom({
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

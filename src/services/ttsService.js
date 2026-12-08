@@ -4,6 +4,32 @@
  */
 
 let cachedVoices = [];
+let lockedFemaleVoice = null;
+
+const MALE_VOICE_KEYWORDS = [
+  "david",
+  "mark",
+  "george",
+  "daniel",
+  "guy",
+  "ryan",
+  "christopher",
+  "eric",
+  "roger",
+  "steffan",
+  "andrew",
+  "brian",
+  "william",
+  "james",
+  "thomas",
+  "male",
+  "man",
+];
+
+function isLikelyMaleVoice(voice) {
+  const name = (voice?.name || "").toLowerCase();
+  return MALE_VOICE_KEYWORDS.some((kw) => name.includes(kw));
+}
 
 /**
  * Fetch and filter available speech synthesis voices with priority on professional female voices
@@ -21,59 +47,110 @@ export function getAvailableVoices() {
 }
 
 /**
- * Select the highest-quality professional female voice available in the client's browser
+ * Wait briefly for browser speechSynthesis voices to load so the first utterance
+ * never falls back to a different default voice.
+ */
+export function ensureVoicesLoaded(timeoutMs = 500) {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+    return Promise.resolve([]);
+  }
+
+  const existing = getAvailableVoices();
+  if (existing.length > 0) {
+    return Promise.resolve(existing);
+  }
+
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      window.speechSynthesis.removeEventListener?.("voiceschanged", onVoicesChanged);
+      resolve(getAvailableVoices());
+    };
+    const onVoicesChanged = () => finish();
+
+    window.speechSynthesis.addEventListener?.("voiceschanged", onVoicesChanged);
+    setTimeout(finish, timeoutMs);
+  });
+}
+
+/**
+ * Select and lock a single soft-toned female voice for the entire session
  */
 export function getBestFemaleInterviewerVoice() {
   const voices = getAvailableVoices();
-  if (!voices || voices.length === 0) return null;
+  if (!voices || voices.length === 0) return lockedFemaleVoice;
 
-  // 1. Preferred Natural High-Def Female Voices
+  // Return the locked single voice if it is still available
+  if (lockedFemaleVoice) {
+    const stillExists = voices.find((v) => v.name === lockedFemaleVoice.name);
+    if (stillExists) return stillExists;
+  }
+
+  // 1. Preferred Natural Soft-Toned Female Voices
   const preferredVoiceNames = [
-    "Microsoft Jenny (Natural) - English (United States)",
-    "Microsoft Aria (Natural) - English (United States)",
-    "Microsoft Jenny Online (Natural) - English (United States)",
-    "Microsoft Aria Online (Natural) - English (United States)",
+    "Microsoft Jenny (Natural)",
+    "Microsoft Jenny Online (Natural)",
+    "Microsoft Aria (Natural)",
+    "Microsoft Aria Online (Natural)",
+    "Microsoft Ava (Natural)",
+    "Microsoft Emma (Natural)",
+    "Microsoft Sonia (Natural)",
+    "Microsoft Libby (Natural)",
     "Google UK English Female",
-    "Google US English",
     "Samantha",
     "Karen",
     "Moira",
     "Tessa",
     "Victoria",
-    "Microsoft Zira - English (United States)",
-    "Microsoft Zira Desktop - English (United States)",
+    "Microsoft Zira",
+    "Microsoft Hazel",
+    "Google US English",
   ];
 
   for (const name of preferredVoiceNames) {
-    const match = voices.find((v) => v.name.toLowerCase().includes(name.toLowerCase()));
-    if (match) return match;
+    const match = voices.find(
+      (v) => v.name.toLowerCase().includes(name.toLowerCase()) && !isLikelyMaleVoice(v)
+    );
+    if (match) {
+      lockedFemaleVoice = match;
+      return lockedFemaleVoice;
+    }
   }
 
-  // 2. Any English voice tagged as female
+  // 2. Any English voice tagged as female (excluding male names)
   const anyFemale = voices.find(
     (v) =>
       v.lang.startsWith("en") &&
+      !isLikelyMaleVoice(v) &&
       (v.name.toLowerCase().includes("female") ||
         v.name.toLowerCase().includes("woman") ||
+        v.name.toLowerCase().includes("girl") ||
         v.name.toLowerCase().includes("jenny") ||
         v.name.toLowerCase().includes("aria") ||
         v.name.toLowerCase().includes("samantha") ||
         v.name.toLowerCase().includes("zira"))
   );
-  if (anyFemale) return anyFemale;
+  if (anyFemale) {
+    lockedFemaleVoice = anyFemale;
+    return lockedFemaleVoice;
+  }
 
-  // 3. Fallback to any natural or standard English voice
-  const fallback = voices.find((v) => v.lang.startsWith("en"));
-  return fallback || voices[0] || null;
+  // 3. Fallback to any non-male English voice
+  const nonMaleEnglish = voices.find((v) => v.lang.startsWith("en") && !isLikelyMaleVoice(v));
+  lockedFemaleVoice = nonMaleEnglish || voices.find((v) => v.lang.startsWith("en")) || voices[0] || null;
+  return lockedFemaleVoice;
 }
 
 /**
  * Generate speech and trigger callbacks on speech boundaries and completion
  */
-export function speakText({
+export async function speakText({
   text,
-  rate = 0.95,
-  pitch = 1.05, // Subtle professional female pitch
+  rate = 0.92,   // Calm, gentle speaking pace
+  pitch = 1.08,  // Soft, warm girl voice pitch
+  volume = 0.85, // Soft tone volume
   onBoundary = null,
   onStart = null,
   onEnd = null,
@@ -86,15 +163,18 @@ export function speakText({
 
   try {
     window.speechSynthesis.cancel();
+    await ensureVoicesLoaded();
 
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = rate;
     utterance.pitch = pitch;
+    utterance.volume = volume;
     utterance.lang = "en-US";
 
     const voice = getBestFemaleInterviewerVoice();
     if (voice) {
       utterance.voice = voice;
+      utterance.lang = voice.lang || "en-US";
     }
 
     if (onBoundary) {

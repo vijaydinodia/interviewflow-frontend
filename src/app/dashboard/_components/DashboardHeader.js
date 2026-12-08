@@ -136,17 +136,17 @@ export default function DashboardHeader({ title, roleBadge }) {
 
   return (
     <>
-      <header className={`sticky top-0 z-30 flex h-16 items-center justify-between border-b px-6 backdrop-blur-md transition-colors ${
-        isDark ? "border-white/10 bg-[#0B151E]/80 text-white" : "border-slate-200 bg-white/80 text-slate-900"
+      <header className={`h-14 sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 border-b backdrop-blur-xl transition-colors ${
+        isDark ? "bg-[#04080F]/90 border-white/8 text-white" : "bg-white/90 border-slate-200 text-slate-900"
       }`}>
         {/* Brand & Role */}
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-sky-400 via-cyan-400 to-teal-400 font-black text-[#0B151E] shadow-md">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-sky-400 via-cyan-400 to-teal-400 font-black text-xs text-[#0B151E] shadow-sm">
             iF
           </div>
-          <div>
-            <span className="font-extrabold text-base tracking-tight">Interview<span className="text-cyan-400">Flow</span></span>
-            <span className={`ml-2.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
+          <div className="flex items-center">
+            <span className="font-extrabold text-sm tracking-tight">Interview<span className="text-cyan-400">Flow</span></span>
+            <span className={`ml-2.5 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
               isDark ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-300" : "border-indigo-200 bg-indigo-50 text-indigo-700"
             }`}>
               {roleBadge || title || user.role || "Dashboard"}
@@ -185,10 +185,10 @@ export default function DashboardHeader({ title, roleBadge }) {
           <button
             type="button"
             onClick={toggleTheme}
-            className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-all ${
+            className={`h-9 w-9 rounded-xl border flex items-center justify-center transition-all ${
               isDark
                 ? "border-white/10 bg-[#080E18] text-amber-400 hover:bg-white/5 hover:border-amber-400/30"
-                : "border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200"
+                : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
             }`}
             title={`Switch to ${isDark ? "Light" : "Dark"} Mode`}
           >
@@ -210,10 +210,10 @@ export default function DashboardHeader({ title, roleBadge }) {
                 <img
                   src={user.avatarUrl}
                   alt={user.fullName}
-                  className="h-8 w-8 rounded-lg object-cover border border-cyan-400/40"
+                  className="h-7 w-7 rounded-lg object-cover border border-cyan-400/40"
                 />
               ) : (
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-sky-400 via-cyan-400 to-teal-400 font-extrabold text-xs text-[#0B151E] shadow-sm">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-tr from-sky-400 via-cyan-400 to-teal-400 font-extrabold text-xs text-[#0B151E] shadow-sm">
                   {user.fullName ? user.fullName[0].toUpperCase() : "U"}
                 </div>
               )}
@@ -311,8 +311,8 @@ export default function DashboardHeader({ title, roleBadge }) {
       {/* View Complete Profile Modal */}
       {viewProfileOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className={`w-full max-w-md rounded-3xl border p-6 shadow-2xl relative transition-all ${
-            isDark ? "border-white/10 bg-[#0B151E] text-white" : "border-slate-200 bg-white text-slate-900"
+          <div className={`w-full max-w-md rounded-2xl border p-6 shadow-2xl relative transition-all ${
+            isDark ? "bg-[#0B151E] border-white/10 text-white" : "bg-white border-slate-200 text-slate-900"
           }`}>
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
               <h3 className="text-lg font-extrabold flex items-center gap-2">
@@ -402,8 +402,8 @@ export default function DashboardHeader({ title, roleBadge }) {
       {/* Edit Profile Modal */}
       {editProfileOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className={`w-full max-w-md rounded-3xl border p-6 shadow-2xl ${
-            isDark ? "border-white/10 bg-[#0B151E] text-white" : "border-slate-200 bg-white text-slate-900"
+          <div className={`w-full max-w-md rounded-2xl border p-6 shadow-2xl ${
+            isDark ? "bg-[#0B151E] border-white/10 text-white" : "bg-white border-slate-200 text-slate-900"
           }`}>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-extrabold flex items-center gap-2">
@@ -505,8 +505,8 @@ export default function DashboardHeader({ title, roleBadge }) {
       {/* Reset Password Modal */}
       {resetPasswordOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className={`w-full max-w-md rounded-3xl border p-6 shadow-2xl ${
-            isDark ? "border-white/10 bg-[#0B151E] text-white" : "border-slate-200 bg-white text-slate-900"
+          <div className={`w-full max-w-md rounded-2xl border p-6 shadow-2xl ${
+            isDark ? "bg-[#0B151E] border-white/10 text-white" : "bg-white border-slate-200 text-slate-900"
           }`}>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-extrabold flex items-center gap-2">
