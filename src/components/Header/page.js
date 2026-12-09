@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LogOut, User, Home, KeyRound, ChevronDown, Menu, X, Sun, Moon, LayoutDashboard, UserCheck, Code2 } from "lucide-react";
+import { LogOut, User, Home, Menu, X, Sun, Moon, LayoutDashboard, Code2 } from "lucide-react";
 import { useTheme } from "@/custom_hook/UseTheme";
 
 export default function Header() {
@@ -44,68 +44,115 @@ export default function Header() {
   const dashboardUrl = user ? getDashboardUrl(user.role) : "/login";
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-2xl border-b shadow-2xl transition-colors duration-300 ${
-      isDark
-        ? "bg-[#0B151E]/80 border-cyan-500/20 text-white"
-        : "bg-white/80 border-slate-200/60 text-slate-900 shadow-indigo-100/50"
-    }`}>
-      <div className={`pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] ${
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-xl border-b transition-colors duration-300 ${
         isDark
-          ? "bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent"
-          : "bg-gradient-to-r from-transparent via-indigo-500/30 to-transparent"
-      }`} />
-
+          ? "bg-black/85 border-white/10 text-white"
+          : "bg-white/85 border-zinc-200 text-zinc-950"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
         <Link href={user ? dashboardUrl : "/"} className="flex items-center gap-2.5 sm:gap-3 group">
-          <div className={`relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full p-[2px] shadow-lg group-hover:scale-105 transition-transform ${
-            isDark
-              ? "bg-gradient-to-tr from-amber-400 via-sky-400 to-cyan-500 shadow-cyan-500/20"
-              : "bg-gradient-to-tr from-indigo-600 via-purple-500 to-amber-400 shadow-indigo-200"
-          }`}>
-            <div className={`flex h-full w-full items-center justify-center rounded-full font-extrabold text-xs sm:text-sm ${
-              isDark ? "bg-[#0A0F17] text-white" : "bg-white text-indigo-600"
-            }`}>
-              <span className={isDark ? "bg-gradient-to-r from-amber-300 via-sky-400 to-cyan-400 bg-clip-text text-transparent" : "bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent"}>iF</span>
-            </div>
+          <div
+            className={`flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl font-black text-xs sm:text-sm transition-transform group-hover:scale-105 ${
+              isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+            }`}
+          >
+            iF
           </div>
-          <span className={`text-lg sm:text-xl font-bold tracking-tight font-sans ${
-            isDark ? "text-white" : "text-slate-900"
-          }`}>
-            Interview<span className={isDark ? "text-cyan-400" : "text-indigo-600"}>Flow</span>
+          <span
+            className={`text-lg sm:text-xl font-bold tracking-tight font-sans ${
+              isDark ? "text-white" : "text-zinc-950"
+            }`}
+          >
+            Interview<span className={isDark ? "text-zinc-400" : "text-zinc-500"}>Flow</span>
           </span>
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className={`hidden md:flex items-center gap-6 lg:gap-8 text-xs lg:text-sm font-medium ${
-          isDark ? "text-slate-300" : "text-slate-700"
-        }`}>
+        <nav
+          className={`hidden md:flex items-center gap-6 lg:gap-8 text-xs lg:text-sm font-medium ${
+            isDark ? "text-zinc-400" : "text-zinc-600"
+          }`}
+        >
           {user ? (
             <>
-              <Link href={dashboardUrl} className={`flex items-center gap-1.5 px-3 py-1 rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 font-bold hover:bg-cyan-500/20 transition-all`}>
+              <Link
+                href={dashboardUrl}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition-all ${
+                  isDark
+                    ? "bg-white text-black hover:bg-zinc-200"
+                    : "bg-zinc-950 text-white hover:bg-zinc-800"
+                }`}
+              >
                 <LayoutDashboard className="w-4 h-4" /> Dashboard
               </Link>
-              <Link href="/compiler" className={`flex items-center gap-1.5 font-bold ${pathname === "/compiler" ? "text-emerald-400 font-bold" : (isDark ? "text-emerald-400 hover:text-emerald-300" : "text-teal-600 hover:text-teal-700")}`}>
+              <Link
+                href="/compiler"
+                className={`flex items-center gap-1.5 font-semibold transition-colors ${
+                  pathname === "/compiler"
+                    ? isDark
+                      ? "text-white"
+                      : "text-zinc-950"
+                    : isDark
+                    ? "text-zinc-400 hover:text-white"
+                    : "text-zinc-600 hover:text-zinc-950"
+                }`}
+              >
                 <Code2 className="w-4 h-4" /> Online Compiler
               </Link>
-              <Link href="/profile" className={`flex items-center gap-1.5 ${pathname === "/profile" ? (isDark ? "text-cyan-400 font-bold" : "text-indigo-600 font-bold") : (isDark ? "hover:text-cyan-400" : "hover:text-indigo-600")}`}>
+              <Link
+                href="/profile"
+                className={`flex items-center gap-1.5 transition-colors ${
+                  pathname === "/profile"
+                    ? isDark
+                      ? "text-white font-semibold"
+                      : "text-zinc-950 font-semibold"
+                    : isDark
+                    ? "hover:text-white"
+                    : "hover:text-zinc-950"
+                }`}
+              >
                 <User className="w-4 h-4" /> Profile
               </Link>
             </>
           ) : (
             <>
-              <Link href="/" className={`flex items-center gap-1.5 ${pathname === "/" ? (isDark ? "text-cyan-400 font-bold" : "text-indigo-600 font-bold") : (isDark ? "hover:text-cyan-400" : "hover:text-indigo-600")}`}>
+              <Link
+                href="/"
+                className={`flex items-center gap-1.5 transition-colors ${
+                  pathname === "/"
+                    ? isDark
+                      ? "text-white font-semibold"
+                      : "text-zinc-950 font-semibold"
+                    : isDark
+                    ? "hover:text-white"
+                    : "hover:text-zinc-950"
+                }`}
+              >
                 <Home className="w-4 h-4" /> Home
               </Link>
-              <Link href="/compiler" className={`flex items-center gap-1.5 font-bold ${isDark ? "text-emerald-400 hover:text-emerald-300" : "text-teal-600 hover:text-teal-700"}`}>
+              <Link
+                href="/compiler"
+                className={`flex items-center gap-1.5 font-semibold transition-colors ${
+                  pathname === "/compiler"
+                    ? isDark
+                      ? "text-white"
+                      : "text-zinc-950"
+                    : isDark
+                    ? "text-zinc-300 hover:text-white"
+                    : "text-zinc-700 hover:text-zinc-950"
+                }`}
+              >
                 <Code2 className="w-4 h-4" /> Online Compiler
               </Link>
-              <Link href="#features" className={isDark ? "hover:text-cyan-400 transition-colors" : "hover:text-indigo-600 transition-colors"}>
+              <Link href="#features" className={isDark ? "hover:text-white transition-colors" : "hover:text-zinc-950 transition-colors"}>
                 Features
               </Link>
-              <Link href="#why" className={isDark ? "hover:text-cyan-400 transition-colors" : "hover:text-indigo-600 transition-colors"}>
+              <Link href="#why" className={isDark ? "hover:text-white transition-colors" : "hover:text-zinc-950 transition-colors"}>
                 Why Us
               </Link>
-              <Link href="#testimonials" className={isDark ? "hover:text-cyan-400 transition-colors" : "hover:text-indigo-600 transition-colors"}>
+              <Link href="#testimonials" className={isDark ? "hover:text-white transition-colors" : "hover:text-zinc-950 transition-colors"}>
                 Reviews
               </Link>
             </>
@@ -113,24 +160,24 @@ export default function Header() {
         </nav>
 
         {/* Right side controls */}
-        <div className="flex items-center gap-2.5 sm:gap-4">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             onClick={toggleTheme}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-bold transition-all active:scale-95 shadow-xs ${
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-semibold transition-all active:scale-95 ${
               isDark
-                ? "bg-white/10 border-cyan-500/30 hover:border-cyan-400/60 text-slate-200 hover:text-white"
-                : "bg-indigo-50/80 border-indigo-200/80 hover:border-indigo-300 text-slate-800 hover:text-indigo-600"
+                ? "bg-zinc-900 border-white/15 hover:border-white/30 text-zinc-200 hover:text-white"
+                : "bg-zinc-100 border-zinc-200 hover:border-zinc-400 text-zinc-800 hover:text-zinc-950"
             }`}
-            title={`Switch to ${isDark ? 'Light' : 'Dark'} Mode`}
+            title={`Switch to ${isDark ? "Light" : "Dark"} Mode`}
           >
             {isDark ? (
               <>
-                <Moon className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                <Moon className="w-3.5 h-3.5 shrink-0" />
                 <span className="hidden sm:inline">Dark</span>
               </>
             ) : (
               <>
-                <Sun className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <Sun className="w-3.5 h-3.5 shrink-0" />
                 <span className="hidden sm:inline">Light</span>
               </>
             )}
@@ -143,19 +190,23 @@ export default function Header() {
                 className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all ${
                   pathname === "/profile"
                     ? isDark
-                      ? "bg-cyan-500/20 border-cyan-400 text-cyan-300 shadow-sm"
-                      : "bg-indigo-50 border-indigo-300 text-indigo-700"
+                      ? "bg-white text-black border-white"
+                      : "bg-zinc-950 text-white border-zinc-950"
                     : isDark
-                    ? "bg-white/5 border-white/10 text-slate-200 hover:border-cyan-400 hover:text-white"
-                    : "bg-slate-50 border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-slate-900"
+                    ? "bg-zinc-900 border-white/10 text-zinc-200 hover:border-white/30 hover:text-white"
+                    : "bg-zinc-100 border-zinc-200 text-zinc-800 hover:border-zinc-400 hover:text-zinc-950"
                 }`}
               >
-                <User className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                <User className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate max-w-[120px] sm:max-w-none">{user.fullName || user.email}</span>
               </Link>
               <button
                 onClick={handleLogout}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500/20 text-xs font-bold border border-red-500/20 transition-all"
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                  isDark
+                    ? "bg-red-500/10 text-red-400 hover:bg-red-500/20 border-red-500/20"
+                    : "bg-red-50 text-red-600 hover:bg-red-100 border-red-200"
+                }`}
                 title="Sign Out"
               >
                 <LogOut className="w-3.5 h-3.5" />
@@ -163,16 +214,22 @@ export default function Header() {
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-2.5 sm:gap-4">
+            <div className="flex items-center gap-2.5 sm:gap-3">
               <Link
                 href="/register"
-                className="rounded-full bg-gradient-to-r from-sky-400 via-cyan-400 to-teal-400 hover:brightness-110 text-[#0B151E] px-4 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold shadow-lg shadow-cyan-500/30 transition-all active:scale-95 whitespace-nowrap"
+                className={`rounded-full px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold transition-all active:scale-95 whitespace-nowrap ${
+                  isDark
+                    ? "bg-white text-black hover:bg-zinc-200"
+                    : "bg-zinc-950 text-white hover:bg-zinc-800"
+                }`}
               >
                 Start Free Trial
               </Link>
               <Link
                 href="/login"
-                className="hidden xs:inline text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors"
+                className={`hidden xs:inline text-xs sm:text-sm font-semibold transition-colors ${
+                  isDark ? "text-zinc-300 hover:text-white" : "text-zinc-600 hover:text-zinc-950"
+                }`}
               >
                 Sign In
               </Link>
@@ -181,24 +238,35 @@ export default function Header() {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white focus:outline-none"
+            className={`md:hidden p-2 rounded-xl border focus:outline-none transition-colors ${
+              isDark
+                ? "bg-zinc-900 border-white/10 text-zinc-300 hover:text-white"
+                : "bg-zinc-100 border-zinc-200 text-zinc-700 hover:text-zinc-950"
+            }`}
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0B151E]/95 backdrop-blur-2xl border-b border-cyan-500/20 px-6 py-5 flex flex-col gap-3 text-sm font-semibold text-slate-300">
+        <div
+          className={`md:hidden backdrop-blur-xl border-b px-6 py-5 flex flex-col gap-3 text-sm font-semibold ${
+            isDark
+              ? "bg-black/95 border-white/10 text-zinc-300"
+              : "bg-white/95 border-zinc-200 text-zinc-700"
+          }`}
+        >
           {!user && (
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-cyan-400 transition-colors py-1 flex items-center gap-2"
+              className={`transition-colors py-1 flex items-center gap-2 ${
+                isDark ? "hover:text-white" : "hover:text-zinc-950"
+              }`}
             >
-              <Home className="w-4 h-4 text-cyan-400" /> Home Page
+              <Home className="w-4 h-4" /> Home Page
             </Link>
           )}
 
@@ -207,16 +275,20 @@ export default function Header() {
               <Link
                 href={dashboardUrl}
                 onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-cyan-400 transition-colors py-1 flex items-center gap-2 text-cyan-400 font-bold"
+                className={`transition-colors py-1 flex items-center gap-2 font-bold ${
+                  isDark ? "text-white" : "text-zinc-950"
+                }`}
               >
                 <LayoutDashboard className="w-4 h-4" /> Go to Dashboard
               </Link>
               <Link
                 href="/profile"
                 onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-cyan-400 transition-colors py-1 flex items-center gap-2"
+                className={`transition-colors py-1 flex items-center gap-2 ${
+                  isDark ? "hover:text-white" : "hover:text-zinc-950"
+                }`}
               >
-                <User className="w-4 h-4 text-cyan-400" /> My Profile
+                <User className="w-4 h-4" /> My Profile
               </Link>
             </>
           )}
@@ -225,7 +297,9 @@ export default function Header() {
             <Link
               href="/login"
               onClick={() => setMobileMenuOpen(false)}
-              className="text-cyan-400 font-bold py-1 border-t border-white/10 pt-3"
+              className={`font-bold py-1 border-t pt-3 ${
+                isDark ? "text-white border-white/10" : "text-zinc-950 border-zinc-200"
+              }`}
             >
               Sign In to Account
             </Link>

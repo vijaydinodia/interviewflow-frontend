@@ -69,14 +69,14 @@ export default function DashboardLayout({
 
   return (
     <div
-      className={`flex h-screen overflow-hidden ${
-        isDark ? "bg-[#04080F] text-white" : "bg-slate-50 text-slate-900"
+      className={`flex h-screen overflow-hidden transition-colors ${
+        isDark ? "bg-black text-zinc-50" : "bg-white text-zinc-950"
       }`}
     >
       {/* ── Mobile Backdrop ── */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden transition-opacity"
+          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden transition-opacity"
           onClick={() => setMobileOpen(false)}
         />
       )}
@@ -89,19 +89,23 @@ export default function DashboardLayout({
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         } ${
           isDark
-            ? "bg-[#080E18] border-white/8 text-white"
-            : "bg-white border-slate-200 text-slate-900"
+            ? "bg-zinc-950 border-white/10 text-zinc-50"
+            : "bg-white border-zinc-200 text-zinc-950"
         }`}
       >
         {/* Logo Area */}
         <div className="flex items-center justify-between h-14 px-4 border-b border-inherit flex-shrink-0">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="h-8 w-8 flex-shrink-0 rounded-xl bg-gradient-to-tr from-sky-400 via-cyan-400 to-teal-400 flex items-center justify-center font-black text-xs text-[#0B151E] shadow-sm">
+            <div
+              className={`h-8 w-8 flex-shrink-0 rounded-xl flex items-center justify-center font-black text-xs shadow-xs ${
+                isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+              }`}
+            >
               iF
             </div>
             {sidebarOpen && (
               <span className="font-extrabold text-sm tracking-tight whitespace-nowrap">
-                Interview<span className="text-cyan-400">Flow</span>
+                Interview<span className={isDark ? "text-zinc-400" : "text-zinc-500"}>Flow</span>
               </span>
             )}
           </div>
@@ -109,7 +113,9 @@ export default function DashboardLayout({
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="p-1 rounded-lg text-slate-400 hover:text-white lg:hidden"
+            className={`p-1 rounded-lg lg:hidden transition-colors ${
+              isDark ? "text-zinc-400 hover:text-white" : "text-zinc-500 hover:text-zinc-950"
+            }`}
             aria-label="Close menu"
           >
             <X className="h-4 w-4" />
@@ -135,11 +141,11 @@ export default function DashboardLayout({
                 } ${
                   isActive
                     ? isDark
-                      ? "bg-cyan-500/15 text-cyan-400 border border-cyan-500/20"
-                      : "bg-indigo-50 text-indigo-700 border border-indigo-200"
+                      ? "bg-white text-black border border-white font-semibold shadow-xs"
+                      : "bg-zinc-950 text-white border border-zinc-950 font-semibold shadow-xs"
                     : isDark
-                    ? "text-slate-400 hover:bg-white/5 hover:text-slate-200 border border-transparent"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent"
+                    ? "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100 border border-transparent"
+                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 border border-transparent"
                 }`}
               >
                 {Icon && <Icon className="h-[18px] w-[18px] flex-shrink-0" />}
@@ -149,7 +155,17 @@ export default function DashboardLayout({
                   </span>
                 )}
                 {sidebarOpen && item.badge != null && item.badge !== "" && (
-                  <span className="ml-auto text-[10px] px-2 py-0.5 rounded-full font-bold bg-cyan-500/20 text-cyan-400 shrink-0">
+                  <span
+                    className={`ml-auto text-[10px] px-2 py-0.5 rounded-full font-bold shrink-0 ${
+                      isActive
+                        ? isDark
+                          ? "bg-black/15 text-black"
+                          : "bg-white/20 text-white"
+                        : isDark
+                        ? "bg-zinc-800 text-zinc-200"
+                        : "bg-zinc-200 text-zinc-800"
+                    }`}
+                  >
                     {item.badge}
                   </span>
                 )}
@@ -161,7 +177,7 @@ export default function DashboardLayout({
         {/* Bottom Section */}
         <div
           className={`p-3 border-t flex flex-col gap-2 flex-shrink-0 ${
-            isDark ? "border-white/8" : "border-slate-200"
+            isDark ? "border-white/10" : "border-zinc-200"
           }`}
         >
           {/* Sidebar Toggle Button (desktop) */}
@@ -171,8 +187,8 @@ export default function DashboardLayout({
             title={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
             className={`hidden lg:flex w-full items-center justify-center h-9 rounded-xl border text-xs font-bold transition-all ${
               isDark
-                ? "border-white/10 bg-white/5 text-slate-400 hover:text-white"
-                : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                ? "border-white/10 bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800"
+                : "border-zinc-200 bg-zinc-50 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
             }`}
           >
             {sidebarOpen ? (
@@ -193,10 +209,16 @@ export default function DashboardLayout({
                 <img
                   src={user.avatarUrl}
                   alt={userName}
-                  className="h-8 w-8 rounded-lg object-cover border border-cyan-400/40 shrink-0"
+                  className={`h-8 w-8 rounded-lg object-cover border shrink-0 ${
+                    isDark ? "border-white/20" : "border-zinc-300"
+                  }`}
                 />
               ) : (
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-sky-400 via-cyan-400 to-teal-400 font-extrabold text-xs text-[#0B151E] shrink-0">
+                <div
+                  className={`flex h-8 w-8 items-center justify-center rounded-lg font-extrabold text-xs shrink-0 ${
+                    isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+                  }`}
+                >
                   {userInitial}
                 </div>
               )}
@@ -205,7 +227,7 @@ export default function DashboardLayout({
                   <p className="text-xs font-bold truncate leading-tight">
                     {userName}
                   </p>
-                  <p className="text-[10px] text-slate-400 truncate capitalize">
+                  <p className={`text-[10px] truncate capitalize ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                     {userRole}
                   </p>
                 </div>
@@ -221,8 +243,8 @@ export default function DashboardLayout({
         <header
           className={`h-14 sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 border-b backdrop-blur-xl transition-colors ${
             isDark
-              ? "bg-[#04080F]/90 border-white/8 text-white"
-              : "bg-white/90 border-slate-200 text-slate-900"
+              ? "bg-black/90 border-white/10 text-white"
+              : "bg-white/90 border-zinc-200 text-zinc-950"
           }`}
         >
           {/* Left: Mobile Hamburger + Title + Role Badge */}
@@ -232,8 +254,8 @@ export default function DashboardLayout({
               onClick={() => setMobileOpen(!mobileOpen)}
               className={`p-1.5 rounded-lg border lg:hidden transition-colors ${
                 isDark
-                  ? "border-white/10 text-slate-300 hover:bg-white/5"
-                  : "border-slate-200 text-slate-600 hover:bg-slate-100"
+                  ? "border-white/10 text-zinc-300 hover:bg-zinc-900"
+                  : "border-zinc-200 text-zinc-700 hover:bg-zinc-100"
               }`}
               aria-label="Toggle navigation menu"
             >
@@ -247,8 +269,8 @@ export default function DashboardLayout({
                 <span
                   className={`hidden sm:inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                     isDark
-                      ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
-                      : "border-indigo-200 bg-indigo-50 text-indigo-700"
+                      ? "border-white/15 bg-zinc-900 text-zinc-200"
+                      : "border-zinc-200 bg-zinc-100 text-zinc-800"
                   }`}
                 >
                   {roleBadge}
@@ -266,8 +288,8 @@ export default function DashboardLayout({
                 onClick={toggleTheme}
                 className={`h-9 w-9 rounded-xl border flex items-center justify-center transition-all ${
                   isDark
-                    ? "border-white/10 bg-[#080E18] text-amber-400 hover:bg-white/5 hover:border-amber-400/30"
-                    : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    ? "border-white/10 bg-zinc-950 text-zinc-200 hover:bg-zinc-900 hover:border-white/25"
+                    : "border-zinc-200 bg-zinc-50 text-zinc-800 hover:bg-zinc-100 hover:border-zinc-300"
                 }`}
                 title={`Switch to ${isDark ? "Light" : "Dark"} Mode`}
               >
@@ -280,13 +302,17 @@ export default function DashboardLayout({
               type="button"
               className={`relative flex h-9 w-9 items-center justify-center rounded-xl border transition-all ${
                 isDark
-                  ? "border-white/10 bg-[#080E18] text-slate-400 hover:text-white hover:bg-white/5"
-                  : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                  ? "border-white/10 bg-zinc-950 text-zinc-400 hover:text-white hover:bg-zinc-900"
+                  : "border-zinc-200 bg-zinc-50 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
               }`}
               title="Notifications"
             >
               <Bell className="h-4 w-4" />
-              <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-cyan-400 ring-2 ring-[#04080F]" />
+              <span
+                className={`absolute top-2 right-2 h-2 w-2 rounded-full ring-2 ${
+                  isDark ? "bg-white ring-black" : "bg-zinc-950 ring-white"
+                }`}
+              />
             </button>
 
             {/* User Avatar + Dropdown */}
@@ -297,18 +323,24 @@ export default function DashboardLayout({
                   onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
                   className={`flex items-center gap-2 rounded-xl border p-1.5 transition-all ${
                     isDark
-                      ? "border-white/10 bg-[#080E18] hover:border-cyan-400/40 hover:bg-white/5 text-white"
-                      : "border-slate-200 bg-slate-50 hover:border-indigo-300 hover:bg-white text-slate-900"
+                      ? "border-white/10 bg-zinc-950 hover:border-white/25 hover:bg-zinc-900 text-white"
+                      : "border-zinc-200 bg-white hover:border-zinc-400 text-zinc-950"
                   }`}
                 >
                   {user.avatarUrl ? (
                     <img
                       src={user.avatarUrl}
                       alt={userName}
-                      className="h-7 w-7 rounded-lg object-cover border border-cyan-400/40"
+                      className={`h-7 w-7 rounded-lg object-cover border ${
+                        isDark ? "border-white/20" : "border-zinc-300"
+                      }`}
                     />
                   ) : (
-                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-tr from-sky-400 via-cyan-400 to-teal-400 font-extrabold text-xs text-[#0B151E]">
+                    <div
+                      className={`flex h-7 w-7 items-center justify-center rounded-lg font-extrabold text-xs ${
+                        isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+                      }`}
+                    >
                       {userInitial}
                     </div>
                   )}
@@ -316,9 +348,9 @@ export default function DashboardLayout({
                     {userName}
                   </span>
                   <ChevronDown
-                    className={`h-3.5 w-3.5 text-slate-400 transition-transform ${
-                      profileDropdownOpen ? "rotate-180" : ""
-                    }`}
+                    className={`h-3.5 w-3.5 transition-transform ${
+                      isDark ? "text-zinc-400" : "text-zinc-500"
+                    } ${profileDropdownOpen ? "rotate-180" : ""}`}
                   />
                 </button>
 
@@ -327,14 +359,14 @@ export default function DashboardLayout({
                   <div
                     className={`absolute right-0 mt-2 w-52 rounded-2xl border p-2 shadow-2xl backdrop-blur-xl z-50 transition-all ${
                       isDark
-                        ? "border-white/10 bg-[#080E18] text-white shadow-cyan-500/10"
-                        : "border-slate-200 bg-white text-slate-900 shadow-slate-300/50"
+                        ? "border-white/10 bg-zinc-950 text-white"
+                        : "border-zinc-200 bg-white text-zinc-950"
                     }`}
                   >
-                    <div className="px-3 py-2 border-b border-white/10 mb-1">
+                    <div className={`px-3 py-2 border-b mb-1 ${isDark ? "border-white/10" : "border-zinc-200"}`}>
                       <p className="text-xs font-bold truncate">{userName}</p>
                       {user.email && (
-                        <p className="text-[10px] text-slate-400 truncate">
+                        <p className={`text-[10px] truncate ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                           {user.email}
                         </p>
                       )}
@@ -349,11 +381,11 @@ export default function DashboardLayout({
                         }}
                         className={`w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
                           isDark
-                            ? "hover:bg-white/5 text-slate-200"
-                            : "hover:bg-slate-100 text-slate-700"
+                            ? "hover:bg-zinc-900 text-zinc-200"
+                            : "hover:bg-zinc-100 text-zinc-800"
                         }`}
                       >
-                        <UserIcon className="h-4 w-4 text-cyan-400" />
+                        <UserIcon className="h-4 w-4" />
                         View Profile
                       </button>
                     )}
@@ -367,29 +399,29 @@ export default function DashboardLayout({
                         }}
                         className={`w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
                           isDark
-                            ? "hover:bg-white/5 text-slate-200"
-                            : "hover:bg-slate-100 text-slate-700"
+                            ? "hover:bg-zinc-900 text-zinc-200"
+                            : "hover:bg-zinc-100 text-zinc-800"
                         }`}
                       >
-                        <Key className="h-4 w-4 text-amber-400" />
+                        <Key className="h-4 w-4" />
                         Reset Password
                       </button>
                     )}
 
                     {onLogout && (
                       <>
-                        <div className="my-1 border-t border-white/10" />
+                        <div className={`my-1 border-t ${isDark ? "border-white/10" : "border-zinc-200"}`} />
                         <button
                           type="button"
                           onClick={() => {
                             setProfileDropdownOpen(false);
                             onLogout();
                           }}
-                          className={`w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-red-400 transition-colors ${
-                            isDark ? "hover:bg-red-500/10" : "hover:bg-red-50"
+                          className={`w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
+                            isDark ? "text-red-400 hover:bg-red-500/10" : "text-red-600 hover:bg-red-50"
                           }`}
                         >
-                          <LogOut className="h-4 w-4 text-red-400" />
+                          <LogOut className="h-4 w-4" />
                           Logout
                         </button>
                       </>
@@ -407,4 +439,3 @@ export default function DashboardLayout({
     </div>
   );
 }
-

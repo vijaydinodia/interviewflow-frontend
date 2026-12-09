@@ -116,8 +116,8 @@ const CodeEditorWithRunner = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-64 flex items-center justify-center text-slate-400 gap-2">
-        <Loader2 className="h-5 w-5 animate-spin text-cyan-400" />
+      <div className="h-64 flex items-center justify-center text-zinc-400 gap-2">
+        <Loader2 className="h-5 w-5 animate-spin text-zinc-400" />
         <span className="text-xs font-mono">Loading FlowCode Editor...</span>
       </div>
     ),
@@ -195,9 +195,9 @@ const FEATURED_CAPABILITIES = [
     desc: "Browse top verified interviewers matching your exact technical requirements and send 1-to-1 interview requests.",
     icon: Users,
     tag: "Interviewer Matching",
-    gradient: "from-sky-500/20 via-cyan-500/20 to-teal-500/20",
-    border: "border-cyan-500/40 hover:border-cyan-400",
-    btnColor: "bg-cyan-500 hover:bg-cyan-400 text-[#0B151E]",
+    gradient: "from-zinc-900 to-zinc-950",
+    border: "border-white/15 hover:border-white/30",
+    btnColor: "bg-white hover:bg-zinc-200 text-black",
     btnText: "Find Matching Interviewers",
   },
   {
@@ -207,9 +207,9 @@ const FEATURED_CAPABILITIES = [
     desc: "Track direct and broadcast requests. As soon as an interviewer accepts, your dedicated Google Meet call is active.",
     icon: Video,
     tag: "Google Meet",
-    gradient: "from-emerald-500/20 via-teal-500/20 to-cyan-500/20",
-    border: "border-emerald-500/40 hover:border-emerald-400",
-    btnColor: "bg-emerald-500 hover:bg-emerald-400 text-black",
+    gradient: "from-zinc-900 to-zinc-950",
+    border: "border-white/15 hover:border-white/30",
+    btnColor: "bg-white hover:bg-zinc-200 text-black",
     btnText: "View My Requests & Meets",
   },
 ];
@@ -219,25 +219,25 @@ const QUICK_FEATURES = [
     title: "Google Meet Video Sync",
     desc: "Instant HD Google Meet link allocation upon interviewer acceptance.",
     icon: Video,
-    color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+    color: "text-zinc-200 bg-zinc-900 border-white/10",
   },
   {
     title: "Verified Interviewer Pool",
     desc: "Connect directly with senior engineering leaders from top tier tech companies.",
     icon: Users,
-    color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
+    color: "text-zinc-200 bg-zinc-900 border-white/10",
   },
   {
     title: "AI ATS Resume Scoring",
     desc: "Check your uploaded PDF resume against tech company keywords & ATS filters.",
     icon: FileText,
-    color: "text-purple-400 bg-purple-500/10 border-purple-500/20",
+    color: "text-zinc-200 bg-zinc-900 border-white/10",
   },
   {
     title: "Dual Request Modes",
     desc: "Send targeted direct requests or broadcast open invitations to all matching interviewers.",
     icon: Zap,
-    color: "text-amber-400 bg-amber-500/10 border-amber-500/20",
+    color: "text-zinc-200 bg-zinc-900 border-white/10",
   },
 ];
 
@@ -247,7 +247,7 @@ const MENTORSHIP_TRACKS = [
     title: "Career Roadmap & Tech Transition",
     icon: Rocket,
     tag: "Career Growth",
-    color: "from-sky-500 to-blue-600",
+    color: "bg-zinc-900 text-white",
     desc: "1-on-1 personalized engineering career guidance. Discuss switching stacks (e.g. SDE 1 -> SDE 2, Frontend -> Full Stack / AI), salary negotiation, and company targeting.",
     deliverables: ["Tailored 6-Month Learning Roadmap", "Skill Gap & Architecture Plan", "Company Targeting Strategy"],
     defaultTopic: "Career Transition & Growth Roadmap",
@@ -257,7 +257,7 @@ const MENTORSHIP_TRACKS = [
     title: "ATS Resume & Portfolio Deep-Dive",
     icon: FileText,
     tag: "High Impact",
-    color: "from-purple-500 to-indigo-600",
+    color: "bg-zinc-900 text-white",
     desc: "Line-by-line review of your resume and GitHub projects with Senior Engineers. Learn how to highlight technical impact and pass tier-1 ATS filters.",
     deliverables: ["Actionable Resume Edits", "Project Architecture Breakdown", "Bullet Point Optimization (X-Y-Z formula)"],
     defaultTopic: "Resume & Portfolio Project Review",
@@ -267,7 +267,7 @@ const MENTORSHIP_TRACKS = [
     title: "System Design & Architecture Mastery",
     icon: Layers,
     tag: "Engineering Lead",
-    color: "from-amber-500 to-orange-600",
+    color: "bg-zinc-900 text-white",
     desc: "Interactive system design coaching. Walk through microservices, distributed caching, database sharding, and real-world architectures with Principal Leads.",
     deliverables: ["Live Whiteboard System Blueprint", "Scalability & Bottleneck Analysis", "Trade-off Evaluation Techniques"],
     defaultTopic: "High-Level System Design Mentorship",
@@ -277,7 +277,7 @@ const MENTORSHIP_TRACKS = [
     title: "DSA & Problem Solving Strategy",
     icon: Code2,
     tag: "Coding Round",
-    color: "from-emerald-500 to-teal-600",
+    color: "bg-zinc-900 text-white",
     desc: "Master algorithm patterns (DP, Graphs, Trees, Sliding Window). Learn how to think out loud and structure optimal solutions under time pressure.",
     deliverables: ["Pattern Recognition Framework", "Time & Space Complexity Coaching", "Live Mock Problem Walkthrough"],
     defaultTopic: "DSA Algorithm & Problem Solving Strategy",
@@ -287,7 +287,7 @@ const MENTORSHIP_TRACKS = [
     title: "Behavioral & Leadership STAR Coaching",
     icon: Lightbulb,
     tag: "FAANG / Tier 1",
-    color: "from-pink-500 to-rose-600",
+    color: "bg-zinc-900 text-white",
     desc: "Master behavioral rounds with the STAR method. Craft compelling stories around conflict resolution, cross-functional leadership, and technical failures.",
     deliverables: ["STAR Story Bank Review", "Executive Presence & Communication", "Red Flag Identification & Polish"],
     defaultTopic: "Behavioral & STAR Leadership Mentorship",
@@ -316,70 +316,68 @@ const SIDEBAR_TABS = SIDEBAR_ITEMS;
    CUSTOM RICH ILLUSTRATIONS MATCHING REFERENCE SCREENSHOT
    ═══════════════════════════════════════════════════════════════════════ */
 
-const ExpertMockIllustration = () => (
-  <svg className="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-md" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect x="36" y="10" width="36" height="30" rx="6" fill="#F1F5F9" stroke="#94A3B8" strokeWidth="2" />
-    <rect x="36" y="10" width="36" height="8" rx="6" fill="#6366F1" />
-    <rect x="42" y="24" width="6" height="4" rx="1" fill="#CBD5E1" />
-    <rect x="52" y="24" width="6" height="4" rx="1" fill="#CBD5E1" />
-    <rect x="62" y="24" width="6" height="4" rx="1" fill="#6366F1" />
-    <rect x="42" y="31" width="6" height="4" rx="1" fill="#CBD5E1" />
-    <rect x="52" y="31" width="6" height="4" rx="1" fill="#22C55E" />
-    {/* Interviewer & Candidate Avatars */}
-    <circle cx="24" cy="38" r="10" fill="#FBBF24" />
-    <path d="M12 60C12 52 18 48 24 48C30 48 36 52 36 60" fill="#3B82F6" />
-    <circle cx="56" cy="48" r="9" fill="#F472B6" />
-    <path d="M44 68C44 61 50 57 56 57C62 57 68 61 68 68" fill="#8B5CF6" />
+const ExpertMockIllustration = ({ isDark = true }) => (
+  <svg className="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="36" y="10" width="36" height="30" rx="6" fill={isDark ? "#18181B" : "#F4F4F5"} stroke={isDark ? "#3F3F46" : "#D4D4D8"} strokeWidth="2" />
+    <rect x="36" y="10" width="36" height="8" rx="6" fill={isDark ? "#FAFAFA" : "#09090B"} />
+    <rect x="42" y="24" width="6" height="4" rx="1" fill={isDark ? "#52525B" : "#A1A1AA"} />
+    <rect x="52" y="24" width="6" height="4" rx="1" fill={isDark ? "#52525B" : "#A1A1AA"} />
+    <rect x="62" y="24" width="6" height="4" rx="1" fill={isDark ? "#FAFAFA" : "#18181B"} />
+    <rect x="42" y="31" width="6" height="4" rx="1" fill={isDark ? "#52525B" : "#A1A1AA"} />
+    <rect x="52" y="31" width="16" height="4" rx="1" fill={isDark ? "#A1A1AA" : "#52525B"} />
+    <circle cx="24" cy="38" r="10" fill={isDark ? "#E4E4E7" : "#27272A"} />
+    <path d="M12 60C12 52 18 48 24 48C30 48 36 52 36 60" fill={isDark ? "#A1A1AA" : "#52525B"} />
+    <circle cx="56" cy="48" r="9" fill={isDark ? "#FAFAFA" : "#09090B"} />
+    <path d="M44 68C44 61 50 57 56 57C62 57 68 61 68 68" fill={isDark ? "#71717A" : "#71717A"} />
   </svg>
 );
 
-const CodingPuzzleIllustration = () => (
-  <svg className="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-md" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect x="10" y="12" width="46" height="34" rx="6" fill="#1E293B" stroke="#64748B" strokeWidth="2" />
-    <circle cx="17" cy="18" r="2" fill="#EF4444" />
-    <circle cx="23" cy="18" r="2" fill="#F59E0B" />
-    <circle cx="29" cy="18" r="2" fill="#10B981" />
-    <path d="M18 28L24 33L18 38" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M28 38H36" stroke="#A855F7" strokeWidth="2" strokeLinecap="round" />
-    {/* Puzzle Piece */}
-    <rect x="36" y="34" width="34" height="34" rx="8" fill="#6366F1" stroke="#818CF8" strokeWidth="2" />
-    <circle cx="53" cy="34" r="5" fill="#6366F1" />
-    <circle cx="70" cy="51" r="5" fill="#818CF8" />
-    <path d="M45 47L51 52L45 57M56 52H63" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+const CodingPuzzleIllustration = ({ isDark = true }) => (
+  <svg className="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="10" y="12" width="46" height="34" rx="6" fill={isDark ? "#18181B" : "#F4F4F5"} stroke={isDark ? "#3F3F46" : "#D4D4D8"} strokeWidth="2" />
+    <circle cx="17" cy="18" r="2" fill={isDark ? "#71717A" : "#A1A1AA"} />
+    <circle cx="23" cy="18" r="2" fill={isDark ? "#A1A1AA" : "#71717A"} />
+    <circle cx="29" cy="18" r="2" fill={isDark ? "#FAFAFA" : "#09090B"} />
+    <path d="M18 28L24 33L18 38" stroke={isDark ? "#FAFAFA" : "#09090B"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M28 38H36" stroke={isDark ? "#A1A1AA" : "#52525B"} strokeWidth="2" strokeLinecap="round" />
+    <rect x="36" y="34" width="34" height="34" rx="8" fill={isDark ? "#FAFAFA" : "#09090B"} stroke={isDark ? "#D4D4D8" : "#27272A"} strokeWidth="2" />
+    <circle cx="53" cy="34" r="5" fill={isDark ? "#FAFAFA" : "#09090B"} />
+    <circle cx="70" cy="51" r="5" fill={isDark ? "#D4D4D8" : "#27272A"} />
+    <path d="M45 47L51 52L45 57M56 52H63" stroke={isDark ? "#09090B" : "#FAFAFA"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
-const SystemDesignDiagramIcon = () => (
+const SystemDesignDiagramIcon = ({ isDark = true }) => (
   <svg className="w-12 h-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect x="18" y="4" width="12" height="9" rx="2.5" fill="#EEF2FF" stroke="#6366F1" strokeWidth="2" />
-    <path d="M24 13V22M12 22H36M12 22V28M36 22V28" stroke="#818CF8" strokeWidth="2" strokeLinecap="round" />
-    <rect x="6" y="28" width="12" height="9" rx="2.5" fill="#EEF2FF" stroke="#6366F1" strokeWidth="2" />
-    <rect x="30" y="28" width="12" height="9" rx="2.5" fill="#EEF2FF" stroke="#6366F1" strokeWidth="2" />
+    <rect x="18" y="4" width="12" height="9" rx="2.5" fill={isDark ? "#18181B" : "#F4F4F5"} stroke={isDark ? "#FAFAFA" : "#09090B"} strokeWidth="2" />
+    <path d="M24 13V22M12 22H36M12 22V28M36 22V28" stroke={isDark ? "#A1A1AA" : "#52525B"} strokeWidth="2" strokeLinecap="round" />
+    <rect x="6" y="28" width="12" height="9" rx="2.5" fill={isDark ? "#18181B" : "#F4F4F5"} stroke={isDark ? "#FAFAFA" : "#09090B"} strokeWidth="2" />
+    <rect x="30" y="28" width="12" height="9" rx="2.5" fill={isDark ? "#18181B" : "#F4F4F5"} stroke={isDark ? "#FAFAFA" : "#09090B"} strokeWidth="2" />
   </svg>
 );
 
-const DynamicProgrammingIcon = () => (
+const DynamicProgrammingIcon = ({ isDark = true }) => (
   <svg className="w-12 h-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect x="6" y="6" width="36" height="36" rx="8" fill="#0F172A" stroke="#334155" strokeWidth="2" />
-    <rect x="10" y="10" width="12" height="12" rx="3" fill="#3B82F6" />
-    <text x="12" y="19" fill="white" fontSize="8" fontWeight="900" fontFamily="sans-serif">&lt;&gt;</text>
-    <rect x="26" y="10" width="12" height="12" rx="3" fill="#6366F1" />
-    <text x="28" y="19" fill="white" fontSize="8" fontWeight="900" fontFamily="sans-serif">JS</text>
-    <rect x="10" y="26" width="12" height="12" rx="3" fill="#EC4899" />
-    <text x="12" y="35" fill="white" fontSize="8" fontWeight="900" fontFamily="sans-serif">DP</text>
-    <rect x="26" y="26" width="12" height="12" rx="3" fill="#10B981" />
-    <text x="28" y="35" fill="white" fontSize="8" fontWeight="900" fontFamily="sans-serif">O(n)</text>
+    <rect x="6" y="6" width="36" height="36" rx="8" fill={isDark ? "#09090B" : "#F4F4F5"} stroke={isDark ? "#3F3F46" : "#D4D4D8"} strokeWidth="2" />
+    <rect x="10" y="10" width="12" height="12" rx="3" fill={isDark ? "#27272A" : "#E4E4E7"} />
+    <text x="12" y="19" fill={isDark ? "#FAFAFA" : "#09090B"} fontSize="8" fontWeight="900" fontFamily="sans-serif">&lt;&gt;</text>
+    <rect x="26" y="10" width="12" height="12" rx="3" fill={isDark ? "#FAFAFA" : "#09090B"} />
+    <text x="28" y="19" fill={isDark ? "#09090B" : "#FAFAFA"} fontSize="8" fontWeight="900" fontFamily="sans-serif">JS</text>
+    <rect x="10" y="26" width="12" height="12" rx="3" fill={isDark ? "#FAFAFA" : "#09090B"} />
+    <text x="12" y="35" fill={isDark ? "#09090B" : "#FAFAFA"} fontSize="8" fontWeight="900" fontFamily="sans-serif">DP</text>
+    <rect x="26" y="26" width="12" height="12" rx="3" fill={isDark ? "#27272A" : "#E4E4E7"} />
+    <text x="27" y="35" fill={isDark ? "#FAFAFA" : "#09090B"} fontSize="7" fontWeight="900" fontFamily="sans-serif">O(n)</text>
   </svg>
 );
 
-const BehavioralInterviewIcon = () => (
+const BehavioralInterviewIcon = ({ isDark = true }) => (
   <svg className="w-12 h-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="14" cy="18" r="6" fill="#3B82F6" />
-    <path d="M6 36C6 30 10 27 14 27C18 27 22 30 22 36" fill="#60A5FA" />
-    <circle cx="34" cy="18" r="6" fill="#8B5CF6" />
-    <path d="M26 36C26 30 30 27 34 27C38 27 42 30 42 36" fill="#A78BFA" />
-    <rect x="18" y="8" width="12" height="9" rx="3" fill="#F1F5F9" stroke="#94A3B8" strokeWidth="1.5" />
-    <path d="M22 13H26" stroke="#64748B" strokeWidth="1.5" strokeLinecap="round" />
+    <circle cx="14" cy="18" r="6" fill={isDark ? "#FAFAFA" : "#09090B"} />
+    <path d="M6 36C6 30 10 27 14 27C18 27 22 30 22 36" fill={isDark ? "#A1A1AA" : "#52525B"} />
+    <circle cx="34" cy="18" r="6" fill={isDark ? "#D4D4D8" : "#27272A"} />
+    <path d="M26 36C26 30 30 27 34 27C38 27 42 30 42 36" fill={isDark ? "#71717A" : "#71717A"} />
+    <rect x="18" y="8" width="12" height="9" rx="3" fill={isDark ? "#18181B" : "#FFFFFF"} stroke={isDark ? "#52525B" : "#A1A1AA"} strokeWidth="1.5" />
+    <path d="M22 13H26" stroke={isDark ? "#FAFAFA" : "#09090B"} strokeWidth="1.5" strokeLinecap="round" />
   </svg>
 );
 
@@ -852,12 +850,14 @@ export default function CandidateDashboard() {
   if (!user) return null;
 
   // ── Styles ─────────────────────────────────────────────────────────────
-  const pageBg  = isDark ? "bg-[#0B151E] text-slate-100"  : "bg-slate-50 text-slate-900";
-  const sideBg  = isDark ? "bg-[#060D16] border-white/10" : "bg-white border-slate-200";
-  const cardBg  = isDark ? "bg-[#080E18] border-white/10" : "bg-white border-slate-200";
-  const innerBg = isDark ? "bg-[#0B151E] border-white/5"  : "bg-slate-50 border-slate-100";
-  const inputCls = `w-full rounded-xl border p-2.5 text-xs outline-none transition-colors focus:border-cyan-400 ${
-    isDark ? "border-white/10 bg-[#0B151E] text-white placeholder-slate-500" : "border-slate-200 bg-slate-50 text-slate-900"
+  const pageBg  = isDark ? "bg-black text-zinc-50" : "bg-white text-zinc-950";
+  const sideBg  = isDark ? "bg-zinc-950 border-white/10" : "bg-white border-zinc-200";
+  const cardBg  = isDark ? "bg-zinc-950 border-white/10 text-zinc-50" : "bg-white border-zinc-200 text-zinc-950";
+  const innerBg = isDark ? "bg-zinc-900 border-white/10" : "bg-zinc-50 border-zinc-200";
+  const inputCls = `w-full rounded-xl border p-2.5 text-xs outline-none transition-colors ${
+    isDark
+      ? "border-white/10 bg-zinc-900 text-white placeholder-zinc-500 focus:border-white/40"
+      : "border-zinc-200 bg-zinc-50 text-zinc-950 placeholder-zinc-400 focus:border-zinc-950"
   }`;
 
   const isReady   = readiness?.isReady === true;
@@ -866,24 +866,32 @@ export default function CandidateDashboard() {
 
   return (
     <ProtectedRoute allowedRoles={["candidate"]}>
-      <div className={`flex h-screen overflow-hidden ${isDark ? "bg-[#04080F] text-white" : "bg-slate-50 text-slate-900"}`}>
+      <div className={`flex h-screen overflow-hidden transition-colors ${isDark ? "bg-black text-zinc-50" : "bg-white text-zinc-950"}`}>
         {/* Sidebar */}
         <aside className={`${sidebarOpen ? "w-56" : "w-16"} hidden lg:flex flex-col flex-shrink-0 h-screen sticky top-0 border-r transition-all duration-300 overflow-hidden ${
-          isDark ? "bg-[#080E18] border-white/8" : "bg-white border-slate-200"
+          isDark ? "bg-zinc-950 border-white/10 text-zinc-50" : "bg-white border-zinc-200 text-zinc-950"
         }`}>
           {/* Logo */}
           <div className="flex items-center gap-2.5 h-14 px-4 border-b border-inherit flex-shrink-0">
-            <div className="h-8 w-8 flex-shrink-0 rounded-xl bg-gradient-to-tr from-sky-400 via-cyan-400 to-teal-400 flex items-center justify-center font-black text-xs text-[#0B151E]">iF</div>
-            {sidebarOpen && <span className="font-extrabold text-sm tracking-tight whitespace-nowrap">Interview<span className="text-cyan-400">Flow</span></span>}
+            <div className={`h-8 w-8 flex-shrink-0 rounded-xl flex items-center justify-center font-black text-xs shadow-xs ${
+              isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+            }`}>iF</div>
+            {sidebarOpen && (
+              <span className="font-extrabold text-sm tracking-tight whitespace-nowrap">
+                Interview<span className={isDark ? "text-zinc-400" : "text-zinc-500"}>Flow</span>
+              </span>
+            )}
           </div>
           {/* Nav Items */}
-          <nav className="flex-1 py-3 space-y-0.5 overflow-y-auto">
+          <nav className="flex-1 py-3 px-2 space-y-1 overflow-y-auto">
             {SIDEBAR_TABS.map((tab) => { const Icon = tab.icon; return (
               <button key={tab.id} onClick={() => setActiveTab(tab.id)} title={tab.label}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 mx-auto rounded-xl transition-all text-sm font-medium ${
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-sm font-medium cursor-pointer ${
+                  !sidebarOpen ? "justify-center !px-0" : ""
+                } ${
                   activeTab === tab.id
-                    ? isDark ? "bg-cyan-500/15 text-cyan-300 border border-cyan-500/20" : "bg-indigo-50 text-indigo-700 border border-indigo-200"
-                    : isDark ? "text-slate-400 hover:bg-white/5 hover:text-slate-200" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? isDark ? "bg-white text-black font-semibold shadow-xs" : "bg-zinc-950 text-white font-semibold shadow-xs"
+                    : isDark ? "text-zinc-400 hover:bg-white/5 hover:text-white" : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
                 }`}>
                 <Icon className="h-4.5 w-4.5 flex-shrink-0" />
                 {sidebarOpen && <span className="whitespace-nowrap truncate text-xs">{tab.label}</span>}
@@ -891,10 +899,10 @@ export default function CandidateDashboard() {
             )})}
           </nav>
           {/* Bottom toggle */}
-          <div className={`p-3 border-t ${isDark ? "border-white/8" : "border-slate-200"}`}>
+          <div className={`p-3 border-t ${isDark ? "border-white/10" : "border-zinc-200"}`}>
             <button onClick={() => setSidebarOpen(!sidebarOpen)}
               className={`w-full flex items-center justify-center h-9 rounded-xl border text-xs font-bold transition-all ${
-                isDark ? "border-white/10 bg-white/5 text-slate-400 hover:text-white" : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                isDark ? "border-white/10 bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800" : "border-zinc-200 bg-zinc-50 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
               }`}>
               {sidebarOpen ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
             </button>
@@ -908,8 +916,8 @@ export default function CandidateDashboard() {
           {toast && (
             <div className={`fixed top-5 right-5 z-[100] flex items-center gap-3 px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold border ${
               toast.type === "success"
-                ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300"
-                : "bg-red-500/20 border-red-400/40 text-red-300"
+                ? isDark ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300" : "bg-emerald-50 border-emerald-200 text-emerald-800"
+                : isDark ? "bg-red-500/20 border-red-400/40 text-red-300" : "bg-red-50 border-red-200 text-red-800"
             }`}>
               {toast.type === "success" ? <Check className="h-4 w-4" /> : <AlertCircle className="h-4 w-4" />}
               {toast.message}
@@ -922,11 +930,13 @@ export default function CandidateDashboard() {
           <div className="md:hidden flex items-center justify-between pb-2">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex items-center gap-2 px-3 py-2 rounded-xl border border-cyan-500/30 text-cyan-400 bg-cyan-500/10 text-xs font-bold"
+              className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-bold ${
+                isDark ? "border-white/15 text-zinc-100 bg-zinc-900" : "border-zinc-200 text-zinc-900 bg-zinc-100"
+              }`}
             >
               <Menu className="h-4 w-4" /> Menu Navigation
             </button>
-            <span className="text-xs font-bold text-slate-400">
+            <span className={`text-xs font-bold ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
               {TABS.find((t) => t.id === activeTab)?.label}
             </span>
           </div>
@@ -944,8 +954,10 @@ export default function CandidateDashboard() {
                       setActiveTab(item.id);
                       setMobileMenuOpen(false);
                     }}
-                    className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold ${
-                      active ? "bg-gradient-to-r from-sky-400 to-cyan-400 text-[#0B151E]" : "text-slate-300"
+                    className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                      active
+                        ? isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+                        : isDark ? "text-zinc-300 hover:bg-white/5" : "text-zinc-700 hover:bg-zinc-100"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -959,7 +971,7 @@ export default function CandidateDashboard() {
           {/* Top Bar Header matching reference UI */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+              <h1 className={`text-2xl sm:text-3xl font-black tracking-tight ${isDark ? "text-white" : "text-zinc-950"}`}>
                 {activeTab === "home" ? "Dashboard" : TABS.find((t) => t.id === activeTab)?.label || "Workspace"}
               </h1>
             </div>
@@ -967,80 +979,72 @@ export default function CandidateDashboard() {
             <div className="flex items-center gap-4">
               {/* Pill Search Input */}
               <div className="relative min-w-[260px] sm:min-w-[320px]">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <Search className={`absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 ${isDark ? "text-zinc-400" : "text-zinc-500"}`} />
                 <input
                   type="text"
                   value={dashboardSearch}
                   onChange={(e) => setDashboardSearch(e.target.value)}
                   placeholder="Search problems, topics, interviews..."
-                  className="w-full pl-9 pr-4 py-2 text-xs rounded-full bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 shadow-sm transition-all"
+                  className={`w-full pl-9 pr-4 py-2 text-xs rounded-full border focus:outline-none shadow-xs transition-all ${
+                    isDark
+                      ? "bg-zinc-950 border-white/10 text-zinc-50 placeholder-zinc-500 focus:border-white/30"
+                      : "bg-zinc-50 border-zinc-200 text-zinc-950 placeholder-zinc-400 focus:border-zinc-950"
+                  }`}
                 />
-              </div>
-
-              {/* User profile avatar & name */}
-              <div
-                onClick={() => router.push("/profile")}
-                className="flex flex-col items-center cursor-pointer group"
-                title="View Profile"
-              >
-                <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-sky-400 p-0.5 shadow-md group-hover:scale-105 transition-transform">
-                  <div className="h-full w-full rounded-full bg-slate-900 overflow-hidden flex items-center justify-center font-black text-sm text-white">
-                    {profile?.profilePicture ? (
-                      <img src={profile.profilePicture} alt="User" className="h-full w-full object-cover" />
-                    ) : (
-                      (user?.firstName || user?.username || user?.email || "C")[0].toUpperCase()
-                    )}
-                  </div>
-                </div>
-                <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 group-hover:text-indigo-400 transition-colors mt-0.5">
-                  {user?.firstName || user?.username || user?.email?.split("@")[0] || "Candidate"}
-                </span>
               </div>
             </div>
           </div>
 
           {loading ? (
             <div className="flex items-center justify-center py-32">
-              <Loader2 className="h-8 w-8 animate-spin text-indigo-400" />
+              <Loader2 className={`h-8 w-8 animate-spin ${isDark ? "text-white" : "text-zinc-950"}`} />
             </div>
           ) : (
             <>
-              {/* ══════════════ TAB 1: CANDIDATE DASHBOARD (EXACT SCREENSHOT UI) ══════════════ */}
+              {/* ══════════════ TAB 1: CANDIDATE DASHBOARD ══════════════ */}
               {activeTab === "home" && (
                 <div className="space-y-7">
 
                   {/* Welcome Greeting */}
                   <div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                    <h2 className={`text-2xl sm:text-3xl font-black flex items-center gap-2 ${isDark ? "text-white" : "text-zinc-950"}`}>
                       Welcome back, {user?.firstName || user?.username || user?.email?.split("@")[0] || "Candidate"} <span className="animate-bounce">👋</span>
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                    <p className={`text-xs sm:text-sm mt-1 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                       Your journey to your dream job continues. Choose your next step.
                     </p>
                   </div>
 
                   {/* 4 Top Action Cards */}
                   <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-                    {/* Card 1: 1:1 Live Mock Interviews (Dark Premium Card) */}
-                    <div className="rounded-3xl p-6 bg-gradient-to-br from-[#0C1E3A] via-[#0E274A] to-[#123363] border border-cyan-500/40 text-white shadow-xl flex flex-col justify-between relative overflow-hidden group hover:border-cyan-400 transition-all">
+                    {/* Card 1: 1:1 Live Mock Interviews */}
+                    <div className={`rounded-3xl p-6 border flex flex-col justify-between relative overflow-hidden group transition-all shadow-sm ${
+                      isDark
+                        ? "bg-zinc-950 border-white/10 text-zinc-50 hover:border-white/30"
+                        : "bg-white border-zinc-200 text-zinc-950 hover:border-zinc-400"
+                    }`}>
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                          <span className="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 backdrop-blur-sm">
+                          <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase border ${
+                            isDark
+                              ? "bg-white/10 text-zinc-200 border-white/15"
+                              : "bg-zinc-100 text-zinc-700 border-zinc-200"
+                          }`}>
                             LIVE 1-ON-1
                           </span>
                         </div>
 
                         <div className="flex items-start justify-between gap-2">
                           <div className="max-w-[180px] sm:max-w-[200px]">
-                            <h3 className="text-lg font-black text-white leading-tight">
+                            <h3 className={`text-lg font-black leading-tight ${isDark ? "text-white" : "text-zinc-950"}`}>
                               1:1 Expert Mock<br />Interviews
                             </h3>
-                            <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+                            <p className={`text-xs mt-2 leading-relaxed ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                               Book live technical rounds on Google Meet with verified engineering leads.
                             </p>
                           </div>
                           <div className="shrink-0 -mr-1">
-                            <ExpertMockIllustration />
+                            <ExpertMockIllustration isDark={isDark} />
                           </div>
                         </div>
                       </div>
@@ -1048,7 +1052,11 @@ export default function CandidateDashboard() {
                       <div className="pt-4">
                         <button
                           onClick={() => setActiveTab("interviewers")}
-                          className="px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-teal-400 hover:from-cyan-300 hover:to-teal-300 text-[#0B151E] font-black text-xs shadow-lg shadow-cyan-500/20 flex items-center gap-1.5 transition-all hover:scale-105"
+                          className={`px-5 py-2.5 rounded-full font-black text-xs flex items-center gap-1.5 transition-all cursor-pointer ${
+                            isDark
+                              ? "bg-white text-black hover:bg-zinc-200"
+                              : "bg-zinc-950 text-white hover:bg-zinc-800"
+                          }`}
                         >
                           <span>Find Interviewers</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -1056,25 +1064,33 @@ export default function CandidateDashboard() {
                       </div>
                     </div>
 
-                    {/* Card 2: FlowCode Coding & Problem Solving (White Card) */}
-                    <div className="rounded-3xl p-6 bg-white dark:bg-[#0E1A2C] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white shadow-sm hover:shadow-md flex flex-col justify-between relative overflow-hidden transition-all">
+                    {/* Card 2: FlowCode Coding & Problem Solving */}
+                    <div className={`rounded-3xl p-6 border flex flex-col justify-between relative overflow-hidden transition-all shadow-sm ${
+                      isDark
+                        ? "bg-zinc-950 border-white/10 text-zinc-50 hover:border-white/30"
+                        : "bg-white border-zinc-200 text-zinc-950 hover:border-zinc-400"
+                    }`}>
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                          <span className="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                          <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase border ${
+                            isDark
+                              ? "bg-white/10 text-zinc-200 border-white/15"
+                              : "bg-zinc-100 text-zinc-700 border-zinc-200"
+                          }`}>
                             FLOWCODE IDE
                           </span>
                         </div>
                         <div className="flex items-start justify-between gap-2">
                           <div className="max-w-[180px] sm:max-w-[200px]">
-                            <h3 className="text-lg font-black text-slate-900 dark:text-white leading-tight">
+                            <h3 className={`text-lg font-black leading-tight ${isDark ? "text-white" : "text-zinc-950"}`}>
                               Coding Practice &amp;<br />Problem Solving
                             </h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                            <p className={`text-xs mt-2 leading-relaxed ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                               Practice live algorithms, run test cases, and solve real DSA questions.
                             </p>
                           </div>
                           <div className="shrink-0 -mr-1">
-                            <CodingPuzzleIllustration />
+                            <CodingPuzzleIllustration isDark={isDark} />
                           </div>
                         </div>
                       </div>
@@ -1082,7 +1098,11 @@ export default function CandidateDashboard() {
                       <div className="pt-4">
                         <button
                           onClick={() => setActiveTab("flowcode")}
-                          className="px-5 py-2.5 rounded-full border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 font-extrabold text-xs flex items-center gap-1.5 transition-all hover:scale-105"
+                          className={`px-5 py-2.5 rounded-full border font-extrabold text-xs flex items-center gap-1.5 transition-all cursor-pointer ${
+                            isDark
+                              ? "border-white/15 bg-zinc-900 text-white hover:bg-zinc-800"
+                              : "border-zinc-300 bg-zinc-100 text-zinc-900 hover:bg-zinc-200"
+                          }`}
                         >
                           <span>Start Coding</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -1090,25 +1110,37 @@ export default function CandidateDashboard() {
                       </div>
                     </div>
 
-                    {/* Card 3: Company Outreach & Recruiter Invites (White Card) */}
-                    <div className="rounded-3xl p-6 bg-white dark:bg-[#0E1A2C] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white shadow-sm hover:shadow-md flex flex-col justify-between relative overflow-hidden transition-all">
+                    {/* Card 3: Company Outreach & Recruiter Invites */}
+                    <div className={`rounded-3xl p-6 border flex flex-col justify-between relative overflow-hidden transition-all shadow-sm ${
+                      isDark
+                        ? "bg-zinc-950 border-white/10 text-zinc-50 hover:border-white/30"
+                        : "bg-white border-zinc-200 text-zinc-950 hover:border-zinc-400"
+                    }`}>
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                          <span className="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                          <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase border ${
+                            isDark
+                              ? "bg-white/10 text-zinc-200 border-white/15"
+                              : "bg-zinc-100 text-zinc-700 border-zinc-200"
+                          }`}>
                             DIRECT HIRING
                           </span>
                         </div>
                         <div className="flex items-start justify-between gap-2">
                           <div className="max-w-[180px] sm:max-w-[200px]">
-                            <h3 className="text-lg font-black text-slate-900 dark:text-white leading-tight">
+                            <h3 className={`text-lg font-black leading-tight ${isDark ? "text-white" : "text-zinc-950"}`}>
                               Company Outreach &amp;<br />Direct Hiring
                             </h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                            <p className={`text-xs mt-2 leading-relaxed ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                               Receive direct recruiter invites and connect with hiring engineering teams.
                             </p>
                           </div>
                           <div className="shrink-0 -mr-1">
-                            <div className="p-3 rounded-2xl bg-purple-500/10 text-purple-400 border border-purple-500/20 flex items-center justify-center">
+                            <div className={`p-3 rounded-2xl border flex items-center justify-center ${
+                              isDark
+                                ? "bg-zinc-900 text-zinc-100 border-white/10"
+                                : "bg-zinc-100 text-zinc-900 border-zinc-200"
+                            }`}>
                               <Building2 className="w-8 h-8" />
                             </div>
                           </div>
@@ -1118,7 +1150,11 @@ export default function CandidateDashboard() {
                       <div className="pt-4">
                         <button
                           onClick={() => setActiveTab("connections")}
-                          className="px-5 py-2.5 rounded-full border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5 font-extrabold text-xs flex items-center gap-1.5 transition-all hover:scale-105"
+                          className={`px-5 py-2.5 rounded-full border font-extrabold text-xs flex items-center gap-1.5 transition-all cursor-pointer ${
+                            isDark
+                              ? "border-white/15 bg-zinc-900 text-white hover:bg-zinc-800"
+                              : "border-zinc-300 bg-zinc-100 text-zinc-900 hover:bg-zinc-200"
+                          }`}
                         >
                           <span>View Invites ({connectionsCount})</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -1127,25 +1163,37 @@ export default function CandidateDashboard() {
                     </div>
 
                     {/* Card 4: AI Technical Mock Interviewer (Powered by SambaNova) */}
-                    <div className="rounded-3xl p-6 bg-gradient-to-br from-[#1A0B2E] via-[#2A104E] to-[#3B156B] border border-purple-500/40 text-white shadow-xl flex flex-col justify-between relative overflow-hidden group hover:border-purple-400 transition-all">
+                    <div className={`rounded-3xl p-6 border flex flex-col justify-between relative overflow-hidden group transition-all shadow-sm ${
+                      isDark
+                        ? "bg-zinc-950 border-white/10 text-zinc-50 hover:border-white/30"
+                        : "bg-white border-zinc-200 text-zinc-950 hover:border-zinc-400"
+                    }`}>
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                          <span className="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-purple-500/20 text-purple-300 border border-purple-400/40 backdrop-blur-sm">
+                          <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase border ${
+                            isDark
+                              ? "bg-white/10 text-zinc-200 border-white/15"
+                              : "bg-zinc-100 text-zinc-700 border-zinc-200"
+                          }`}>
                             AI POWERED (SAMBANOVA)
                           </span>
                         </div>
 
                         <div className="flex items-start justify-between gap-2">
                           <div className="max-w-[180px] sm:max-w-[200px]">
-                            <h3 className="text-lg font-black text-white leading-tight">
+                            <h3 className={`text-lg font-black leading-tight ${isDark ? "text-white" : "text-zinc-950"}`}>
                               AI Technical<br />Interviewer
                             </h3>
-                            <p className="text-xs text-purple-200 mt-2 leading-relaxed">
+                            <p className={`text-xs mt-2 leading-relaxed ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                               Adaptive questions, instant feedback, and detailed Bar Raiser report.
                             </p>
                           </div>
                           <div className="shrink-0 -mr-1">
-                            <div className="w-14 h-14 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300">
+                            <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center ${
+                              isDark
+                                ? "bg-zinc-900 border-white/10 text-zinc-100"
+                                : "bg-zinc-100 border-zinc-200 text-zinc-900"
+                            }`}>
                               <Bot className="w-8 h-8" />
                             </div>
                           </div>
@@ -1155,7 +1203,11 @@ export default function CandidateDashboard() {
                       <div className="pt-4">
                         <button
                           onClick={() => setActiveTab("ai-interview")}
-                          className="px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-300 hover:to-pink-300 text-black font-black text-xs shadow-lg shadow-purple-500/20 flex items-center gap-1.5 transition-all hover:scale-105"
+                          className={`px-5 py-2.5 rounded-full font-black text-xs flex items-center gap-1.5 transition-all cursor-pointer ${
+                            isDark
+                              ? "bg-white text-black hover:bg-zinc-200"
+                              : "bg-zinc-950 text-white hover:bg-zinc-800"
+                          }`}
                         >
                           <span>Start AI Interview</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -1167,10 +1219,10 @@ export default function CandidateDashboard() {
                   {/* Your Progress Section */}
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                      <h3 className={`text-base font-extrabold ${isDark ? "text-white" : "text-zinc-950"}`}>
                         Your Progress &amp; Activity
                       </h3>
-                      <span className="text-[11px] font-bold text-slate-400">
+                      <span className={`text-[11px] font-bold ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                         Live Candidate Metrics
                       </span>
                     </div>
@@ -1179,19 +1231,23 @@ export default function CandidateDashboard() {
                       {/* Stat 1: Interviews Taken */}
                       <div
                         onClick={() => setActiveTab("requests")}
-                        className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1A2C] border border-slate-200 dark:border-white/10 shadow-sm space-y-2 cursor-pointer hover:border-indigo-500/40 transition-all group"
+                        className={`p-4 sm:p-5 rounded-2xl border shadow-xs space-y-2 cursor-pointer transition-all group ${
+                          isDark
+                            ? "bg-zinc-950 border-white/10 hover:border-white/30"
+                            : "bg-white border-zinc-200 hover:border-zinc-400"
+                        }`}
                       >
-                        <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-bold">
+                        <div className={`flex items-center justify-between text-xs font-bold ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                           <div className="flex items-center gap-2">
-                            <BarChart2 className="h-4 w-4 text-indigo-500 group-hover:scale-110 transition-transform" />
+                            <BarChart2 className={`h-4 w-4 group-hover:scale-110 transition-transform ${isDark ? "text-zinc-300" : "text-zinc-700"}`} />
                             <span>Interviews Taken</span>
                           </div>
-                          <ArrowUpRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-indigo-400" />
+                          <ArrowUpRight className={`h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity ${isDark ? "text-white" : "text-zinc-950"}`} />
                         </div>
-                        <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+                        <div className={`text-2xl sm:text-3xl font-black ${isDark ? "text-white" : "text-zinc-950"}`}>
                           {myRequests.filter((r) => r.status === "completed").length}
                         </div>
-                        <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate">
+                        <p className={`text-[11px] font-bold truncate ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                           {myRequests.filter((r) => r.status === "accepted").length > 0
                             ? `${myRequests.filter((r) => r.status === "accepted").length} upcoming scheduled`
                             : myRequests.length > 0
@@ -1203,19 +1259,23 @@ export default function CandidateDashboard() {
                       {/* Stat 2: Problems Solved */}
                       <div
                         onClick={() => setActiveTab("problems")}
-                        className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1A2C] border border-slate-200 dark:border-white/10 shadow-sm space-y-2 cursor-pointer hover:border-blue-500/40 transition-all group"
+                        className={`p-4 sm:p-5 rounded-2xl border shadow-xs space-y-2 cursor-pointer transition-all group ${
+                          isDark
+                            ? "bg-zinc-950 border-white/10 hover:border-white/30"
+                            : "bg-white border-zinc-200 hover:border-zinc-400"
+                        }`}
                       >
-                        <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-bold">
+                        <div className={`flex items-center justify-between text-xs font-bold ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                           <div className="flex items-center gap-2">
-                            <CheckSquare className="h-4 w-4 text-blue-500 group-hover:scale-110 transition-transform" />
+                            <CheckSquare className={`h-4 w-4 group-hover:scale-110 transition-transform ${isDark ? "text-zinc-300" : "text-zinc-700"}`} />
                             <span>Problems Solved</span>
                           </div>
-                          <ArrowUpRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-blue-400" />
+                          <ArrowUpRight className={`h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity ${isDark ? "text-white" : "text-zinc-950"}`} />
                         </div>
-                        <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+                        <div className={`text-2xl sm:text-3xl font-black ${isDark ? "text-white" : "text-zinc-950"}`}>
                           {dsaStats?.totalSolved ?? (dsaStats?.totalSubmissions || 0)}
                         </div>
-                        <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate">
+                        <p className={`text-[11px] font-bold truncate ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                           {(dsaStats?.totalSolved || 0) > 0
                             ? `${dsaStats?.easySolved || 0} Easy • ${dsaStats?.mediumSolved || 0} Med • ${dsaStats?.hardSolved || 0} Hard`
                             : (dsaStats?.totalSubmissions || 0) > 0
@@ -1227,23 +1287,27 @@ export default function CandidateDashboard() {
                       {/* Stat 3: Accuracy */}
                       <div
                         onClick={() => setActiveTab("analytics")}
-                        className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1A2C] border border-slate-200 dark:border-white/10 shadow-sm space-y-2 cursor-pointer hover:border-purple-500/40 transition-all group"
+                        className={`p-4 sm:p-5 rounded-2xl border shadow-xs space-y-2 cursor-pointer transition-all group ${
+                          isDark
+                            ? "bg-zinc-950 border-white/10 hover:border-white/30"
+                            : "bg-white border-zinc-200 hover:border-zinc-400"
+                        }`}
                       >
-                        <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-bold">
+                        <div className={`flex items-center justify-between text-xs font-bold ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                           <div className="flex items-center gap-2">
-                            <Target className="h-4 w-4 text-purple-500 group-hover:scale-110 transition-transform" />
+                            <Target className={`h-4 w-4 group-hover:scale-110 transition-transform ${isDark ? "text-zinc-300" : "text-zinc-700"}`} />
                             <span>Accuracy</span>
                           </div>
-                          <ArrowUpRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-purple-400" />
+                          <ArrowUpRight className={`h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity ${isDark ? "text-white" : "text-zinc-950"}`} />
                         </div>
-                        <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+                        <div className={`text-2xl sm:text-3xl font-black ${isDark ? "text-white" : "text-zinc-950"}`}>
                           {dsaStats?.acceptanceRate !== undefined && (dsaStats?.totalSubmissions || 0) > 0
                             ? `${dsaStats.acceptanceRate}%`
                             : (dsaStats?.totalSubmissions || 0) > 0
                             ? "0%"
                             : "—"}
                         </div>
-                        <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate">
+                        <p className={`text-[11px] font-bold truncate ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                           {(dsaStats?.totalSubmissions || 0) > 0
                             ? `${dsaStats?.acceptedSubmissions || 0} / ${dsaStats?.totalSubmissions || 0} passed`
                             : "No submissions yet"}
@@ -1253,19 +1317,23 @@ export default function CandidateDashboard() {
                       {/* Stat 4: Company Connections */}
                       <div
                         onClick={() => setActiveTab("connections")}
-                        className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1A2C] border border-slate-200 dark:border-white/10 shadow-sm space-y-2 cursor-pointer hover:border-amber-500/40 transition-all group"
+                        className={`p-4 sm:p-5 rounded-2xl border shadow-xs space-y-2 cursor-pointer transition-all group ${
+                          isDark
+                            ? "bg-zinc-950 border-white/10 hover:border-white/30"
+                            : "bg-white border-zinc-200 hover:border-zinc-400"
+                        }`}
                       >
-                        <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-bold">
+                        <div className={`flex items-center justify-between text-xs font-bold ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                           <div className="flex items-center gap-2">
-                            <Building2 className="h-4 w-4 text-amber-500 group-hover:scale-110 transition-transform" />
+                            <Building2 className={`h-4 w-4 group-hover:scale-110 transition-transform ${isDark ? "text-zinc-300" : "text-zinc-700"}`} />
                             <span>Company Invites</span>
                           </div>
-                          <ArrowUpRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-amber-400" />
+                          <ArrowUpRight className={`h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity ${isDark ? "text-white" : "text-zinc-950"}`} />
                         </div>
-                        <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+                        <div className={`text-2xl sm:text-3xl font-black ${isDark ? "text-white" : "text-zinc-950"}`}>
                           {connectionsCount}
                         </div>
-                        <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate">
+                        <p className={`text-[11px] font-bold truncate ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                           {connectionsCount > 0
                             ? `${connectionsCount} recruiter connection${connectionsCount > 1 ? "s" : ""}`
                             : "No recruiter invites yet"}
@@ -1276,7 +1344,7 @@ export default function CandidateDashboard() {
 
                   {/* Recommended for You Section */}
                   <div className="space-y-3.5">
-                    <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                    <h3 className={`text-base font-extrabold ${isDark ? "text-white" : "text-zinc-950"}`}>
                       Recommended for You
                     </h3>
 
@@ -1284,19 +1352,31 @@ export default function CandidateDashboard() {
                       {/* Topic 1: System Design */}
                       <div
                         onClick={() => openBroadcastModal("System Design & Architecture")}
-                        className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1A2C] border border-slate-200 dark:border-white/10 shadow-sm hover:shadow-md cursor-pointer transition-all flex items-center gap-3.5 group"
+                        className={`p-4 sm:p-5 rounded-2xl border shadow-xs cursor-pointer transition-all flex items-center gap-3.5 group ${
+                          isDark
+                            ? "bg-zinc-950 border-white/10 hover:border-white/30"
+                            : "bg-white border-zinc-200 hover:border-zinc-400"
+                        }`}
                       >
-                        <div className="shrink-0 p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/30">
-                          <SystemDesignDiagramIcon />
+                        <div className={`shrink-0 p-2 rounded-xl border ${
+                          isDark ? "bg-zinc-900 border-white/10" : "bg-zinc-100 border-zinc-200"
+                        }`}>
+                          <SystemDesignDiagramIcon isDark={isDark} />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white group-hover:text-indigo-500 transition-colors">
+                          <h4 className={`text-xs sm:text-sm font-black transition-colors ${
+                            isDark ? "text-white" : "text-zinc-950"
+                          }`}>
                             System Design
                           </h4>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                          <p className={`text-[11px] truncate ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                             Build scalable distributed systems.
                           </p>
-                          <span className="inline-block mt-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                          <span className={`inline-block mt-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                            isDark
+                              ? "bg-white/10 text-zinc-200 border-white/15"
+                              : "bg-zinc-100 text-zinc-700 border-zinc-200"
+                          }`}>
                             1:1 Mentorship
                           </span>
                         </div>
@@ -1305,19 +1385,31 @@ export default function CandidateDashboard() {
                       {/* Topic 2: Dynamic Programming */}
                       <div
                         onClick={() => setActiveTab("problems")}
-                        className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1A2C] border border-slate-200 dark:border-white/10 shadow-sm hover:shadow-md cursor-pointer transition-all flex items-center gap-3.5 group"
+                        className={`p-4 sm:p-5 rounded-2xl border shadow-xs cursor-pointer transition-all flex items-center gap-3.5 group ${
+                          isDark
+                            ? "bg-zinc-950 border-white/10 hover:border-white/30"
+                            : "bg-white border-zinc-200 hover:border-zinc-400"
+                        }`}
                       >
-                        <div className="shrink-0 p-2 rounded-xl bg-slate-900 dark:bg-slate-950">
-                          <DynamicProgrammingIcon />
+                        <div className={`shrink-0 p-2 rounded-xl border ${
+                          isDark ? "bg-zinc-900 border-white/10" : "bg-zinc-100 border-zinc-200"
+                        }`}>
+                          <DynamicProgrammingIcon isDark={isDark} />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white group-hover:text-indigo-500 transition-colors">
+                          <h4 className={`text-xs sm:text-sm font-black transition-colors ${
+                            isDark ? "text-white" : "text-zinc-950"
+                          }`}>
                             Dynamic Programming
                           </h4>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                          <p className={`text-[11px] truncate ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                             Optimize recursive solutions.
                           </p>
-                          <span className="inline-block mt-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                          <span className={`inline-block mt-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                            isDark
+                              ? "bg-white/10 text-zinc-200 border-white/15"
+                              : "bg-zinc-100 text-zinc-700 border-zinc-200"
+                          }`}>
                             FlowCode Problems
                           </span>
                         </div>
@@ -1326,19 +1418,31 @@ export default function CandidateDashboard() {
                       {/* Topic 3: Behavioral Interview */}
                       <div
                         onClick={() => openBroadcastModal("Behavioral & Leadership STAR Method")}
-                        className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1A2C] border border-slate-200 dark:border-white/10 shadow-sm hover:shadow-md cursor-pointer transition-all flex items-center gap-3.5 group"
+                        className={`p-4 sm:p-5 rounded-2xl border shadow-xs cursor-pointer transition-all flex items-center gap-3.5 group ${
+                          isDark
+                            ? "bg-zinc-950 border-white/10 hover:border-white/30"
+                            : "bg-white border-zinc-200 hover:border-zinc-400"
+                        }`}
                       >
-                        <div className="shrink-0 p-2 rounded-xl bg-blue-50 dark:bg-blue-950/30">
-                          <BehavioralInterviewIcon />
+                        <div className={`shrink-0 p-2 rounded-xl border ${
+                          isDark ? "bg-zinc-900 border-white/10" : "bg-zinc-100 border-zinc-200"
+                        }`}>
+                          <BehavioralInterviewIcon isDark={isDark} />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white group-hover:text-indigo-500 transition-colors">
+                          <h4 className={`text-xs sm:text-sm font-black transition-colors ${
+                            isDark ? "text-white" : "text-zinc-950"
+                          }`}>
                             Behavioral Interview
                           </h4>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                          <p className={`text-[11px] truncate ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                             STAR method with senior leads.
                           </p>
-                          <span className="inline-block mt-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                          <span className={`inline-block mt-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                            isDark
+                              ? "bg-white/10 text-zinc-200 border-white/15"
+                              : "bg-zinc-100 text-zinc-700 border-zinc-200"
+                          }`}>
                             1:1 Coaching
                           </span>
                         </div>
@@ -1347,9 +1451,13 @@ export default function CandidateDashboard() {
                       {/* Topic 4: Explore All Topics */}
                       <div
                         onClick={() => setActiveTab("guidance")}
-                        className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0E1A2C] border border-slate-200 dark:border-white/10 shadow-sm hover:shadow-md hover:border-indigo-400/50 cursor-pointer transition-all flex items-center justify-center text-center group min-h-[76px]"
+                        className={`p-4 sm:p-5 rounded-2xl border shadow-xs cursor-pointer transition-all flex items-center justify-center text-center group min-h-[76px] ${
+                          isDark
+                            ? "bg-zinc-950 border-white/10 hover:border-white/30 text-white"
+                            : "bg-white border-zinc-200 hover:border-zinc-400 text-zinc-950"
+                        }`}
                       >
-                        <span className="text-sm font-black text-slate-800 dark:text-slate-100 group-hover:text-indigo-500 transition-colors">
+                        <span className="text-sm font-black">
                           Explore All Topics
                         </span>
                       </div>
@@ -1365,41 +1473,47 @@ export default function CandidateDashboard() {
                   {/* ── TWO REQUEST OPTIONS BANNER ── */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* Option 1: Direct Request Card */}
-                    <div className={`p-5 rounded-3xl border ${cardBg} border-cyan-500/30 flex flex-col justify-between space-y-3 relative overflow-hidden`}>
+                    <div className={`p-5 rounded-3xl border ${cardBg} flex flex-col justify-between space-y-3 relative overflow-hidden`}>
                       <div className="flex items-start gap-3">
-                        <div className="p-2.5 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shrink-0">
+                        <div className={`p-2.5 rounded-2xl border shrink-0 ${
+                          isDark ? "bg-zinc-900 text-zinc-100 border-white/10" : "bg-zinc-100 text-zinc-900 border-zinc-200"
+                        }`}>
                           <User className="h-5 w-5" />
                         </div>
                         <div>
-                          <span className="text-[10px] font-black uppercase tracking-wider text-cyan-400">Option 1</span>
-                          <h3 className="text-sm font-extrabold text-white">Direct Interviewer Request</h3>
-                          <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                          <span className={`text-[10px] font-black uppercase tracking-wider ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Option 1</span>
+                          <h3 className={`text-sm font-extrabold ${isDark ? "text-white" : "text-zinc-950"}`}>Direct Interviewer Request</h3>
+                          <p className={`text-xs mt-1 leading-relaxed ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                             Pick any verified interviewer from the list below and book directly into their availability calendar.
                           </p>
                         </div>
                       </div>
-                      <div className="text-[11px] text-slate-400 font-semibold flex items-center gap-1.5 pt-1">
+                      <div className={`text-[11px] font-semibold flex items-center gap-1.5 pt-1 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                         <span>👇 Select an interviewer below to book direct slot</span>
                       </div>
                     </div>
 
                     {/* Option 2: Broadcast Open Request Card */}
-                    <div className={`p-5 rounded-3xl border ${cardBg} border-teal-500/30 bg-gradient-to-br from-teal-500/5 via-cyan-500/5 to-transparent flex flex-col justify-between space-y-3 relative overflow-hidden`}>
+                    <div className={`p-5 rounded-3xl border ${cardBg} flex flex-col justify-between space-y-3 relative overflow-hidden`}>
                       <div className="flex items-start gap-3">
-                        <div className="p-2.5 rounded-2xl bg-teal-500/10 text-teal-300 border border-teal-500/20 shrink-0">
+                        <div className={`p-2.5 rounded-2xl border shrink-0 ${
+                          isDark ? "bg-zinc-900 text-zinc-100 border-white/10" : "bg-zinc-100 text-zinc-900 border-zinc-200"
+                        }`}>
                           <Zap className="h-5 w-5" />
                         </div>
                         <div>
-                          <span className="text-[10px] font-black uppercase tracking-wider text-teal-400">Option 2</span>
-                          <h3 className="text-sm font-extrabold text-white">Broadcast to Matching Interviewers</h3>
-                          <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                          <span className={`text-[10px] font-black uppercase tracking-wider ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Option 2</span>
+                          <h3 className={`text-sm font-extrabold ${isDark ? "text-white" : "text-zinc-950"}`}>Broadcast to Matching Interviewers</h3>
+                          <p className={`text-xs mt-1 leading-relaxed ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                             Send an open request to all verified interviewers matching your target role. The first available expert to accept will conduct your interview.
                           </p>
                         </div>
                       </div>
                       <button
                         onClick={openBroadcastModal}
-                        className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-teal-400 via-cyan-400 to-sky-400 text-[#0B151E] font-black text-xs shadow-lg hover:brightness-110 flex items-center justify-center gap-2 transition-all"
+                        className={`w-full py-2.5 px-4 rounded-xl font-black text-xs shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                          isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                        }`}
                       >
                         <Zap className="h-3.5 w-3.5 fill-current" /> Broadcast Open Request to Matching Pool
                       </button>
@@ -1407,16 +1521,20 @@ export default function CandidateDashboard() {
                   </div>
 
                   {/* Filter & Requirement Bar */}
-                  <div className={`p-6 rounded-3xl border shadow-xl space-y-4 ${cardBg}`}>
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+                  <div className={`p-6 rounded-3xl border shadow-sm space-y-4 ${cardBg}`}>
+                    <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4 ${
+                      isDark ? "border-white/10" : "border-zinc-200"
+                    }`}>
                       <div>
-                        <h2 className="text-base font-extrabold flex items-center gap-2 text-cyan-400">
+                        <h2 className={`text-base font-extrabold flex items-center gap-2 ${isDark ? "text-white" : "text-zinc-950"}`}>
                           <Users className="h-5 w-5" /> Matching Verified Interviewers
                         </h2>
-                        <p className="text-xs text-slate-400 mt-0.5">Filter by target role, language, and skills to find the perfect technical interviewer</p>
+                        <p className={`text-xs mt-0.5 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>Filter by target role, language, and skills to find the perfect technical interviewer</p>
                       </div>
                       <div className="flex items-center gap-2 self-start sm:self-auto">
-                        <span className="text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                        <span className={`text-xs font-bold px-3 py-1 rounded-full border ${
+                          isDark ? "bg-white/10 text-zinc-200 border-white/15" : "bg-zinc-100 text-zinc-700 border-zinc-200"
+                        }`}>
                           {matchingInterviewers.length} Interviewers Available
                         </span>
                       </div>
@@ -1425,7 +1543,7 @@ export default function CandidateDashboard() {
                     {/* Filter Controls */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div className="relative">
-                        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                        <Search className={`absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 ${isDark ? "text-zinc-400" : "text-zinc-500"}`} />
                         <input
                           type="text"
                           placeholder="Search by name, title, skill..."
@@ -1435,7 +1553,7 @@ export default function CandidateDashboard() {
                             fetchInterviewersData(token, filterRole, e.target.value);
                           }}
                           className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-xs outline-none ${
-                            isDark ? "bg-[#0B151E] border-white/10 text-white placeholder-slate-500" : "bg-slate-50 border-slate-200 text-slate-900"
+                            isDark ? "bg-zinc-900 border-white/10 text-white placeholder-zinc-500 focus:border-white/40" : "bg-zinc-50 border-zinc-200 text-zinc-950 placeholder-zinc-400 focus:border-zinc-950"
                           }`}
                         />
                       </div>
@@ -1473,9 +1591,9 @@ export default function CandidateDashboard() {
                   {/* Interviewer Cards Grid or Empty State */}
                   {matchingInterviewers.length === 0 ? (
                     <div className={`p-12 text-center rounded-3xl border ${cardBg} space-y-3`}>
-                      <Users className="h-10 w-10 text-slate-500 mx-auto" />
-                      <h4 className="text-sm font-extrabold text-slate-200">No Interviewers Found</h4>
-                      <p className="text-xs text-slate-400 max-w-sm mx-auto">
+                      <Users className={`h-10 w-10 mx-auto ${isDark ? "text-zinc-500" : "text-zinc-400"}`} />
+                      <h4 className={`text-sm font-extrabold ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>No Interviewers Found</h4>
+                      <p className={`text-xs max-w-sm mx-auto ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                         No registered interviewers match your current filter requirement. Try resetting your role or coding language filters.
                       </p>
                       <button
@@ -1485,7 +1603,9 @@ export default function CandidateDashboard() {
                           setInterviewerSearch("");
                           fetchInterviewersData(token, "", "");
                         }}
-                        className="px-4 py-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 text-xs font-bold hover:bg-cyan-400/20 transition-all"
+                        className={`px-4 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                          isDark ? "bg-zinc-900 text-white border-white/15 hover:bg-zinc-800" : "bg-zinc-100 text-zinc-900 border-zinc-300 hover:bg-zinc-200"
+                        }`}
                       >
                         Reset Filters
                       </button>
@@ -1503,59 +1623,71 @@ export default function CandidateDashboard() {
                         return (
                           <div
                             key={inv.interviewerId}
-                            className={`p-6 rounded-3xl border shadow-xl flex flex-col justify-between space-y-4 transition-all hover:border-cyan-500/40 ${cardBg}`}
+                            className={`p-6 rounded-3xl border shadow-sm flex flex-col justify-between space-y-4 transition-all ${cardBg} ${
+                              isDark ? "hover:border-white/30" : "hover:border-zinc-400"
+                            }`}
                           >
                             <div className="space-y-3.5">
                               {/* Header with Avatar & Match Score */}
                               <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-center gap-3">
-                                  <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-cyan-400 to-teal-400 p-0.5 shadow-md flex items-center justify-center">
-                                    <div className={`h-full w-full rounded-[14px] ${isDark ? "bg-[#0B151E]" : "bg-white"} flex items-center justify-center font-black text-base text-cyan-400`}>
-                                      {initial}
-                                    </div>
+                                  <div className={`h-12 w-12 rounded-2xl flex items-center justify-center font-black text-base shadow-xs ${
+                                    isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+                                  }`}>
+                                    {initial}
                                   </div>
                                   <div>
-                                    <h4 className="font-extrabold text-sm flex items-center gap-1.5">
+                                    <h4 className={`font-extrabold text-sm flex items-center gap-1.5 ${isDark ? "text-white" : "text-zinc-950"}`}>
                                       {fullName}
-                                      {inv.isVerified && <CheckCircle2 className="h-4 w-4 text-emerald-400" />}
+                                      {inv.isVerified && <CheckCircle2 className="h-4 w-4 text-emerald-500" />}
                                     </h4>
-                                    <p className="text-xs text-cyan-400 font-bold">{inv.title || "Technical Interviewer"}</p>
-                                    <p className="text-[11px] text-slate-400">{inv.department || "Engineering"} {inv.company?.companyName ? `• ${inv.company.companyName}` : ""}</p>
+                                    <p className={`text-xs font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>{inv.title || "Technical Interviewer"}</p>
+                                    <p className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>{inv.department || "Engineering"} {inv.company?.companyName ? `• ${inv.company.companyName}` : ""}</p>
                                   </div>
                                 </div>
 
                                 {/* Match Score Badge */}
-                                <span className="text-[11px] font-black px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 flex items-center gap-1 shadow-sm">
-                                  <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+                                <span className={`text-[11px] font-black px-3 py-1 rounded-full border flex items-center gap-1 ${
+                                  isDark ? "bg-white/10 border-white/15 text-zinc-100" : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                                }`}>
+                                  <Sparkles className="h-3.5 w-3.5" />
                                   {inv.matchScore || 90}% Skill Match
                                 </span>
                               </div>
 
                               {/* Specializations Badges */}
                               <div className="space-y-1">
-                                <span className="text-[10px] uppercase font-bold text-slate-400">Specializations</span>
+                                <span className={`text-[10px] uppercase font-bold ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Specializations</span>
                                 <div className="flex flex-wrap gap-1">
                                   {specs.length > 0 ? (
                                     specs.map((s, i) => (
-                                      <span key={i} className="text-[10px] px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 font-medium">
+                                      <span key={i} className={`text-[10px] px-2 py-0.5 rounded-lg border font-medium ${
+                                        isDark ? "bg-zinc-900 border-white/10 text-zinc-300" : "bg-zinc-100 border-zinc-200 text-zinc-700"
+                                      }`}>
                                         {s}
                                       </span>
                                     ))
                                   ) : (
-                                    <span className="text-[11px] text-slate-500 italic">Full Stack, System Design, DSA</span>
+                                    <span className={`text-[11px] italic ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>Full Stack, System Design, DSA</span>
                                   )}
                                 </div>
                               </div>
 
                               {/* Matched Skills with Candidate */}
                               {Array.isArray(inv.matchedSkills) && inv.matchedSkills.length > 0 && (
-                                <div className="space-y-1 p-2.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
-                                  <span className="text-[10px] uppercase font-extrabold text-emerald-400 flex items-center gap-1">
-                                    <CheckCircle2 className="h-3 w-3 text-emerald-400" /> Matches Your Skills ({inv.matchedSkills.length})
+                                <div className={`space-y-1 p-2.5 rounded-xl border ${
+                                  isDark ? "bg-zinc-900 border-white/10" : "bg-zinc-50 border-zinc-200"
+                                }`}>
+                                  <span className={`text-[10px] uppercase font-extrabold flex items-center gap-1 ${
+                                    isDark ? "text-zinc-200" : "text-zinc-800"
+                                  }`}>
+                                    <CheckCircle2 className="h-3 w-3 text-emerald-500" /> Matches Your Skills ({inv.matchedSkills.length})
                                   </span>
                                   <div className="flex flex-wrap gap-1 pt-0.5">
                                     {inv.matchedSkills.map((ms, idx) => (
-                                      <span key={idx} className="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
+                                      <span key={idx} className={`text-[10px] px-2 py-0.5 rounded-md border font-semibold ${
+                                        isDark ? "bg-white/10 border-white/15 text-zinc-200" : "bg-white border-zinc-300 text-zinc-800"
+                                      }`}>
                                         {ms}
                                       </span>
                                     ))}
@@ -1565,16 +1697,20 @@ export default function CandidateDashboard() {
 
                               {/* Availability */}
                               <div className="space-y-1">
-                                <span className="text-[10px] uppercase font-bold text-slate-400">Next Available Slots</span>
+                                <span className={`text-[10px] uppercase font-bold ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Next Available Slots</span>
                                 <div className="flex flex-wrap gap-1.5">
                                   {slots.length > 0 ? (
                                     slots.slice(0, 3).map((slot, i) => (
-                                      <span key={i} className="text-[10px] px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 font-mono">
+                                      <span key={i} className={`text-[10px] px-2 py-0.5 rounded-md border font-mono ${
+                                        isDark ? "bg-zinc-900 border-white/10 text-zinc-200" : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                                      }`}>
                                         🕒 {slot}
                                       </span>
                                     ))
                                   ) : (
-                                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 font-mono">
+                                    <span className={`text-[10px] px-2 py-0.5 rounded-md border font-mono ${
+                                      isDark ? "bg-zinc-900 border-white/10 text-zinc-200" : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                                    }`}>
                                       🕒 Available upon request
                                     </span>
                                   )}
@@ -1585,7 +1721,9 @@ export default function CandidateDashboard() {
                             {/* Action Button */}
                             <button
                               onClick={() => openBookingModal(inv)}
-                              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-400 via-cyan-400 to-teal-400 text-[#0B151E] font-extrabold text-xs shadow-md hover:brightness-110 flex items-center justify-center gap-1.5 transition-all"
+                              className={`w-full py-2.5 rounded-xl font-extrabold text-xs shadow-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                                isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                              }`}
                             >
                               <Send className="h-3.5 w-3.5" /> Request 1-to-1 Interview
                             </button>
@@ -1596,16 +1734,15 @@ export default function CandidateDashboard() {
                   )}
 
                   {/* Submitted Interview Requests Section */}
-                  {/* Summary of submitted requests */}
                   {myRequests.length > 0 && (
-                    <div className={`p-6 rounded-3xl border shadow-xl space-y-4 ${cardBg}`}>
-                      <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                        <h3 className="text-sm font-extrabold flex items-center gap-2 text-cyan-400">
+                    <div className={`p-6 rounded-3xl border shadow-sm space-y-4 ${cardBg}`}>
+                      <div className={`flex items-center justify-between border-b pb-3 ${isDark ? "border-white/10" : "border-zinc-200"}`}>
+                        <h3 className={`text-sm font-extrabold flex items-center gap-2 ${isDark ? "text-white" : "text-zinc-950"}`}>
                           <MessageSquare className="h-4 w-4" /> My Submitted Interview Requests
                         </h3>
                         <button
                           onClick={() => setActiveTab("requests")}
-                          className="text-xs text-cyan-400 hover:underline font-bold flex items-center gap-1"
+                          className={`text-xs hover:underline font-bold flex items-center gap-1 ${isDark ? "text-zinc-200" : "text-zinc-800"}`}
                         >
                           View Full Requests Tab ({myRequests.length}) <ArrowRight className="h-3.5 w-3.5" />
                         </button>
@@ -1625,47 +1762,45 @@ export default function CandidateDashboard() {
                             >
                               <div className="space-y-1.5">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <h4 className="font-extrabold text-xs text-slate-100">{req.roleRequirement}</h4>
+                                  <h4 className={`font-extrabold text-xs ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>{req.roleRequirement}</h4>
 
                                   {/* Request Type Badge */}
-                                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full flex items-center gap-1 ${
-                                    isOpenPool
-                                      ? "bg-teal-500/15 text-teal-300 border border-teal-500/30"
-                                      : "bg-sky-500/15 text-sky-300 border border-sky-500/30"
+                                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full flex items-center gap-1 border ${
+                                    isDark ? "bg-white/10 text-zinc-200 border-white/15" : "bg-zinc-200/70 text-zinc-800 border-zinc-300"
                                   }`}>
                                     {isOpenPool ? "⚡ Broadcast to Matching Pool" : "🎯 Direct Request"}
                                   </span>
 
                                   {/* Status Badge */}
-                                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase ${
+                                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase border ${
                                     req.status === "accepted"
-                                      ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                                      ? isDark ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/30" : "bg-emerald-50 text-emerald-700 border-emerald-200"
                                       : req.status === "rejected"
-                                      ? "bg-red-500/20 text-red-400 border border-red-500/30"
-                                      : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
+                                      ? isDark ? "bg-red-500/20 text-red-300 border-red-500/30" : "bg-red-50 text-red-700 border-red-200"
+                                      : isDark ? "bg-amber-500/20 text-amber-300 border-amber-500/30" : "bg-amber-50 text-amber-700 border-amber-200"
                                   }`}>
                                     {req.status}
                                   </span>
                                 </div>
 
-                                <p className="text-[11px] text-slate-400">
+                                <p className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                                   {req.status === "accepted" ? (
-                                    <span className="text-emerald-400 font-bold">
+                                    <span className={isDark ? "text-emerald-400 font-bold" : "text-emerald-700 font-bold"}>
                                       ✓ Accepted by {assignedInterviewerName || "Interviewer"}
                                     </span>
                                   ) : isOpenPool ? (
-                                    <span className="text-slate-300">
+                                    <span>
                                       Awaiting first matching interviewer to accept
                                     </span>
                                   ) : (
                                     <span>
-                                      Interviewer: <strong className="text-slate-200">{assignedInterviewerName || "Interviewer"}</strong>
+                                      Interviewer: <strong className={isDark ? "text-zinc-200" : "text-zinc-900"}>{assignedInterviewerName || "Interviewer"}</strong>
                                     </span>
                                   )}{" "}
-                                  • Language: <span className="font-mono text-cyan-300">{req.language}</span> • Date: {req.scheduledDate} ({req.scheduledTime})
+                                  • Language: <span className={`font-mono font-semibold ${isDark ? "text-zinc-200" : "text-zinc-900"}`}>{req.language}</span> • Date: {req.scheduledDate} ({req.scheduledTime})
                                 </p>
 
-                                <p className="text-[10px] font-mono text-cyan-400 font-bold">Room Code: {req.roomCode}</p>
+                                <p className={`text-[10px] font-mono font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Room Code: {req.roomCode}</p>
                               </div>
 
                             <div className="flex items-center gap-2 self-start sm:self-auto">
@@ -1673,8 +1808,10 @@ export default function CandidateDashboard() {
                                 const linkState = getMeetingLinkStatus(req);
                                 if (linkState.state === "UPCOMING") {
                                   return (
-                                    <div className="px-3.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold flex items-center gap-1.5">
-                                      <Lock className="h-3.5 w-3.5 text-amber-400" />
+                                    <div className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 ${
+                                      isDark ? "bg-amber-500/10 border-amber-500/30 text-amber-300" : "bg-amber-50 border-amber-200 text-amber-800"
+                                    }`}>
+                                      <Lock className="h-3.5 w-3.5" />
                                       <span>{linkState.label}</span>
                                     </div>
                                   );
@@ -1685,17 +1822,21 @@ export default function CandidateDashboard() {
                                       href={req.meetingLink}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-black font-black text-xs shadow-md hover:brightness-110 flex items-center gap-1.5 transition-all animate-pulse"
+                                      className={`px-4 py-2 rounded-xl font-black text-xs shadow-sm flex items-center gap-1.5 transition-all animate-pulse ${
+                                        isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                                      }`}
                                     >
-                                      <Video className="h-3.5 w-3.5 text-black fill-current" /> Join Google Meet Call
+                                      <Video className="h-3.5 w-3.5 fill-current" /> Join Google Meet Call
                                     </a>
                                   );
                                 }
                                 if (linkState.state === "EXPIRED_UNCOMPLETED") {
                                   if (req.newLinkRequested && req.newLinkStatus === "pending") {
                                     return (
-                                      <div className="px-3.5 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold flex items-center gap-1.5">
-                                        <Clock className="h-3.5 w-3.5 animate-spin text-cyan-400" />
+                                      <div className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 ${
+                                        isDark ? "bg-white/10 border-white/15 text-zinc-200" : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                                      }`}>
+                                        <Clock className="h-3.5 w-3.5 animate-spin" />
                                         <span>Renewal Requested</span>
                                       </div>
                                     );
@@ -1703,7 +1844,9 @@ export default function CandidateDashboard() {
                                   return (
                                     <button
                                       onClick={() => openRequestLinkModal(req)}
-                                      className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-black text-xs font-black hover:brightness-110 flex items-center gap-1.5 shadow-sm"
+                                      className={`px-3.5 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-xs ${
+                                        isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                                      }`}
                                     >
                                       <RotateCcw className="h-3.5 w-3.5" /> Request New Link
                                     </button>
@@ -1715,7 +1858,9 @@ export default function CandidateDashboard() {
                               {req.status === "completed" && (
                                 <button
                                   onClick={() => handleOpenFeedbackView(req.requestId)}
-                                  className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 text-black font-extrabold text-xs shadow-md hover:brightness-110 flex items-center gap-1.5 transition-all"
+                                  className={`px-3.5 py-1.5 rounded-xl font-extrabold text-xs shadow-xs flex items-center gap-1.5 transition-all ${
+                                    isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                                  }`}
                                 >
                                   <Star className="h-3.5 w-3.5 fill-current" /> View Evaluation & Ratings
                                 </button>
@@ -1734,14 +1879,16 @@ export default function CandidateDashboard() {
               {activeTab === "requests" && (
                 <div className="space-y-6 animate-in fade-in duration-200">
                   {/* Top Header Card */}
-                  <div className={`p-6 rounded-3xl border shadow-2xl relative overflow-hidden ${cardBg}`}>
+                  <div className={`p-6 rounded-3xl border shadow-sm relative overflow-hidden ${cardBg}`}>
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                       <div className="space-y-1.5">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                        <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border ${
+                          isDark ? "bg-white/10 text-zinc-200 border-white/15" : "bg-zinc-100 text-zinc-700 border-zinc-200"
+                        }`}>
                           <Send className="h-3.5 w-3.5" /> Request Lifecycle & Active Meet Links
                         </div>
-                        <h2 className="text-xl sm:text-2xl font-black text-slate-100">My Interview Requests</h2>
-                        <p className="text-xs text-slate-400 max-w-xl">
+                        <h2 className={`text-xl sm:text-2xl font-black ${isDark ? "text-white" : "text-zinc-950"}`}>My Interview Requests</h2>
+                        <p className={`text-xs max-w-xl ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                           Track your direct 1-to-1 interview requests and broadcast pool sessions. When accepted by an interviewer, your dedicated Google Meet link is immediately activated below.
                         </p>
                       </div>
@@ -1749,58 +1896,68 @@ export default function CandidateDashboard() {
                       <div className="flex flex-wrap items-center gap-2.5">
                         <button
                           onClick={openBroadcastModal}
-                          className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-teal-400 via-cyan-400 to-sky-400 text-[#0B151E] font-black text-xs shadow-lg hover:brightness-110 flex items-center gap-2 transition-all"
+                          className={`px-4 py-2.5 rounded-2xl font-black text-xs shadow-xs flex items-center gap-2 transition-all cursor-pointer ${
+                            isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                          }`}
                         >
                           <Zap className="h-4 w-4 fill-current" /> Broadcast New Request
                         </button>
                         <button
                           onClick={() => setActiveTab("interviewers")}
-                          className="px-4 py-2.5 rounded-2xl border border-white/10 hover:bg-white/5 text-slate-200 font-bold text-xs flex items-center gap-1.5 transition-all"
+                          className={`px-4 py-2.5 rounded-2xl border font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer ${
+                            isDark ? "border-white/15 bg-zinc-900 hover:bg-zinc-800 text-zinc-100" : "border-zinc-300 bg-zinc-100 hover:bg-zinc-200 text-zinc-900"
+                          }`}
                         >
-                          <Users className="h-4 w-4 text-cyan-400" /> Browse Interviewers
+                          <Users className="h-4 w-4" /> Browse Interviewers
                         </button>
                       </div>
                     </div>
 
                     {/* Quick Metric Cards */}
-                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-6 border-t border-white/5 mt-6">
+                    <div className={`grid grid-cols-2 sm:grid-cols-5 gap-3 pt-6 border-t mt-6 ${isDark ? "border-white/10" : "border-zinc-200"}`}>
                       <div className={`p-3.5 rounded-2xl border ${innerBg}`}>
-                        <span className="text-[10px] font-bold uppercase text-slate-400 block mb-1">Total Requests</span>
-                        <p className="text-xl font-black text-slate-100">{myRequests.length}</p>
+                        <span className={`text-[10px] font-bold uppercase block mb-1 ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Total Requests</span>
+                        <p className={`text-xl font-black ${isDark ? "text-white" : "text-zinc-950"}`}>{myRequests.length}</p>
                       </div>
 
-                      <div className={`p-3.5 rounded-2xl border bg-emerald-500/5 border-emerald-500/20`}>
-                        <span className="text-[10px] font-bold uppercase text-emerald-400 block mb-1 flex items-center gap-1">
+                      <div className={`p-3.5 rounded-2xl border ${
+                        isDark ? "bg-emerald-500/10 border-emerald-500/25" : "bg-emerald-50 border-emerald-200"
+                      }`}>
+                        <span className={`text-[10px] font-bold uppercase block mb-1 flex items-center gap-1 ${isDark ? "text-emerald-400" : "text-emerald-700"}`}>
                           <CheckCircle2 className="h-3 w-3" /> Accepted (Active Meets)
                         </span>
-                        <p className="text-xl font-black text-emerald-300">
+                        <p className={`text-xl font-black ${isDark ? "text-emerald-300" : "text-emerald-800"}`}>
                           {myRequests.filter((r) => r.status === "accepted").length}
                         </p>
                       </div>
 
-                      <div className={`p-3.5 rounded-2xl border bg-purple-500/5 border-purple-500/20`}>
-                        <span className="text-[10px] font-bold uppercase text-purple-400 block mb-1 flex items-center gap-1">
+                      <div className={`p-3.5 rounded-2xl border ${innerBg}`}>
+                        <span className={`text-[10px] font-bold uppercase block mb-1 flex items-center gap-1 ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
                           <Star className="h-3 w-3 fill-current" /> Completed & Rated
                         </span>
-                        <p className="text-xl font-black text-purple-300">
+                        <p className={`text-xl font-black ${isDark ? "text-white" : "text-zinc-950"}`}>
                           {myRequests.filter((r) => r.status === "completed").length}
                         </p>
                       </div>
 
-                      <div className={`p-3.5 rounded-2xl border bg-amber-500/5 border-amber-500/20`}>
-                        <span className="text-[10px] font-bold uppercase text-amber-400 block mb-1 flex items-center gap-1">
+                      <div className={`p-3.5 rounded-2xl border ${
+                        isDark ? "bg-amber-500/10 border-amber-500/25" : "bg-amber-50 border-amber-200"
+                      }`}>
+                        <span className={`text-[10px] font-bold uppercase block mb-1 flex items-center gap-1 ${isDark ? "text-amber-400" : "text-amber-700"}`}>
                           <Clock className="h-3 w-3" /> Pending Review
                         </span>
-                        <p className="text-xl font-black text-amber-300">
+                        <p className={`text-xl font-black ${isDark ? "text-amber-300" : "text-amber-800"}`}>
                           {myRequests.filter((r) => r.status === "pending").length}
                         </p>
                       </div>
 
-                      <div className={`p-3.5 rounded-2xl border bg-red-500/5 border-red-500/20`}>
-                        <span className="text-[10px] font-bold uppercase text-red-400 block mb-1 flex items-center gap-1">
+                      <div className={`p-3.5 rounded-2xl border ${
+                        isDark ? "bg-red-500/10 border-red-500/25" : "bg-red-50 border-red-200"
+                      }`}>
+                        <span className={`text-[10px] font-bold uppercase block mb-1 flex items-center gap-1 ${isDark ? "text-red-400" : "text-red-700"}`}>
                           <XCircle className="h-3 w-3" /> Declined / Rejected
                         </span>
-                        <p className="text-xl font-black text-red-300">
+                        <p className={`text-xl font-black ${isDark ? "text-red-300" : "text-red-800"}`}>
                           {myRequests.filter((r) => r.status === "rejected").length}
                         </p>
                       </div>
@@ -1808,7 +1965,7 @@ export default function CandidateDashboard() {
                   </div>
 
                   {/* Filter Tabs & Search Bar */}
-                  <div className={`p-4 rounded-3xl border shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${cardBg}`}>
+                  <div className={`p-4 rounded-3xl border shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${cardBg}`}>
                     {/* Status Tabs */}
                     <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
                       {[
@@ -1821,36 +1978,36 @@ export default function CandidateDashboard() {
                         <button
                           key={tab.id}
                           onClick={() => setRequestStatusFilter(tab.id)}
-                          className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all ${
+                          className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all cursor-pointer ${
                             requestStatusFilter === tab.id
-                              ? tab.id === "accepted"
-                                ? "bg-emerald-500 text-black shadow-md"
-                                : tab.id === "pending"
-                                ? "bg-amber-500 text-black shadow-md"
-                                : tab.id === "rejected"
-                                ? "bg-red-500 text-white shadow-md"
-                                : "bg-cyan-500 text-black shadow-md"
+                              ? isDark
+                                ? "bg-white text-black shadow-xs"
+                                : "bg-zinc-950 text-white shadow-xs"
                               : isDark
-                              ? "text-slate-400 hover:text-white hover:bg-white/5 border border-white/5"
-                              : "text-slate-600 hover:bg-slate-100 border border-slate-200"
+                              ? "text-zinc-400 hover:text-white hover:bg-white/5 border border-white/10"
+                              : "text-zinc-600 hover:bg-zinc-100 border border-zinc-200"
                           }`}
                         >
                           <span>{tab.label}</span>
-                          <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/20 font-mono">{tab.count}</span>
+                          <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                            requestStatusFilter === tab.id
+                              ? isDark ? "bg-black/15 text-black" : "bg-white/20 text-white"
+                              : isDark ? "bg-zinc-800 text-zinc-300" : "bg-zinc-200 text-zinc-700"
+                          }`}>{tab.count}</span>
                         </button>
                       ))}
                     </div>
 
                     {/* Search Input */}
                     <div className="relative w-full sm:w-64">
-                      <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                      <Search className={`absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 ${isDark ? "text-zinc-400" : "text-zinc-500"}`} />
                       <input
                         type="text"
                         placeholder="Search role, language, room code..."
                         value={requestSearchQuery}
                         onChange={(e) => setRequestSearchQuery(e.target.value)}
                         className={`w-full pl-9 pr-3 py-1.5 rounded-xl border text-xs outline-none ${
-                          isDark ? "bg-[#0B151E] border-white/10 text-white placeholder-slate-500" : "bg-slate-50 border-slate-200 text-slate-900"
+                          isDark ? "bg-zinc-900 border-white/10 text-white placeholder-zinc-500 focus:border-white/40" : "bg-zinc-50 border-zinc-200 text-zinc-950 placeholder-zinc-400 focus:border-zinc-950"
                         }`}
                       />
                     </div>
@@ -1875,9 +2032,9 @@ export default function CandidateDashboard() {
                     if (filtered.length === 0) {
                       return (
                         <div className={`p-16 text-center rounded-3xl border ${cardBg} space-y-4`}>
-                          <MessageSquare className="h-10 w-10 text-slate-500 mx-auto" />
-                          <h4 className="text-base font-extrabold text-slate-200">No Requests Found</h4>
-                          <p className="text-xs text-slate-400 max-w-sm mx-auto">
+                          <MessageSquare className={`h-10 w-10 mx-auto ${isDark ? "text-zinc-500" : "text-zinc-400"}`} />
+                          <h4 className={`text-base font-extrabold ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>No Requests Found</h4>
+                          <p className={`text-xs max-w-sm mx-auto ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                             {requestStatusFilter === "all"
                               ? "You haven't submitted any interview requests yet. Request a specific interviewer or broadcast to the matching pool."
                               : `No interview requests match the "${requestStatusFilter}" status filter.`}
@@ -1885,13 +2042,17 @@ export default function CandidateDashboard() {
                           <div className="flex items-center justify-center gap-3 pt-2">
                             <button
                               onClick={openBroadcastModal}
-                              className="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-400 to-cyan-400 text-[#0B151E] text-xs font-black"
+                              className={`px-4 py-2 rounded-xl text-xs font-black ${
+                                isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                              }`}
                             >
                               ⚡ Broadcast Open Request
                             </button>
                             <button
                               onClick={() => setActiveTab("interviewers")}
-                              className="px-4 py-2 rounded-xl border border-white/10 text-slate-200 text-xs font-bold hover:bg-white/5"
+                              className={`px-4 py-2 rounded-xl border text-xs font-bold ${
+                                isDark ? "border-white/15 bg-zinc-900 text-zinc-200 hover:bg-zinc-800" : "border-zinc-300 bg-zinc-100 text-zinc-900 hover:bg-zinc-200"
+                              }`}
                             >
                               Browse Matching Interviewers
                             </button>
@@ -1919,27 +2080,27 @@ export default function CandidateDashboard() {
                           return (
                             <div
                               key={req.requestId}
-                              className={`p-6 rounded-3xl border shadow-xl transition-all space-y-4 ${cardBg} ${
+                              className={`p-6 rounded-3xl border shadow-sm transition-all space-y-4 ${cardBg} ${
                                 isAccepted
-                                  ? "border-emerald-500/40 bg-gradient-to-r from-emerald-500/5 via-transparent to-transparent hover:border-emerald-400"
+                                  ? isDark ? "border-emerald-500/40 hover:border-emerald-400" : "border-emerald-300 hover:border-emerald-400"
                                   : isPending
-                                  ? "border-amber-500/40 hover:border-amber-400"
+                                  ? isDark ? "border-amber-500/40 hover:border-amber-400" : "border-amber-300 hover:border-amber-400"
                                   : isRejected
-                                  ? "border-red-500/30 opacity-90"
-                                  : "border-white/10"
+                                  ? isDark ? "border-red-500/30 opacity-90" : "border-red-200 opacity-95"
+                                  : ""
                               }`}
                             >
                               {/* Header: Role, Badges & Room Code */}
-                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+                              <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4 ${
+                                isDark ? "border-white/10" : "border-zinc-200"
+                              }`}>
                                 <div className="space-y-1">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <h3 className="font-black text-base text-slate-100">{req.roleRequirement}</h3>
+                                    <h3 className={`font-black text-base ${isDark ? "text-white" : "text-zinc-950"}`}>{req.roleRequirement}</h3>
 
                                     {/* Request Mode Badge */}
                                     <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full border ${
-                                      isOpenPool
-                                        ? "bg-teal-500/15 text-teal-300 border-teal-500/30"
-                                        : "bg-sky-500/15 text-sky-300 border-sky-500/30"
+                                      isDark ? "bg-white/10 text-zinc-200 border-white/15" : "bg-zinc-100 text-zinc-700 border-zinc-200"
                                     }`}>
                                       {isOpenPool ? "⚡ Broadcast to Matching Pool" : "🎯 Direct Request"}
                                     </span>
@@ -1947,31 +2108,31 @@ export default function CandidateDashboard() {
                                     {/* Status Badge */}
                                     <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase border ${
                                       isAccepted
-                                        ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/40"
+                                        ? isDark ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/40" : "bg-emerald-50 text-emerald-700 border-emerald-200"
                                         : isPending
-                                        ? "bg-amber-500/20 text-amber-300 border-amber-400/40"
+                                        ? isDark ? "bg-amber-500/20 text-amber-300 border-amber-400/40" : "bg-amber-50 text-amber-700 border-amber-200"
                                         : isCompleted
-                                        ? "bg-purple-500/20 text-purple-300 border-purple-400/40"
-                                        : "bg-red-500/20 text-red-300 border-red-400/40"
+                                        ? isDark ? "bg-white/10 text-zinc-100 border-white/20" : "bg-zinc-200 text-zinc-900 border-zinc-300"
+                                        : isDark ? "bg-red-500/20 text-red-300 border-red-400/40" : "bg-red-50 text-red-700 border-red-200"
                                     }`}>
                                       {req.status}
                                     </span>
                                   </div>
 
-                                  <p className="text-xs text-slate-400">
+                                  <p className={`text-xs ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                                     {isAccepted ? (
-                                      <span className="text-emerald-400 font-bold flex items-center gap-1">
+                                      <span className={`font-bold flex items-center gap-1 ${isDark ? "text-emerald-400" : "text-emerald-700"}`}>
                                         <CheckCircle2 className="h-3.5 w-3.5" />
                                         Accepted by {assignedName || "Assigned Interviewer"} ({assignedInterviewer?.email || "Confirmed"})
                                       </span>
                                     ) : isOpenPool ? (
-                                      <span className="text-amber-300 font-bold flex items-center gap-1">
+                                      <span className={`font-bold flex items-center gap-1 ${isDark ? "text-amber-300" : "text-amber-700"}`}>
                                         <Clock className="h-3.5 w-3.5" />
                                         Awaiting first matching interviewer to accept & claim
                                       </span>
                                     ) : (
                                       <span>
-                                        Direct request to: <strong className="text-slate-200">{assignedName || "Interviewer"}</strong>
+                                        Direct request to: <strong className={isDark ? "text-zinc-200" : "text-zinc-900"}>{assignedName || "Interviewer"}</strong>
                                       </span>
                                     )}
                                   </p>
@@ -1979,41 +2140,43 @@ export default function CandidateDashboard() {
 
                                 {/* Room Code Badge */}
                                 <div className={`px-3 py-1.5 rounded-xl border flex items-center gap-2 self-start sm:self-auto ${innerBg}`}>
-                                  <span className="text-[10px] uppercase font-bold text-slate-400">Room Code:</span>
-                                  <span className="font-mono font-bold text-xs text-cyan-400">{req.roomCode}</span>
+                                  <span className={`text-[10px] uppercase font-bold ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Room Code:</span>
+                                  <span className={`font-mono font-bold text-xs ${isDark ? "text-white" : "text-zinc-950"}`}>{req.roomCode}</span>
                                 </div>
                               </div>
 
                               {/* Details Grid */}
                               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                                 <div className={`p-3 rounded-xl border space-y-1 ${innerBg}`}>
-                                  <span className="text-[10px] font-bold text-slate-400 uppercase">Coding Language</span>
-                                  <p className="font-mono font-bold text-cyan-400">{req.language || "JavaScript"}</p>
+                                  <span className={`text-[10px] font-bold uppercase ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Coding Language</span>
+                                  <p className={`font-mono font-bold ${isDark ? "text-white" : "text-zinc-950"}`}>{req.language || "JavaScript"}</p>
                                 </div>
 
                                 <div className={`p-3 rounded-xl border space-y-1 ${innerBg}`}>
-                                  <span className="text-[10px] font-bold text-slate-400 uppercase">Scheduled Date & Time</span>
-                                  <p className="font-bold text-slate-200">📅 {req.scheduledDate} ({req.scheduledTime})</p>
+                                  <span className={`text-[10px] font-bold uppercase ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Scheduled Date & Time</span>
+                                  <p className={`font-bold ${isDark ? "text-zinc-200" : "text-zinc-900"}`}>📅 {req.scheduledDate} ({req.scheduledTime})</p>
                                 </div>
 
                                 <div className={`p-3 rounded-xl border space-y-1 ${innerBg}`}>
-                                  <span className="text-[10px] font-bold text-slate-400 uppercase">Focus Topics</span>
+                                  <span className={`text-[10px] font-bold uppercase ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Focus Topics</span>
                                   <div className="flex flex-wrap gap-1 mt-0.5">
                                     {topics.length > 0 ? (
                                       topics.map((t, idx) => (
-                                        <span key={idx} className="text-[10px] px-1.5 py-0.2 rounded bg-cyan-500/10 text-cyan-300 font-bold border border-cyan-500/20">
+                                        <span key={idx} className={`text-[10px] px-1.5 py-0.2 rounded font-bold border ${
+                                          isDark ? "bg-white/10 text-zinc-200 border-white/15" : "bg-white text-zinc-800 border-zinc-300"
+                                        }`}>
                                           {t}
                                         </span>
                                       ))
                                     ) : (
-                                      <span className="text-slate-500 italic">Full Stack & DSA</span>
+                                      <span className={`italic ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>Full Stack & DSA</span>
                                     )}
                                   </div>
                                 </div>
 
                                 <div className={`p-3 rounded-xl border space-y-1 ${innerBg}`}>
-                                  <span className="text-[10px] font-bold text-slate-400 uppercase">Session Status</span>
-                                  <p className="font-bold text-slate-200">
+                                  <span className={`text-[10px] font-bold uppercase ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Session Status</span>
+                                  <p className={`font-bold ${isDark ? "text-zinc-200" : "text-zinc-900"}`}>
                                     {isAccepted ? "🟢 Confirmed & Live" : isPending ? "🟡 Waiting Review" : "🔴 Closed"}
                                   </p>
                                 </div>
@@ -2022,19 +2185,21 @@ export default function CandidateDashboard() {
                                {/* Candidate Message/Notes if provided */}
                               {req.candidateNotes && (
                                 <div className={`p-3.5 rounded-xl border text-xs ${innerBg}`}>
-                                  <span className="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">My Notes to Interviewer:</span>
-                                  <p className="text-slate-300 leading-relaxed italic">"{req.candidateNotes}"</p>
+                                  <span className={`text-[10px] font-bold uppercase block mb-0.5 ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>My Notes to Interviewer:</span>
+                                  <p className={`leading-relaxed italic ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>"{req.candidateNotes}"</p>
                                 </div>
                               )}
 
                               {/* Dropped / Declined Alert & Re-route Actions */}
                               {isRejected && (
-                                <div className="p-4 rounded-2xl border border-red-500/30 bg-red-500/10 space-y-3">
-                                  <div className="flex items-start gap-2.5 text-xs text-red-300">
-                                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-400" />
+                                <div className={`p-4 rounded-2xl border space-y-3 ${
+                                  isDark ? "border-red-500/30 bg-red-500/10" : "border-red-200 bg-red-50"
+                                }`}>
+                                  <div className={`flex items-start gap-2.5 text-xs ${isDark ? "text-red-300" : "text-red-800"}`}>
+                                    <AlertCircle className={`h-4 w-4 shrink-0 mt-0.5 ${isDark ? "text-red-400" : "text-red-600"}`} />
                                     <div>
-                                      <p className="font-extrabold text-red-200">Request Declined / Dropped</p>
-                                      <p className="text-red-300/80 text-[11px] leading-relaxed">
+                                      <p className={`font-extrabold ${isDark ? "text-red-200" : "text-red-900"}`}>Request Declined / Dropped</p>
+                                      <p className={`text-[11px] leading-relaxed ${isDark ? "text-red-300/80" : "text-red-700"}`}>
                                         The interviewer was unable to take this slot. You can instantly re-route this request to all available expert interviewers in the Open Pool, or pick another verified expert.
                                       </p>
                                     </div>
@@ -2044,7 +2209,9 @@ export default function CandidateDashboard() {
                                     <button
                                       onClick={() => handleRerouteToOpenPool(req.requestId)}
                                       disabled={actionLoading === req.requestId}
-                                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-400 via-cyan-400 to-sky-400 text-[#0B151E] font-black text-xs shadow-md hover:brightness-110 transition-all flex items-center gap-1.5"
+                                      className={`px-4 py-2 rounded-xl font-black text-xs shadow-xs transition-all flex items-center gap-1.5 ${
+                                        isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                                      }`}
                                     >
                                       {actionLoading === req.requestId ? (
                                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -2057,7 +2224,9 @@ export default function CandidateDashboard() {
                                     <button
                                       onClick={() => setReassignModal(req)}
                                       disabled={actionLoading === req.requestId}
-                                      className="px-4 py-2 rounded-xl border border-sky-400/40 bg-sky-400/15 text-sky-300 hover:bg-sky-400/25 font-extrabold text-xs transition-all flex items-center gap-1.5"
+                                      className={`px-4 py-2 rounded-xl border font-extrabold text-xs transition-all flex items-center gap-1.5 ${
+                                        isDark ? "border-white/15 bg-zinc-900 text-white hover:bg-zinc-800" : "border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100"
+                                      }`}
                                     >
                                       <Users className="h-3.5 w-3.5" /> 🎯 Choose Another Interviewer
                                     </button>
@@ -2066,8 +2235,8 @@ export default function CandidateDashboard() {
                               )}
 
                               {/* Bottom Action Strip */}
-                              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/5">
-                                <div className="text-xs text-slate-400">
+                              <div className={`flex flex-wrap items-center justify-between gap-3 pt-2 border-t ${isDark ? "border-white/10" : "border-zinc-200"}`}>
+                                <div className={`text-xs ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                                   Submitted on: {new Date(req.createdAt).toLocaleDateString()}
                                 </div>
 
@@ -2077,8 +2246,10 @@ export default function CandidateDashboard() {
                                     const linkState = getMeetingLinkStatus(req);
                                     if (linkState.state === "UPCOMING") {
                                       return (
-                                        <div className="px-4 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold flex items-center gap-1.5 shadow-sm">
-                                          <Lock className="h-3.5 w-3.5 text-amber-400" />
+                                        <div className={`px-4 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 shadow-xs ${
+                                          isDark ? "bg-amber-500/10 border-amber-500/30 text-amber-300" : "bg-amber-50 border-amber-200 text-amber-800"
+                                        }`}>
+                                          <Lock className="h-3.5 w-3.5" />
                                           <span>{linkState.label}</span>
                                         </div>
                                       );
@@ -2089,17 +2260,21 @@ export default function CandidateDashboard() {
                                           href={req.meetingLink}
                                           target="_blank"
                                           rel="noreferrer"
-                                          className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-black font-black text-xs shadow-lg hover:brightness-110 transition-all flex items-center gap-2 animate-pulse"
+                                          className={`px-4 py-2 rounded-xl font-black text-xs shadow-sm transition-all flex items-center gap-2 animate-pulse ${
+                                            isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                                          }`}
                                         >
-                                          <Video className="h-4 w-4 text-black fill-current" /> Join Google Meet Call
+                                          <Video className="h-4 w-4 fill-current" /> Join Google Meet Call
                                         </a>
                                       );
                                     }
                                     if (linkState.state === "EXPIRED_UNCOMPLETED") {
                                       if (req.newLinkRequested && req.newLinkStatus === "pending") {
                                         return (
-                                          <div className="px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold flex items-center gap-2 shadow-sm">
-                                            <Clock className="h-4 w-4 animate-spin text-cyan-400" />
+                                          <div className={`px-4 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 shadow-xs ${
+                                            isDark ? "bg-white/10 border-white/15 text-zinc-200" : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                                          }`}>
+                                            <Clock className="h-4 w-4 animate-spin" />
                                             <span>Link Renewal Requested • Waiting for Interviewer Approval</span>
                                           </div>
                                         );
@@ -2107,12 +2282,14 @@ export default function CandidateDashboard() {
                                       if (req.newLinkStatus === "denied") {
                                         return (
                                           <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                                            <span className="text-xs text-red-400 font-bold flex items-center gap-1">
+                                            <span className={`text-xs font-bold flex items-center gap-1 ${isDark ? "text-red-400" : "text-red-700"}`}>
                                               <XCircle className="h-4 w-4" /> Request Denied: {req.newLinkDenialReason || "Interviewer unavailable"}
                                             </span>
                                             <button
                                               onClick={() => openRequestLinkModal(req)}
-                                              className="px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 hover:bg-amber-500/30 text-xs font-black flex items-center gap-1.5 transition-all"
+                                              className={`px-3.5 py-2 rounded-xl border text-xs font-black flex items-center gap-1.5 transition-all ${
+                                                isDark ? "bg-amber-500/20 border-amber-500/40 text-amber-300 hover:bg-amber-500/30" : "bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100"
+                                              }`}
                                             >
                                               <RotateCcw className="h-3.5 w-3.5" /> Request Again
                                             </button>
@@ -2121,12 +2298,14 @@ export default function CandidateDashboard() {
                                       }
                                       return (
                                         <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                                          <span className="text-xs text-amber-400 font-bold flex items-center gap-1">
-                                            <AlertTriangle className="h-4 w-4 text-amber-400" /> Slot Expired • Not Marked Complete
+                                          <span className={`text-xs font-bold flex items-center gap-1 ${isDark ? "text-amber-400" : "text-amber-700"}`}>
+                                            <AlertTriangle className="h-4 w-4" /> Slot Expired • Not Marked Complete
                                           </span>
                                           <button
                                             onClick={() => openRequestLinkModal(req)}
-                                            className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-black text-xs font-black hover:brightness-110 shadow-md shadow-amber-500/20 flex items-center gap-1.5 transition-all"
+                                            className={`px-4 py-2 rounded-xl text-xs font-black shadow-xs flex items-center gap-1.5 transition-all ${
+                                              isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                                            }`}
                                           >
                                     <RotateCcw className="h-3.5 w-3.5" /> Request New Meeting Link
                                           </button>
@@ -2139,7 +2318,9 @@ export default function CandidateDashboard() {
                                   {isCompleted && (
                                     <button
                                       onClick={() => handleOpenFeedbackView(req.requestId)}
-                                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 text-[#0B151E] font-black text-xs shadow-md hover:brightness-110 flex items-center gap-1.5 transition-all"
+                                      className={`px-4 py-2 rounded-xl font-black text-xs shadow-xs flex items-center gap-1.5 transition-all ${
+                                        isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                                      }`}
                                     >
                                       <Star className="h-3.5 w-3.5 fill-current" /> View Interview Evaluation & Ratings
                                     </button>
@@ -2159,30 +2340,36 @@ export default function CandidateDashboard() {
               {activeTab === "guidance" && (
                 <div className="space-y-8">
                   {/* Hero Mentorship Banner */}
-                  <div className={`p-8 rounded-3xl border bg-gradient-to-r from-cyan-500/15 via-purple-500/15 to-indigo-500/15 border-cyan-500/30 shadow-2xl relative overflow-hidden`}>
+                  <div className={`p-8 rounded-3xl border shadow-sm relative overflow-hidden ${cardBg}`}>
                     <div className="relative z-10 space-y-3">
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-black">
+                      <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-black ${
+                        isDark ? "bg-white/10 border-white/15 text-zinc-200" : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                      }`}>
                         <Sparkles className="h-4 w-4" /> 1 : 1 Technical Guidance &amp; Career Mentorship
                       </div>
-                      <h2 className="text-2xl sm:text-3xl font-black text-white leading-tight">
+                      <h2 className={`text-2xl sm:text-3xl font-black leading-tight ${isDark ? "text-white" : "text-zinc-950"}`}>
                         Personalized 1-on-1 Mentorship with Senior Tech Leaders
                       </h2>
-                      <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+                      <p className={`text-xs sm:text-sm max-w-2xl leading-relaxed ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                         Book private 60-minute Google Meet video sessions with verified engineering leads from top tech companies. Get tailored career roadmaps, system architecture deep-dives, and actionable resume feedback.
                       </p>
 
                       <div className="flex flex-wrap items-center gap-3 pt-2">
                         <button
                           onClick={() => openBroadcastModal("1:1 Career & Technical Mentorship")}
-                          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-teal-400 text-[#0B151E] font-black text-xs shadow-lg hover:brightness-110 transition-all flex items-center gap-2"
+                          className={`px-5 py-2.5 rounded-xl font-black text-xs shadow-xs transition-all flex items-center gap-2 cursor-pointer ${
+                            isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                          }`}
                         >
                           <Zap className="h-4 w-4 fill-current" /> ⚡ Broadcast Mentorship Request to Open Pool
                         </button>
                         <button
                           onClick={() => setActiveTab("interviewers")}
-                          className="px-5 py-2.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold text-xs transition-all flex items-center gap-2"
+                          className={`px-5 py-2.5 rounded-xl border font-bold text-xs transition-all flex items-center gap-2 cursor-pointer ${
+                            isDark ? "border-white/15 bg-zinc-900 hover:bg-zinc-800 text-white" : "border-zinc-300 bg-zinc-100 hover:bg-zinc-200 text-zinc-900"
+                          }`}
                         >
-                          <Users className="h-4 w-4 text-cyan-400" /> Browse Verified Mentors Directory
+                          <Users className="h-4 w-4" /> Browse Verified Mentors Directory
                         </button>
                       </div>
                     </div>
@@ -2192,10 +2379,10 @@ export default function CandidateDashboard() {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h3 className="text-lg font-black flex items-center gap-2">
-                          <Layers className="h-5 w-5 text-cyan-400" /> Specialized 1 : 1 Mentorship Tracks
+                        <h3 className={`text-lg font-black flex items-center gap-2 ${isDark ? "text-white" : "text-zinc-950"}`}>
+                          <Layers className="h-5 w-5" /> Specialized 1 : 1 Mentorship Tracks
                         </h3>
-                        <p className="text-xs text-slate-400">Choose a focused track to master specific technical domains or career milestones.</p>
+                        <p className={`text-xs ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>Choose a focused track to master specific technical domains or career milestones.</p>
                       </div>
                     </div>
 
@@ -2205,31 +2392,37 @@ export default function CandidateDashboard() {
                         return (
                           <div
                             key={track.id}
-                            className={`p-6 rounded-3xl border shadow-xl flex flex-col justify-between transition-all hover:scale-[1.01] ${cardBg} border-white/10 hover:border-cyan-500/40`}
+                            className={`p-6 rounded-3xl border shadow-sm flex flex-col justify-between transition-all ${cardBg} ${
+                              isDark ? "hover:border-white/30" : "hover:border-zinc-400"
+                            }`}
                           >
                             <div className="space-y-4">
                               {/* Header Pill & Icon */}
                               <div className="flex items-center justify-between">
-                                <div className={`p-3 rounded-2xl bg-gradient-to-tr ${track.color} text-white shadow-md`}>
+                                <div className={`p-3 rounded-2xl border shadow-xs ${
+                                  isDark ? "bg-white text-black border-white" : "bg-zinc-950 text-white border-zinc-950"
+                                }`}>
                                   <Icon className="h-6 w-6" />
                                 </div>
-                                <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full border bg-white/5 border-white/10 text-slate-300">
+                                <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full border ${
+                                  isDark ? "bg-white/10 border-white/15 text-zinc-200" : "bg-zinc-100 border-zinc-200 text-zinc-700"
+                                }`}>
                                   {track.tag}
                                 </span>
                               </div>
 
                               {/* Title & Description */}
                               <div className="space-y-1.5">
-                                <h4 className="text-base font-extrabold text-white">{track.title}</h4>
-                                <p className="text-xs text-slate-400 leading-relaxed">{track.desc}</p>
+                                <h4 className={`text-base font-extrabold ${isDark ? "text-white" : "text-zinc-950"}`}>{track.title}</h4>
+                                <p className={`text-xs leading-relaxed ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>{track.desc}</p>
                               </div>
 
                               {/* Deliverables Checklist */}
                               <div className={`p-3.5 rounded-2xl border space-y-1.5 ${innerBg}`}>
-                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">Session Deliverables:</span>
+                                <span className={`text-[10px] font-black uppercase tracking-wider block ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Session Deliverables:</span>
                                 {track.deliverables.map((deliv, dIdx) => (
-                                  <div key={dIdx} className="flex items-center gap-2 text-[11px] text-slate-300 font-medium">
-                                    <CheckCircle2 className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
+                                  <div key={dIdx} className={`flex items-center gap-2 text-[11px] font-medium ${isDark ? "text-zinc-200" : "text-zinc-800"}`}>
+                                    <CheckCircle2 className={`h-3.5 w-3.5 shrink-0 ${isDark ? "text-zinc-300" : "text-zinc-700"}`} />
                                     <span>{deliv}</span>
                                   </div>
                                 ))}
@@ -2237,10 +2430,12 @@ export default function CandidateDashboard() {
                             </div>
 
                             {/* Action Button */}
-                            <div className="pt-5 mt-4 border-t border-white/5">
+                            <div className={`pt-5 mt-4 border-t ${isDark ? "border-white/10" : "border-zinc-200"}`}>
                               <button
                                 onClick={() => openBroadcastModal(track.title)}
-                                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-400 via-cyan-400 to-teal-400 text-[#0B151E] font-black text-xs shadow hover:brightness-110 transition-all flex items-center justify-center gap-1.5"
+                                className={`w-full py-2.5 rounded-xl font-black text-xs shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                                  isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                                }`}
                               >
                                 Book 1 : 1 Session in this Track <ArrowRight className="h-3.5 w-3.5" />
                               </button>
@@ -2252,17 +2447,19 @@ export default function CandidateDashboard() {
                   </div>
 
                   {/* Featured Verified Mentors Quick Section */}
-                  <div className="space-y-4 pt-4 border-t border-white/10">
+                  <div className={`space-y-4 pt-4 border-t ${isDark ? "border-white/10" : "border-zinc-200"}`}>
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
-                        <h3 className="text-lg font-black flex items-center gap-2">
-                          <Star className="h-5 w-5 text-amber-400 fill-amber-400" /> Featured 1 : 1 Industry Mentors
+                        <h3 className={`text-lg font-black flex items-center gap-2 ${isDark ? "text-white" : "text-zinc-950"}`}>
+                          <Star className="h-5 w-5 fill-current" /> Featured 1 : 1 Industry Mentors
                         </h3>
-                        <p className="text-xs text-slate-400">Directly book a 1-on-1 technical session with a verified lead.</p>
+                        <p className={`text-xs ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>Directly book a 1-on-1 technical session with a verified lead.</p>
                       </div>
                       <button
                         onClick={() => setActiveTab("interviewers")}
-                        className="text-xs font-extrabold text-cyan-400 hover:text-cyan-300 flex items-center gap-1 self-start sm:self-auto"
+                        className={`text-xs font-extrabold hover:underline flex items-center gap-1 self-start sm:self-auto ${
+                          isDark ? "text-zinc-200" : "text-zinc-800"
+                        }`}
                       >
                         View All {matchingInterviewers.length} Mentors →
                       </button>
@@ -2281,23 +2478,29 @@ export default function CandidateDashboard() {
                         return (
                           <div
                             key={inv.userId}
-                            className={`p-5 rounded-3xl border shadow-xl flex flex-col justify-between transition-all ${cardBg} border-white/10 hover:border-cyan-500/40`}
+                            className={`p-5 rounded-3xl border shadow-sm flex flex-col justify-between transition-all ${cardBg} ${
+                              isDark ? "hover:border-white/30" : "hover:border-zinc-400"
+                            }`}
                           >
                             <div className="space-y-3">
                               <div className="flex items-center gap-3">
-                                <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-cyan-400 to-teal-400 text-[#0B151E] font-black text-lg flex items-center justify-center shadow-md shrink-0">
+                                <div className={`h-12 w-12 rounded-2xl font-black text-lg flex items-center justify-center shadow-xs shrink-0 ${
+                                  isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+                                }`}>
                                   {invName[0]?.toUpperCase() || "M"}
                                 </div>
                                 <div className="space-y-0.5">
-                                  <h4 className="font-extrabold text-sm text-white flex items-center gap-1.5">
+                                  <h4 className={`font-extrabold text-sm flex items-center gap-1.5 ${isDark ? "text-white" : "text-zinc-950"}`}>
                                     {invName}
                                     {inv.isVerified && (
-                                      <span className="text-[9px] px-2 py-0.2 rounded-full border bg-emerald-500/15 border-emerald-400/30 text-emerald-300 font-bold">
+                                      <span className={`text-[9px] px-2 py-0.2 rounded-full border font-bold ${
+                                        isDark ? "bg-emerald-500/15 border-emerald-400/30 text-emerald-300" : "bg-emerald-50 border-emerald-200 text-emerald-700"
+                                      }`}>
                                         ✓ Verified Lead
                                       </span>
                                     )}
                                   </h4>
-                                  <p className="text-[11px] text-slate-400">
+                                  <p className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                                     {inv.title || "Senior Software Engineer"} {inv.company?.companyName ? `• ${inv.company.companyName}` : ""}
                                   </p>
                                 </div>
@@ -2306,14 +2509,16 @@ export default function CandidateDashboard() {
                               {/* Specializations & Availability */}
                               <div className="flex flex-wrap gap-1">
                                 {(inv.specialization || ["System Design", "Node.js", "React"]).slice(0, 3).map((s, sIdx) => (
-                                  <span key={sIdx} className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">
+                                  <span key={sIdx} className={`text-[10px] px-2 py-0.5 rounded-md border font-medium ${
+                                    isDark ? "bg-zinc-900 border-white/10 text-zinc-300" : "bg-zinc-100 border-zinc-200 text-zinc-700"
+                                  }`}>
                                     {s}
                                   </span>
                                 ))}
                               </div>
 
                               {slots.length > 0 && (
-                                <p className="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
+                                <p className={`text-[11px] font-medium flex items-center gap-1 ${isDark ? "text-emerald-400" : "text-emerald-700"}`}>
                                   <Clock className="h-3 w-3" /> Next Slot: {slots[0]}
                                 </p>
                               )}
@@ -2321,7 +2526,9 @@ export default function CandidateDashboard() {
 
                             <button
                               onClick={() => openBookingModal(inv, "1:1 Career & Technical Guidance")}
-                              className="mt-4 w-full py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-[#0B151E] font-extrabold text-xs shadow transition-all flex items-center justify-center gap-1.5"
+                              className={`mt-4 w-full py-2 rounded-xl font-extrabold text-xs shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                                isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                              }`}
                             >
                               Request 1 : 1 Mentorship <Send className="h-3.5 w-3.5" />
                             </button>
@@ -2343,18 +2550,26 @@ export default function CandidateDashboard() {
               {/* ══════════════ TAB 5: PROFILE & READINESS ══════════════ */}
               {activeTab === "readiness" && (
                 <div className="space-y-6">
-                  <div className={`rounded-3xl border shadow-xl overflow-hidden ${cardBg}`}>
-                    <div className={`px-6 py-5 flex items-center justify-between border-b ${isDark ? "border-white/10" : "border-slate-200"} ${
-                      isReady ? "bg-emerald-500/10" : pct >= 60 ? "bg-amber-500/10" : "bg-red-500/10"
+                  <div className={`rounded-3xl border shadow-sm overflow-hidden ${cardBg}`}>
+                    <div className={`px-6 py-5 flex items-center justify-between border-b ${isDark ? "border-white/10" : "border-zinc-200"} ${
+                      isReady
+                        ? isDark ? "bg-emerald-500/10" : "bg-emerald-50"
+                        : pct >= 60
+                        ? isDark ? "bg-amber-500/10" : "bg-amber-50"
+                        : isDark ? "bg-red-500/10" : "bg-red-50"
                     }`}>
                       <div className="flex items-center gap-3.5">
                         {isReady
-                          ? <ShieldCheck className="h-7 w-7 text-emerald-400" />
-                          : <ShieldAlert className="h-7 w-7 text-red-400" />
+                          ? <ShieldCheck className="h-7 w-7 text-emerald-500" />
+                          : <ShieldAlert className="h-7 w-7 text-red-500" />
                         }
                         <div>
-                          <h2 className="text-base font-extrabold">Interview Eligibility Status</h2>
-                          <p className={`text-xs font-bold mt-0.5 ${isReady ? "text-emerald-400" : "text-red-400"}`}>
+                          <h2 className={`text-base font-extrabold ${isDark ? "text-white" : "text-zinc-950"}`}>Interview Eligibility Status</h2>
+                          <p className={`text-xs font-bold mt-0.5 ${
+                            isReady
+                              ? isDark ? "text-emerald-400" : "text-emerald-700"
+                              : isDark ? "text-red-400" : "text-red-700"
+                          }`}>
                             {isReady
                               ? "✅ You are 100% eligible to take technical interviews!"
                               : `❌ Profile incomplete — ${readiness?.missing?.length || 0} required field(s) missing`}
@@ -2363,23 +2578,35 @@ export default function CandidateDashboard() {
                       </div>
 
                       <span className={`text-xl font-black px-4 py-2 rounded-2xl border ${
-                        isReady ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-400" : pct >= 60 ? "bg-amber-500/20 border-amber-400/40 text-amber-400" : "bg-red-500/20 border-red-400/40 text-red-400"
+                        isReady
+                          ? isDark ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300" : "bg-emerald-100 border-emerald-300 text-emerald-800"
+                          : pct >= 60
+                          ? isDark ? "bg-amber-500/20 border-amber-400/40 text-amber-300" : "bg-amber-100 border-amber-300 text-amber-800"
+                          : isDark ? "bg-red-500/20 border-red-400/40 text-red-300" : "bg-red-100 border-red-300 text-red-800"
                       }`}>
                         {pct}%
                       </span>
                     </div>
 
-                    <div className={`px-6 pt-5 pb-3 border-b ${isDark ? "border-white/10" : "border-slate-200"}`}>
+                    <div className={`px-6 pt-5 pb-3 border-b ${isDark ? "border-white/10" : "border-zinc-200"}`}>
                       <div className="flex justify-between text-xs font-bold mb-2">
-                        <span className="text-slate-400">Profile Completion</span>
-                        <span className={isReady ? "text-emerald-400" : pct >= 60 ? "text-amber-400" : "text-red-400"}>
+                        <span className={isDark ? "text-zinc-400" : "text-zinc-600"}>Profile Completion</span>
+                        <span className={
+                          isReady
+                            ? isDark ? "text-emerald-400" : "text-emerald-700"
+                            : pct >= 60
+                            ? isDark ? "text-amber-400" : "text-amber-700"
+                            : isDark ? "text-red-400" : "text-red-700"
+                        }>
                           {readiness?.filledCount ?? 0} / {readiness?.totalCount ?? 5} required fields completed
                         </span>
                       </div>
-                      <div className="w-full h-3.5 rounded-full bg-slate-700/30 overflow-hidden p-0.5 border border-white/10">
+                      <div className={`w-full h-3.5 rounded-full overflow-hidden p-0.5 border ${
+                        isDark ? "bg-zinc-900 border-white/10" : "bg-zinc-100 border-zinc-200"
+                      }`}>
                         <div
                           className={`h-full rounded-full transition-all duration-700 ${
-                            isReady ? "bg-gradient-to-r from-emerald-400 to-teal-400" : pct >= 60 ? "bg-gradient-to-r from-amber-400 to-orange-400" : "bg-gradient-to-r from-red-400 to-rose-400"
+                            isReady ? "bg-emerald-500" : pct >= 60 ? "bg-amber-500" : "bg-red-500"
                           }`}
                           style={{ width: `${pct}%` }}
                         />
@@ -2387,7 +2614,7 @@ export default function CandidateDashboard() {
                     </div>
 
                     <div className="p-6 space-y-3">
-                      <p className="text-xs font-black uppercase tracking-wider text-slate-400 mb-2">
+                      <p className={`text-xs font-black uppercase tracking-wider mb-2 ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                         5 Required Fields for 1-to-1 Live Interviews
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -2403,21 +2630,25 @@ export default function CandidateDashboard() {
                                   : isDark ? "border-red-500/30 bg-red-500/10" : "border-red-200 bg-red-50"
                               }`}
                             >
-                              <div className={`mt-0.5 flex-shrink-0 ${item.filled ? "text-emerald-400" : "text-red-400"}`}>
+                              <div className={`mt-0.5 flex-shrink-0 ${item.filled ? "text-emerald-500" : "text-red-500"}`}>
                                 {item.filled ? <CheckCircle2 className="h-5 w-5" /> : <XCircle className="h-5 w-5" />}
                               </div>
                               <div className="flex-1 min-w-0">
-                                <p className={`text-xs font-extrabold ${item.filled ? "text-emerald-300" : "text-red-300"}`}>
+                                <p className={`text-xs font-extrabold ${
+                                  item.filled
+                                    ? isDark ? "text-emerald-300" : "text-emerald-800"
+                                    : isDark ? "text-red-300" : "text-red-800"
+                                }`}>
                                   {item.label}
                                 </p>
                                 {!item.filled && (
-                                  <p className="text-[11px] text-slate-400 mt-0.5">{meta.hint}</p>
+                                  <p className={`text-[11px] mt-0.5 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>{meta.hint}</p>
                                 )}
                                 {item.filled && (
-                                  <p className="text-[11px] text-emerald-400/80 mt-0.5">Completed ✓</p>
+                                  <p className={`text-[11px] mt-0.5 ${isDark ? "text-emerald-400/80" : "text-emerald-700"}`}>Completed ✓</p>
                                 )}
                               </div>
-                              <Icon className={`h-5 w-5 flex-shrink-0 ${item.filled ? "text-emerald-400/50" : "text-red-400/50"}`} />
+                              <Icon className={`h-5 w-5 flex-shrink-0 ${item.filled ? "text-emerald-500/50" : "text-red-500/50"}`} />
                             </div>
                           );
                         })}
@@ -2427,7 +2658,9 @@ export default function CandidateDashboard() {
                     <div className="px-6 pb-6 pt-2">
                       <button
                         onClick={() => router.push("/profile")}
-                        className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 hover:brightness-110 shadow-lg transition-all"
+                        className={`w-full py-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer ${
+                          isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                        }`}
                       >
                         {isReady ? "Edit / Update Profile on Profile Page" : "Complete Missing Profile Fields & Upload Resume"}
                         <ArrowUpRight className="h-4 w-4" />
@@ -2435,14 +2668,14 @@ export default function CandidateDashboard() {
                     </div>
                   </div>
 
-                  <div className={`p-6 rounded-3xl border shadow-xl space-y-4 ${cardBg}`}>
-                    <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                      <h3 className="text-sm font-extrabold flex items-center gap-2 text-sky-400">
-                        <User className="h-4 w-4" /> Profile & Verified Resume
+                  <div className={`p-6 rounded-3xl border shadow-sm space-y-4 ${cardBg}`}>
+                    <div className={`flex items-center justify-between border-b pb-3 ${isDark ? "border-white/10" : "border-zinc-200"}`}>
+                      <h3 className={`text-sm font-extrabold flex items-center gap-2 ${isDark ? "text-white" : "text-zinc-950"}`}>
+                        <User className="h-4 w-4" /> Profile &amp; Verified Resume
                       </h3>
                       <button
                         onClick={() => router.push("/profile")}
-                        className="text-xs text-sky-400 font-bold hover:underline"
+                        className={`text-xs font-bold hover:underline ${isDark ? "text-zinc-200" : "text-zinc-800"}`}
                       >
                         Edit Profile
                       </button>
@@ -2456,11 +2689,11 @@ export default function CandidateDashboard() {
                         { icon: CheckCircle2, label: "Status", value: profile?.applicationStatus },
                       ].map(({ icon: Icon, label, value }) => (
                         <div key={label} className={`p-3.5 rounded-2xl border space-y-1 ${innerBg}`}>
-                          <div className="flex items-center gap-2 text-slate-400 font-bold">
-                            <Icon className="h-3.5 w-3.5 text-sky-400" /> {label}
+                          <div className={`flex items-center gap-2 font-bold ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                            <Icon className="h-3.5 w-3.5" /> {label}
                           </div>
-                          <p className="font-extrabold text-xs capitalize truncate">
-                            {value || <span className="text-slate-500 font-normal italic">Not set</span>}
+                          <p className={`font-extrabold text-xs capitalize truncate ${isDark ? "text-white" : "text-zinc-950"}`}>
+                            {value || <span className={`font-normal italic ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>Not set</span>}
                           </p>
                         </div>
                       ))}
@@ -2468,15 +2701,15 @@ export default function CandidateDashboard() {
 
                     {profile?.resumeUrl && (
                       <div className={`p-3.5 rounded-2xl border flex items-center justify-between ${innerBg}`}>
-                        <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
-                          <FileText className="h-4 w-4 text-cyan-400" />
+                        <div className={`flex items-center gap-2 text-xs font-bold ${isDark ? "text-zinc-200" : "text-zinc-800"}`}>
+                          <FileText className="h-4 w-4" />
                           <span>{profile.resumeUrl.split("/").pop() || "Uploaded_Resume.pdf"}</span>
                         </div>
                         <a
                           href={profile.resumeUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-xs text-cyan-400 font-bold underline flex items-center gap-1"
+                          className={`text-xs font-bold underline flex items-center gap-1 ${isDark ? "text-white" : "text-zinc-950"}`}
                         >
                           View PDF <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
@@ -2490,21 +2723,27 @@ export default function CandidateDashboard() {
               {activeTab === "flowcode" && (
                 <div className="space-y-6">
                   {/* Header Banner */}
-                  <div className="p-6 rounded-3xl border bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-cyan-500/15 border-emerald-500/30 shadow-xl">
+                  <div className={`p-6 rounded-3xl border shadow-sm ${cardBg}`}>
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="space-y-1.5">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-black">
+                        <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-black ${
+                          isDark ? "bg-white/10 border-white/15 text-zinc-200" : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                        }`}>
                           <Code2 className="h-4 w-4" /> FlowCode — Multi-Language Playground
                         </div>
-                        <h2 className="text-xl sm:text-2xl font-black text-white">
+                        <h2 className={`text-xl sm:text-2xl font-black ${isDark ? "text-white" : "text-zinc-950"}`}>
                           Write, Run &amp; Test Code Before Your Interview
                         </h2>
-                        <p className="text-xs text-slate-300 max-w-xl leading-relaxed">
-                          Practice coding in JavaScript, Python, Java, C++, Go, Rust and more — right inside InterviewFlow. Executes securely on FlowCode sandbox. Use <kbd className="px-1.5 py-0.5 rounded bg-black/30 border border-white/10 font-mono text-[10px]">Ctrl+Enter</kbd> to run instantly.
+                        <p className={`text-xs max-w-xl leading-relaxed ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                          Practice coding in JavaScript, Python, Java, C++, Go, Rust and more — right inside InterviewFlow. Executes securely on FlowCode sandbox. Use <kbd className={`px-1.5 py-0.5 rounded border font-mono text-[10px] ${
+                            isDark ? "bg-zinc-900 border-white/15 text-zinc-200" : "bg-zinc-100 border-zinc-300 text-zinc-800"
+                          }`}>Ctrl+Enter</kbd> to run instantly.
                         </p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-[10px] px-2.5 py-1 rounded-full border border-emerald-400/30 bg-emerald-500/10 text-emerald-300 font-bold uppercase tracking-wider">
+                        <span className={`text-[10px] px-2.5 py-1 rounded-full border font-bold uppercase tracking-wider ${
+                          isDark ? "border-white/15 bg-zinc-900 text-zinc-200" : "border-zinc-200 bg-zinc-100 text-zinc-800"
+                        }`}>
                           🟢 FlowCode Sandbox
                         </span>
                       </div>
@@ -2552,22 +2791,26 @@ export default function CandidateDashboard() {
               {/* ══════════════ TAB: RESUME REVIEW & ATS ══════════════ */}
               {activeTab === "resume-review" && (
                 <div className="space-y-6">
-                  <div className="p-7 rounded-3xl border bg-gradient-to-r from-purple-500/15 via-indigo-500/10 to-sky-500/15 border-purple-500/30 shadow-xl space-y-4">
+                  <div className={`p-7 rounded-3xl border shadow-sm space-y-4 ${cardBg}`}>
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div>
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-300 text-xs font-black mb-2">
+                        <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-black mb-2 ${
+                          isDark ? "bg-white/10 border-white/15 text-zinc-200" : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                        }`}>
                           <FileText className="h-4 w-4" /> ATS Resume &amp; Candidate Profile Check
                         </div>
-                        <h2 className="text-xl sm:text-2xl font-black text-white">
+                        <h2 className={`text-xl sm:text-2xl font-black ${isDark ? "text-white" : "text-zinc-950"}`}>
                           Candidate Resume &amp; Skills Readiness
                         </h2>
-                        <p className="text-xs text-slate-300 max-w-xl">
+                        <p className={`text-xs max-w-xl ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                           Review your uploaded resume, target job profile, and technical skills saved in your Candidate Profile.
                         </p>
                       </div>
                       <button
                         onClick={() => setActiveTab("readiness")}
-                        className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all shrink-0"
+                        className={`px-4 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all shrink-0 cursor-pointer ${
+                          isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                        }`}
                       >
                         <Settings className="h-4 w-4" /> Edit Profile &amp; Resume
                       </button>
@@ -2575,35 +2818,39 @@ export default function CandidateDashboard() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
                       <div className={`p-4 rounded-2xl border ${innerBg}`}>
-                        <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider">Candidate Role</span>
-                        <p className="text-sm font-black text-white mt-1">{profile?.currentRole || "Not specified"}</p>
+                        <span className={`text-[10px] font-black uppercase tracking-wider ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Candidate Role</span>
+                        <p className={`text-sm font-black mt-1 ${isDark ? "text-white" : "text-zinc-950"}`}>{profile?.currentRole || "Not specified"}</p>
                       </div>
                       <div className={`p-4 rounded-2xl border ${innerBg}`}>
-                        <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider">Experience Level</span>
-                        <p className="text-sm font-black text-white mt-1">{profile?.yearsExperience ? `${profile.yearsExperience} Years` : "Not specified"}</p>
+                        <span className={`text-[10px] font-black uppercase tracking-wider ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Experience Level</span>
+                        <p className={`text-sm font-black mt-1 ${isDark ? "text-white" : "text-zinc-950"}`}>{profile?.yearsExperience ? `${profile.yearsExperience} Years` : "Not specified"}</p>
                       </div>
                       <div className={`p-4 rounded-2xl border ${innerBg}`}>
-                        <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider">Profile Completeness</span>
-                        <p className="text-sm font-black text-emerald-400 mt-1">{readiness?.percentage || 0}% Complete</p>
+                        <span className={`text-[10px] font-black uppercase tracking-wider ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Profile Completeness</span>
+                        <p className={`text-sm font-black mt-1 ${isDark ? "text-emerald-400" : "text-emerald-700"}`}>{readiness?.percentage || 0}% Complete</p>
                       </div>
                     </div>
 
                     {profile?.resumeUrl ? (
                       <div className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${innerBg}`}>
                         <div className="flex items-center gap-3">
-                          <div className="p-2.5 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                          <div className={`p-2.5 rounded-xl border ${
+                            isDark ? "bg-zinc-950 text-zinc-200 border-white/10" : "bg-white text-zinc-800 border-zinc-200"
+                          }`}>
                             <FileText className="h-5 w-5" />
                           </div>
                           <div>
-                            <p className="text-xs font-black text-white">{profile.resumeUrl.split("/").pop() || "Uploaded_Resume.pdf"}</p>
-                            <p className="text-[11px] text-slate-400">PDF Document saved on cloud</p>
+                            <p className={`text-xs font-black ${isDark ? "text-white" : "text-zinc-950"}`}>{profile.resumeUrl.split("/").pop() || "Uploaded_Resume.pdf"}</p>
+                            <p className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>PDF Document saved on cloud</p>
                           </div>
                         </div>
                         <a
                           href={profile.resumeUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-bold text-xs hover:bg-cyan-400/30 flex items-center justify-center gap-1.5 transition-all"
+                          className={`px-4 py-2 rounded-xl border font-bold text-xs flex items-center justify-center gap-1.5 transition-all ${
+                            isDark ? "bg-white text-black border-white hover:bg-zinc-200" : "bg-zinc-950 text-white border-zinc-950 hover:bg-zinc-800"
+                          }`}
                         >
                           <span>View Saved Resume</span>
                           <ArrowUpRight className="h-4 w-4" />
@@ -2611,9 +2858,9 @@ export default function CandidateDashboard() {
                       </div>
                     ) : (
                       <div className={`p-5 rounded-2xl border text-center space-y-2 ${innerBg}`}>
-                        <FileText className="h-8 w-8 text-slate-500 mx-auto" />
-                        <p className="text-xs font-bold text-slate-300">No resume document uploaded yet</p>
-                        <p className="text-[11px] text-slate-500">Upload your PDF resume in Settings to unlock automated ATS evaluation.</p>
+                        <FileText className={`h-8 w-8 mx-auto ${isDark ? "text-zinc-500" : "text-zinc-400"}`} />
+                        <p className={`text-xs font-bold ${isDark ? "text-zinc-200" : "text-zinc-800"}`}>No resume document uploaded yet</p>
+                        <p className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Upload your PDF resume in Settings to unlock automated ATS evaluation.</p>
                       </div>
                     )}
                   </div>
@@ -2637,14 +2884,12 @@ export default function CandidateDashboard() {
       {bookingModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
           <div className={`w-full max-w-lg rounded-3xl border shadow-2xl overflow-hidden ${
-            isDark ? "border-cyan-500/30 bg-[#080E18] text-white" : "border-slate-200 bg-white text-slate-900"
+            isDark ? "border-white/15 bg-zinc-950 text-white" : "border-zinc-200 bg-white text-zinc-950"
           }`}>
-            <div className={`px-6 py-4 border-b flex items-center justify-between ${isDark ? "border-white/10" : "border-slate-200"}`}>
+            <div className={`px-6 py-4 border-b flex items-center justify-between ${isDark ? "border-white/10" : "border-zinc-200"}`}>
               <div className="flex items-center gap-2.5">
                 <div className={`p-2 rounded-xl border ${
-                  bookingMode === "open"
-                    ? "bg-teal-500/10 text-teal-400 border-teal-500/20"
-                    : "bg-cyan-500/10 text-cyan-400 border-cyan-500/20"
+                  isDark ? "bg-zinc-900 text-zinc-100 border-white/10" : "bg-zinc-100 text-zinc-900 border-zinc-200"
                 }`}>
                   {bookingMode === "open" ? <Zap className="h-5 w-5" /> : <Send className="h-5 w-5" />}
                 </div>
@@ -2652,21 +2897,21 @@ export default function CandidateDashboard() {
                   <h3 className="text-base font-extrabold">
                     {bookingMode === "open" ? "Broadcast Open Interview Request" : "Request Direct 1-to-1 Technical Interview"}
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className={`text-xs ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                     {bookingMode === "open"
                       ? "Send to all matching verified interviewers"
                       : `With ${selectedInterviewer?.user?.firstName || "Interviewer"} (${selectedInterviewer?.title || "Senior Architect"})`}
                   </p>
                 </div>
               </div>
-              <button onClick={() => setBookingModalOpen(false)} className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400">
+              <button onClick={() => setBookingModalOpen(false)} className={`p-1.5 rounded-lg transition-colors ${isDark ? "hover:bg-white/10 text-zinc-400 hover:text-white" : "hover:bg-zinc-100 text-zinc-500 hover:text-zinc-950"}`}>
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <form onSubmit={handleSubmitBooking} className="p-6 space-y-4 text-xs font-semibold overflow-y-auto max-h-[75vh]">
               <div>
-                <label className="block mb-1 font-bold text-slate-300">Target Role</label>
+                <label className={`block mb-1 font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Target Role</label>
                 <select
                   value={bookingForm.roleRequirement}
                   onChange={(e) => setBookingForm({ ...bookingForm, roleRequirement: e.target.value })}
@@ -2679,7 +2924,7 @@ export default function CandidateDashboard() {
               </div>
 
               <div>
-                <label className="block mb-1 font-bold text-slate-300">Live Coding Language</label>
+                <label className={`block mb-1 font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Live Coding Language</label>
                 <select
                   value={bookingForm.language}
                   onChange={(e) => setBookingForm({ ...bookingForm, language: e.target.value })}
@@ -2692,7 +2937,7 @@ export default function CandidateDashboard() {
               </div>
 
               <div>
-                <label className="block mb-1 font-bold text-slate-300">Preferred Interview Date</label>
+                <label className={`block mb-1 font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Preferred Interview Date</label>
                 <input
                   type="date"
                   value={bookingForm.scheduledDate}
@@ -2705,13 +2950,15 @@ export default function CandidateDashboard() {
               {/* ── TIME SLOT SELECTOR ── */}
               <div className={`p-4 rounded-2xl border ${innerBg} space-y-2.5`}>
                 <div className="flex items-center justify-between">
-                  <label className="block font-bold text-cyan-400">
+                  <label className={`block font-bold ${isDark ? "text-white" : "text-zinc-950"}`}>
                     {bookingMode === "open"
                       ? "🕒 Preferred Time Window / Slot:"
                       : `🕒 Select from ${selectedInterviewer?.user?.firstName || "Interviewer"}'s Availability Slots:`}
                   </label>
                   {bookingMode === "direct" && (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${
+                      isDark ? "bg-white/10 text-zinc-200 border-white/15" : "bg-zinc-200 text-zinc-800 border-zinc-300"
+                    }`}>
                       {(selectedInterviewer?.availability || []).length} Available Slots
                     </span>
                   )}
@@ -2728,22 +2975,26 @@ export default function CandidateDashboard() {
                           onClick={() => setBookingForm({ ...bookingForm, scheduledTime: slot })}
                           className={`p-3 rounded-xl border text-left transition-all flex items-center justify-between gap-2 ${
                             isSelected
-                              ? "bg-cyan-500/20 border-cyan-400 text-cyan-200 shadow-md shadow-cyan-500/10 font-bold"
+                              ? isDark
+                                ? "bg-white text-black border-white font-bold"
+                                : "bg-zinc-950 text-white border-zinc-950 font-bold"
                               : isDark
-                              ? "bg-[#080E18] border-white/10 text-slate-300 hover:border-white/20 hover:text-white"
-                              : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
+                              ? "bg-zinc-950 border-white/10 text-zinc-300 hover:border-white/25 hover:text-white"
+                              : "bg-white border-zinc-200 text-zinc-700 hover:border-zinc-400"
                           }`}
                         >
                           <div className="flex items-center gap-2 truncate">
-                            <Clock className={`h-4 w-4 shrink-0 ${isSelected ? "text-cyan-400" : "text-slate-400"}`} />
+                            <Clock className="h-4 w-4 shrink-0" />
                             <span className="truncate font-mono text-xs">{slot}</span>
                           </div>
                           {isSelected ? (
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500 text-[#0B151E] font-black shrink-0">
+                            <span className={`text-[10px] px-2 py-0.5 rounded-full font-black shrink-0 ${
+                              isDark ? "bg-black/15 text-black" : "bg-white/20 text-white"
+                            }`}>
                               Selected ✓
                             </span>
                           ) : (
-                            <span className="text-[10px] text-slate-400 shrink-0">Select</span>
+                            <span className={`text-[10px] shrink-0 ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Select</span>
                           )}
                         </button>
                       );
@@ -2758,7 +3009,7 @@ export default function CandidateDashboard() {
                       onChange={(e) => setBookingForm({ ...bookingForm, scheduledTime: e.target.value })}
                       className={inputCls}
                     />
-                    <p className="text-slate-400 text-[11px] italic">
+                    <p className={`text-[11px] italic ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                       {bookingMode === "open"
                         ? "Enter your preferred time window so matching interviewers can confirm their availability."
                         : "Type your preferred interview time window above."}
@@ -2767,16 +3018,18 @@ export default function CandidateDashboard() {
                 )}
 
                 {/* Selected Slot Confirmation */}
-                <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs">
-                  <span className="text-slate-400 font-bold">Selected Request Time:</span>
-                  <span className="font-mono font-bold text-cyan-300 px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/20">
+                <div className={`pt-2 border-t flex items-center justify-between text-xs ${isDark ? "border-white/10" : "border-zinc-200"}`}>
+                  <span className={`font-bold ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Selected Request Time:</span>
+                  <span className={`font-mono font-bold px-2 py-0.5 rounded-md border ${
+                    isDark ? "text-white bg-zinc-950 border-white/15" : "text-zinc-950 bg-white border-zinc-300"
+                  }`}>
                     🕒 {bookingForm.scheduledTime || "Not Selected"}
                   </span>
                 </div>
               </div>
 
               <div>
-                <label className="block mb-1 font-bold text-slate-300">Message / Focus Topics for Interviewer (Optional)</label>
+                <label className={`block mb-1 font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Message / Focus Topics for Interviewer (Optional)</label>
                 <textarea
                   rows={3}
                   placeholder="e.g. Please focus on React performance optimization, custom hooks, and DSA tree traversal problems."
@@ -2786,8 +3039,8 @@ export default function CandidateDashboard() {
                 />
               </div>
 
-              <div className={`p-3.5 rounded-2xl border text-[11px] text-slate-300 space-y-1 ${innerBg}`}>
-                <div className="flex items-center gap-1.5 font-bold text-cyan-400">
+              <div className={`p-3.5 rounded-2xl border text-[11px] space-y-1 ${innerBg} ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
+                <div className={`flex items-center gap-1.5 font-bold ${isDark ? "text-white" : "text-zinc-950"}`}>
                   <Sparkles className="h-3.5 w-3.5" /> What happens next:
                 </div>
                 {bookingMode === "open" ? (
@@ -2806,7 +3059,7 @@ export default function CandidateDashboard() {
                   type="button"
                   onClick={() => setBookingModalOpen(false)}
                   className={`flex-1 rounded-xl border py-2.5 font-bold ${
-                    isDark ? "border-white/10 hover:bg-white/5 text-slate-300" : "border-slate-200 hover:bg-slate-100 text-slate-700"
+                    isDark ? "border-white/10 hover:bg-zinc-900 text-zinc-300" : "border-zinc-200 hover:bg-zinc-100 text-zinc-700"
                   }`}
                 >
                   Cancel
@@ -2814,10 +3067,8 @@ export default function CandidateDashboard() {
                 <button
                   type="submit"
                   disabled={requestLoading}
-                  className={`flex-1 rounded-xl py-2.5 font-extrabold shadow-lg hover:brightness-110 flex items-center justify-center gap-1.5 disabled:opacity-50 ${
-                    bookingMode === "open"
-                      ? "bg-gradient-to-r from-teal-400 via-cyan-400 to-sky-400 text-[#0B151E] "
-                      : "bg-gradient-to-r from-sky-400 via-cyan-400 to-teal-400 text-[#0B151E]"
+                  className={`flex-1 rounded-xl py-2.5 font-extrabold shadow-xs flex items-center justify-center gap-1.5 disabled:opacity-50 ${
+                    isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
                   }`}
                 >
                   {requestLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : bookingMode === "open" ? <Zap className="h-4 w-4" /> : <Send className="h-4 w-4" />}
@@ -2833,22 +3084,22 @@ export default function CandidateDashboard() {
       {reassignModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
           <div className={`w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl border shadow-2xl overflow-hidden ${
-            isDark ? "border-cyan-500/30 bg-[#080E18] text-white" : "border-slate-200 bg-white text-slate-900"
+            isDark ? "border-white/15 bg-zinc-950 text-white" : "border-zinc-200 bg-white text-zinc-950"
           }`}>
             {/* Header */}
-            <div className={`flex items-center justify-between p-6 border-b ${isDark ? "border-white/10 bg-white/2" : "border-slate-100 bg-slate-50"}`}>
+            <div className={`flex items-center justify-between p-6 border-b ${isDark ? "border-white/10 bg-zinc-900/50" : "border-zinc-200 bg-zinc-50"}`}>
               <div>
                 <h3 className="text-base font-extrabold flex items-center gap-2">
-                  <Users className="h-5 w-5 text-cyan-400" /> Choose New Interviewer for Request
+                  <Users className="h-5 w-5" /> Choose New Interviewer for Request
                 </h3>
-                <p className="text-xs text-slate-400">
-                  Role: <strong className="text-slate-200">{reassignModal.roleRequirement}</strong> • Room: <span className="font-mono text-cyan-400">{reassignModal.roomCode}</span>
+                <p className={`text-xs ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                  Role: <strong className={isDark ? "text-zinc-200" : "text-zinc-900"}>{reassignModal.roleRequirement}</strong> • Room: <span className={`font-mono ${isDark ? "text-white" : "text-zinc-950"}`}>{reassignModal.roomCode}</span>
                 </p>
               </div>
 
               <button
                 onClick={() => setReassignModal(null)}
-                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+                className={`p-2 rounded-xl transition-colors ${isDark ? "text-zinc-400 hover:text-white hover:bg-white/10" : "text-zinc-500 hover:text-zinc-950 hover:bg-zinc-200"}`}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -2856,7 +3107,7 @@ export default function CandidateDashboard() {
 
             {/* Body */}
             <div className="p-6 overflow-y-auto space-y-4 text-xs">
-              <p className="text-slate-300">
+              <p className={isDark ? "text-zinc-300" : "text-zinc-700"}>
                 Select another verified technical interviewer from your matching pool below:
               </p>
 
@@ -2873,23 +3124,27 @@ export default function CandidateDashboard() {
                       <div
                         key={inv.userId}
                         className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all ${
-                          isDark ? "border-white/10 bg-white/[0.02] hover:border-cyan-500/40" : "border-slate-200 bg-slate-50 hover:border-cyan-500/40"
+                          isDark ? "border-white/10 bg-zinc-900 hover:border-white/30" : "border-zinc-200 bg-zinc-50 hover:border-zinc-400"
                         }`}
                       >
                         <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 rounded-2xl bg-cyan-400 text-[#0B151E] flex items-center justify-center font-black text-sm shrink-0">
+                          <div className={`h-10 w-10 rounded-2xl flex items-center justify-center font-black text-sm shrink-0 ${
+                            isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+                          }`}>
                             {invName[0]?.toUpperCase() || "I"}
                           </div>
                           <div>
-                            <h4 className="font-extrabold text-sm text-slate-100 flex items-center gap-2">
+                            <h4 className={`font-extrabold text-sm flex items-center gap-2 ${isDark ? "text-white" : "text-zinc-950"}`}>
                               {invName}
                               {inv.isVerified && (
-                                <span className="text-[10px] px-2 py-0.2 rounded-full border bg-emerald-500/15 border-emerald-400/30 text-emerald-300 font-bold">
+                                <span className={`text-[10px] px-2 py-0.2 rounded-full border font-bold ${
+                                  isDark ? "bg-emerald-500/15 border-emerald-400/30 text-emerald-300" : "bg-emerald-50 border-emerald-200 text-emerald-700"
+                                }`}>
                                   ✓ Verified
                                 </span>
                               )}
                             </h4>
-                            <p className="text-[11px] text-slate-400">
+                            <p className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                               {inv.title || "Technical Interviewer"} {inv.company?.companyName ? `• ${inv.company.companyName}` : ""}
                             </p>
                           </div>
@@ -2898,7 +3153,9 @@ export default function CandidateDashboard() {
                         <button
                           disabled={isBusy}
                           onClick={() => handleReassignInterviewer(reassignModal.requestId, inv.userId)}
-                          className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-[#0B151E] font-black text-xs shadow-md transition-all whitespace-nowrap self-end sm:self-auto flex items-center gap-1.5"
+                          className={`px-4 py-2 rounded-xl font-black text-xs shadow-xs transition-all whitespace-nowrap self-end sm:self-auto flex items-center gap-1.5 ${
+                            isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                          }`}
                         >
                           {isBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
                           Assign &amp; Notify
@@ -2909,16 +3166,18 @@ export default function CandidateDashboard() {
               </div>
 
               {/* Or Option */}
-              <div className="pt-3 border-t border-white/10 text-center">
+              <div className={`pt-3 border-t text-center ${isDark ? "border-white/10" : "border-zinc-200"}`}>
                 <button
                   onClick={() => {
                     const reqId = reassignModal.requestId;
                     setReassignModal(null);
                     handleRerouteToOpenPool(reqId);
                   }}
-                  className="px-4 py-2.5 rounded-xl border border-teal-500/40 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 font-bold text-xs transition-all inline-flex items-center gap-2"
+                  className={`px-4 py-2.5 rounded-xl border font-bold text-xs transition-all inline-flex items-center gap-2 ${
+                    isDark ? "border-white/15 bg-zinc-900 text-white hover:bg-zinc-800" : "border-zinc-300 bg-zinc-100 text-zinc-900 hover:bg-zinc-200"
+                  }`}
                 >
-                  <Zap className="h-4 w-4 fill-current text-teal-400" />
+                  <Zap className="h-4 w-4 fill-current" />
                   Or Broadcast to Open Matching Pool Instead
                 </button>
               </div>
@@ -2931,38 +3190,40 @@ export default function CandidateDashboard() {
       {requestLinkModalOpen && requestLinkTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
           <div className={`w-full max-w-lg rounded-3xl border shadow-2xl overflow-hidden ${
-            isDark ? "border-amber-500/30 bg-[#080E18] text-white" : "border-slate-200 bg-white text-slate-900"
+            isDark ? "border-white/15 bg-zinc-950 text-white" : "border-zinc-200 bg-white text-zinc-950"
           }`}>
-            <div className={`flex items-center justify-between p-6 border-b ${isDark ? "border-white/10 bg-white/2" : "border-slate-100 bg-slate-50"}`}>
+            <div className={`flex items-center justify-between p-6 border-b ${isDark ? "border-white/10 bg-zinc-900/50" : "border-zinc-200 bg-zinc-50"}`}>
               <div className="space-y-1">
-                <h3 className="text-base font-extrabold flex items-center gap-2 text-amber-400">
+                <h3 className={`text-base font-extrabold flex items-center gap-2 ${isDark ? "text-amber-400" : "text-amber-700"}`}>
                   <RotateCcw className="h-5 w-5" /> Request New Google Meet Link
                 </h3>
-                <p className="text-xs text-slate-400">
-                  Role: <strong className="text-slate-200">{requestLinkTarget.roleRequirement}</strong> • Slot: <span className="font-mono text-cyan-300">{requestLinkTarget.scheduledTime}</span>
+                <p className={`text-xs ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                  Role: <strong className={isDark ? "text-zinc-200" : "text-zinc-900"}>{requestLinkTarget.roleRequirement}</strong> • Slot: <span className={`font-mono ${isDark ? "text-zinc-200" : "text-zinc-800"}`}>{requestLinkTarget.scheduledTime}</span>
                 </p>
               </div>
               <button
                 onClick={() => setRequestLinkModalOpen(false)}
-                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+                className={`p-2 rounded-xl transition-colors ${isDark ? "text-zinc-400 hover:text-white hover:bg-white/10" : "text-zinc-500 hover:text-zinc-950 hover:bg-zinc-200"}`}
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <form onSubmit={handleRequestNewLink} className="p-6 space-y-4 text-xs">
-              <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-300 space-y-1">
+              <div className={`p-3.5 rounded-2xl border space-y-1 ${
+                isDark ? "bg-amber-500/10 border-amber-500/20 text-amber-300" : "bg-amber-50 border-amber-200 text-amber-800"
+              }`}>
                 <p className="font-bold flex items-center gap-1.5">
-                  <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" /> Time Window Expired / Session Incomplete
+                  <AlertTriangle className="h-4 w-4 shrink-0" /> Time Window Expired / Session Incomplete
                 </p>
-                <p className="text-[11px] text-amber-200/80 leading-relaxed">
+                <p className={`text-[11px] leading-relaxed ${isDark ? "text-amber-200/80" : "text-amber-700"}`}>
                   Your reserved time slot window has completed and the interviewer has not marked this session as completed yet. You can ask the interviewer for a new link or extension.
                 </p>
               </div>
 
               <div>
-                <label className="block mb-1.5 font-bold text-slate-300">
-                  Reason for New Link Request <span className="text-red-400">*</span>
+                <label className={`block mb-1.5 font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
+                  Reason for New Link Request <span className="text-red-500">*</span>
                 </label>
                 <textarea
                   rows={3}
@@ -2979,7 +3240,7 @@ export default function CandidateDashboard() {
                   type="button"
                   onClick={() => setRequestLinkModalOpen(false)}
                   className={`flex-1 rounded-xl border py-2.5 font-bold ${
-                    isDark ? "border-white/10 hover:bg-white/5 text-slate-300" : "border-slate-200 hover:bg-slate-100 text-slate-700"
+                    isDark ? "border-white/10 hover:bg-zinc-900 text-zinc-300" : "border-zinc-200 hover:bg-zinc-100 text-zinc-700"
                   }`}
                 >
                   Cancel
@@ -2987,7 +3248,9 @@ export default function CandidateDashboard() {
                 <button
                   type="submit"
                   disabled={requestLinkLoading}
-                  className="flex-1 rounded-xl py-2.5 font-black bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-lg hover:brightness-110 flex items-center justify-center gap-1.5 disabled:opacity-50"
+                  className={`flex-1 rounded-xl py-2.5 font-black shadow-xs flex items-center justify-center gap-1.5 disabled:opacity-50 ${
+                    isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                  }`}
                 >
                   {requestLinkLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                   {requestLinkLoading ? "Submitting..." : "Send Request to Interviewer"}
@@ -3002,35 +3265,31 @@ export default function CandidateDashboard() {
       {candidateFeedbackModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
           <div className={`w-full max-w-2xl max-h-[90vh] flex flex-col rounded-3xl border shadow-2xl overflow-hidden ${
-            isDark ? "border-cyan-500/30 bg-[#080E18] text-white" : "border-slate-200 bg-white text-slate-900"
+            isDark ? "border-white/15 bg-zinc-950 text-white" : "border-zinc-200 bg-white text-zinc-950"
           }`}>
             {/* Modal Header */}
             <div className={`flex items-start justify-between p-6 border-b shrink-0 ${
-              isDark ? "border-white/10 bg-white/5" : "border-slate-100 bg-slate-50"
+              isDark ? "border-white/10 bg-zinc-900/50" : "border-zinc-200 bg-zinc-50"
             }`}>
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center gap-1">
+                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border flex items-center gap-1 ${
+                    isDark ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300" : "bg-emerald-50 border-emerald-200 text-emerald-700"
+                  }`}>
                     <CheckCircle2 className="h-3 w-3" /> Technical Evaluation Completed
                   </span>
-                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
-                    candidateFeedbackModal.recommendation === "Strong Hire"
-                      ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                      : candidateFeedbackModal.recommendation === "Hire"
-                      ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
-                      : candidateFeedbackModal.recommendation === "Consider"
-                      ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
-                      : "bg-rose-500/20 text-rose-300 border border-rose-500/30"
+                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase border ${
+                    isDark ? "bg-white/10 text-zinc-200 border-white/15" : "bg-zinc-200 text-zinc-800 border-zinc-300"
                   }`}>
                     Recommendation: {candidateFeedbackModal.recommendation || "Hire"}
                   </span>
                 </div>
-                <h3 className="text-lg font-black text-slate-100 flex items-center gap-2">
-                  <Star className="h-5 w-5 text-amber-400 fill-current" />
+                <h3 className={`text-lg font-black flex items-center gap-2 ${isDark ? "text-white" : "text-zinc-950"}`}>
+                  <Star className="h-5 w-5 fill-current" />
                   Interview Feedback &amp; Skill Markings
                 </h3>
-                <p className="text-xs text-slate-400">
-                  Evaluated by: <strong className="text-cyan-400">{
+                <p className={`text-xs ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                  Evaluated by: <strong className={isDark ? "text-white" : "text-zinc-950"}>{
                     candidateFeedbackModal.interviewerUser?.firstName
                       ? `${candidateFeedbackModal.interviewerUser.firstName} ${candidateFeedbackModal.interviewerUser.lastName || ""}`.trim()
                       : candidateFeedbackModal.interviewerUser?.username || "Technical Interviewer"
@@ -3040,7 +3299,7 @@ export default function CandidateDashboard() {
 
               <button
                 onClick={() => setCandidateFeedbackModal(null)}
-                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+                className={`p-2 rounded-xl transition-colors ${isDark ? "text-zinc-400 hover:text-white hover:bg-white/10" : "text-zinc-500 hover:text-zinc-950 hover:bg-zinc-200"}`}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -3049,14 +3308,14 @@ export default function CandidateDashboard() {
             {/* Modal Body */}
             <div className="p-6 overflow-y-auto space-y-5 text-xs">
               {/* Overall Score Highlight */}
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-transparent border border-emerald-500/30 flex items-center justify-between">
+              <div className={`p-4 rounded-2xl border flex items-center justify-between ${innerBg}`}>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400">Overall Interview Rating</span>
+                  <span className={`text-[10px] uppercase font-bold ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Overall Interview Rating</span>
                   <div className="flex items-baseline gap-2 mt-0.5">
-                    <span className="text-3xl font-black text-emerald-400">
+                    <span className={`text-3xl font-black ${isDark ? "text-white" : "text-zinc-950"}`}>
                       {candidateFeedbackModal.overallRating}
                     </span>
-                    <span className="text-sm font-bold text-slate-500">/ 10</span>
+                    <span className={`text-sm font-bold ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>/ 10</span>
                   </div>
                 </div>
 
@@ -3066,8 +3325,8 @@ export default function CandidateDashboard() {
                       key={i}
                       className={`h-4 w-4 ${
                         i < candidateFeedbackModal.overallRating
-                          ? "text-amber-400 fill-current"
-                          : "text-slate-600"
+                          ? isDark ? "text-white fill-current" : "text-zinc-950 fill-current"
+                          : isDark ? "text-zinc-700" : "text-zinc-300"
                       }`}
                     />
                   ))}
@@ -3077,10 +3336,10 @@ export default function CandidateDashboard() {
               {/* Verified Skills Rating Breakdown */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-extrabold text-sm text-slate-100 flex items-center gap-2">
-                    <Code2 className="h-4 w-4 text-cyan-400" /> Tested Skills &amp; Markings (Out of 10)
+                  <h4 className={`font-extrabold text-sm flex items-center gap-2 ${isDark ? "text-white" : "text-zinc-950"}`}>
+                    <Code2 className="h-4 w-4" /> Tested Skills &amp; Markings (Out of 10)
                   </h4>
-                  <span className="text-[10px] text-emerald-400 font-bold flex items-center gap-1">
+                  <span className={`text-[10px] font-bold flex items-center gap-1 ${isDark ? "text-emerald-400" : "text-emerald-700"}`}>
                     <Sparkles className="h-3 w-3" /> Live Verified
                   </span>
                 </div>
@@ -3092,24 +3351,22 @@ export default function CandidateDashboard() {
                       const pct = Math.round((rating / 10) * 100);
                       const barColor =
                         rating >= 8
-                          ? "bg-emerald-400"
+                          ? isDark ? "bg-white" : "bg-zinc-950"
                           : rating >= 6
-                          ? "bg-cyan-400"
-                          : rating >= 4
-                          ? "bg-amber-400"
-                          : "bg-rose-400";
+                          ? isDark ? "bg-zinc-300" : "bg-zinc-700"
+                          : isDark ? "bg-zinc-500" : "bg-zinc-500";
 
                       return (
                         <div key={idx} className={`p-3.5 rounded-2xl border ${innerBg} space-y-2`}>
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-xs text-slate-100">{sr.skill}</span>
-                            <span className="font-black text-xs font-mono text-cyan-300">
+                            <span className={`font-bold text-xs ${isDark ? "text-white" : "text-zinc-950"}`}>{sr.skill}</span>
+                            <span className={`font-black text-xs font-mono ${isDark ? "text-zinc-200" : "text-zinc-800"}`}>
                               {rating} / 10
                             </span>
                           </div>
 
                           {/* Progress bar */}
-                          <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                          <div className={`h-2 w-full rounded-full overflow-hidden ${isDark ? "bg-white/10" : "bg-zinc-200"}`}>
                             <div
                               className={`h-full rounded-full ${barColor} transition-all duration-500`}
                               style={{ width: `${pct}%` }}
@@ -3117,7 +3374,7 @@ export default function CandidateDashboard() {
                           </div>
 
                           {sr.notes && (
-                            <p className="text-[11px] text-slate-400 italic pt-0.5">
+                            <p className={`text-[11px] italic pt-0.5 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                               "{sr.notes}"
                             </p>
                           )}
@@ -3125,27 +3382,31 @@ export default function CandidateDashboard() {
                       );
                     })
                   ) : (
-                    <p className="text-slate-500 italic">No specific skill breakdown recorded.</p>
+                    <p className={isDark ? "text-zinc-500 italic" : "text-zinc-400 italic"}>No specific skill breakdown recorded.</p>
                   )}
                 </div>
               </div>
 
               {/* Strengths & Areas for Improvement */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-emerald-400 flex items-center gap-1">
+                <div className={`p-4 rounded-2xl border space-y-1 ${
+                  isDark ? "bg-emerald-500/10 border-emerald-500/20" : "bg-emerald-50 border-emerald-200"
+                }`}>
+                  <span className={`text-[10px] uppercase font-bold flex items-center gap-1 ${isDark ? "text-emerald-400" : "text-emerald-700"}`}>
                     <CheckCircle2 className="h-3.5 w-3.5" /> Key Strengths
                   </span>
-                  <p className="text-slate-200 text-xs leading-relaxed whitespace-pre-wrap">
+                  <p className={`text-xs leading-relaxed whitespace-pre-wrap ${isDark ? "text-zinc-200" : "text-zinc-800"}`}>
                     {candidateFeedbackModal.strengths || "Strong fundamentals and communication demonstrated during session."}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-amber-400 flex items-center gap-1">
+                <div className={`p-4 rounded-2xl border space-y-1 ${
+                  isDark ? "bg-amber-500/10 border-amber-500/20" : "bg-amber-50 border-amber-200"
+                }`}>
+                  <span className={`text-[10px] uppercase font-bold flex items-center gap-1 ${isDark ? "text-amber-400" : "text-amber-700"}`}>
                     <AlertCircle className="h-3.5 w-3.5" /> Areas for Growth
                   </span>
-                  <p className="text-slate-200 text-xs leading-relaxed whitespace-pre-wrap">
+                  <p className={`text-xs leading-relaxed whitespace-pre-wrap ${isDark ? "text-zinc-200" : "text-zinc-800"}`}>
                     {candidateFeedbackModal.areasForImprovement || "Continue practicing edge case analysis and code modularity."}
                   </p>
                 </div>
@@ -3154,18 +3415,18 @@ export default function CandidateDashboard() {
               {/* General Feedback Notes */}
               {candidateFeedbackModal.generalNotes && (
                 <div className={`p-4 rounded-2xl border ${innerBg} space-y-1`}>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                  <span className={`text-[10px] uppercase font-bold block ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                     Interviewer Remarks &amp; Mentorship Advice:
                   </span>
-                  <p className="text-slate-300 text-xs leading-relaxed whitespace-pre-wrap">
+                  <p className={`text-xs leading-relaxed whitespace-pre-wrap ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
                     {candidateFeedbackModal.generalNotes}
                   </p>
                 </div>
               )}
 
               {/* How this helps candidate */}
-              <div className="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-start gap-2.5 text-cyan-200">
-                <Sparkles className="h-4 w-4 shrink-0 text-cyan-400 mt-0.5" />
+              <div className={`p-3.5 rounded-2xl border flex items-start gap-2.5 ${innerBg} ${isDark ? "text-zinc-200" : "text-zinc-800"}`}>
+                <Sparkles className="h-4 w-4 shrink-0 mt-0.5" />
                 <p className="text-[11px] leading-relaxed">
                   <strong>Career Boost:</strong> These verified skill marks out of 10 are now automatically linked to your candidate profile and boost your match ranking when companies post jobs and search for matching talent!
                 </p>
@@ -3174,12 +3435,14 @@ export default function CandidateDashboard() {
 
             {/* Modal Footer */}
             <div className={`p-4 border-t flex justify-end shrink-0 ${
-              isDark ? "border-white/10 bg-white/2" : "border-slate-100 bg-slate-50"
+              isDark ? "border-white/10 bg-zinc-900/50" : "border-zinc-200 bg-zinc-50"
             }`}>
               <button
                 type="button"
                 onClick={() => setCandidateFeedbackModal(null)}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-teal-400 to-cyan-400 text-black font-black text-xs hover:brightness-110 shadow-md"
+                className={`px-6 py-2.5 rounded-xl font-black text-xs shadow-xs ${
+                  isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                }`}
               >
                 Done
               </button>

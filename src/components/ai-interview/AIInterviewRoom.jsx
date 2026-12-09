@@ -19,14 +19,9 @@ import { speakText as speakWithTTS, cancelSpeech } from "@/services/ttsService";
  * AIInterviewRoom (InterviewPage)
  * Single-Page Immersive 16:9 AI Interview Workspace:
  * - Header: InterviewFlow • Technical Interview • Question 04 / 10 • 12:42 • ● Connected
- * - Stage Top Row:
- *     - Top-Left: AI Interviewer (1:1 aspect ratio square)
- *     - Center: Clean InterviewStatus (Question, State, Active Topic)
- *     - Top-Right: Candidate (1:1 aspect ratio square)
- * - Stage Middle:
- *     - Wide horizontal ConversationPanel (below the video panels)
- * - Stage Bottom:
- *     - Fixed sticky InterviewControls dock
+ * - Stage Left: ConversationPanel + compact topic strip
+ * - Stage Right: AI Interviewer (top) & Candidate Video (bottom)
+ * - Stage Bottom: Fixed sticky InterviewControls dock
  *
  * State Machine:
  * IDLE -> AI_SPEAKING -> WAITING_FOR_CANDIDATE -> CANDIDATE_SPEAKING -> PROCESSING -> THINKING -> NEXT_QUESTION
@@ -590,357 +585,439 @@ export default function AIInterviewRoom({
 
   return (
     <div
-      className={`fixed inset-0 z-50 h-screen w-screen overflow-hidden flex flex-col justify-between p-3 sm:p-4 gap-3 select-none ${
-        isDark ? "bg-[#06080e] text-white" : "bg-slate-50 text-slate-900"
+      className={`fixed inset-0 z-50 h-screen w-screen overflow-hidden flex flex-col justify-between p-3 sm:p-4 gap-3 select-none transition-colors ${
+        isDark ? "bg-black text-zinc-50" : "bg-white text-zinc-950"
       }`}
     >
       <div className="w-full max-w-7xl mx-auto flex-1 min-h-0 flex flex-col gap-3">
-      {/* ══════════════ 1. MINIMAL HEADER BAR ══════════════ */}
-      <InterviewHeader
-        questionNumber={questionNumber}
-        totalQuestions={totalQuestions}
-        interviewTopic={sessionData?.candidateProfile?.candidate?.headline || `${sessionData?.technology || "Technical"} Interview`}
-        isConnected={!interruptionMessage && !apiError}
-        isTimerRunning={roomState !== "COMPLETED"}
-      />
+        {/* ══════════════ 1. MINIMAL HEADER BAR ══════════════ */}
+        <InterviewHeader
+          questionNumber={questionNumber}
+          totalQuestions={totalQuestions}
+          interviewTopic={sessionData?.candidateProfile?.candidate?.headline || `${sessionData?.technology || "Technical"} Interview`}
+          isConnected={!interruptionMessage && !apiError}
+          isTimerRunning={roomState !== "COMPLETED"}
+          isDark={isDark}
+        />
 
-      {/* Device Connection Interruption Alert */}
-      {interruptionMessage && (
-        <div className="w-full p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in">
-          <div className="flex items-center gap-2.5">
-            <AlertCircle className="w-5 h-5 text-amber-400 shrink-0" />
-            <div>
-              <span className="font-bold text-amber-100 block">{interruptionMessage}</span>
-              <span className="text-amber-300/80 text-xs">The interview has been paused to protect your progress. Reconnect to resume.</span>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={async () => {
-              try {
-                const newStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-                micStreamRef.current = newStream;
-                setInterruptionMessage(null);
-                setRoomState("WAITING_FOR_CANDIDATE");
-                startListening();
-              } catch {
-                setInterruptionMessage("Unable to reconnect devices. Please check browser permissions and click again.");
-              }
-            }}
-            className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-md transition-colors shrink-0"
+        {/* Device Connection Interruption Alert */}
+        {interruptionMessage && (
+          <div
+            className={`w-full p-4 rounded-2xl border text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in ${
+              isDark
+                ? "bg-amber-500/10 border-amber-500/30 text-amber-200"
+                : "bg-amber-50 border-amber-300 text-amber-950"
+            }`}
           >
-            Reconnect &amp; Continue
-          </button>
-        </div>
-      )}
-
-      {/* API Connection / Timeout Error Alert */}
-      {apiError && (
-        <div
-          className={`w-full p-4 rounded-2xl border text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in ${
-            isDark
-              ? "bg-rose-500/10 border-rose-500/30 text-rose-200"
-              : "bg-rose-50 border-rose-200 text-rose-900"
-          }`}
-        >
-          <div className="flex items-center gap-2.5">
-            <AlertCircle className={`w-5 h-5 shrink-0 ${isDark ? "text-rose-400" : "text-rose-600"}`} />
-            <div>
-              <span className={`font-bold block ${isDark ? "text-rose-100" : "text-rose-950"}`}>
-                AI Service Connection Issue
-              </span>
-              <span className={`text-xs ${isDark ? "text-rose-300/90" : "text-rose-700"}`}>
-                {apiError.message}
-              </span>
+            <div className="flex items-center gap-2.5">
+              <AlertCircle className={`w-5 h-5 shrink-0 ${isDark ? "text-amber-400" : "text-amber-600"}`} />
+              <div>
+                <span className={`font-bold block ${isDark ? "text-amber-100" : "text-amber-950"}`}>
+                  {interruptionMessage}
+                </span>
+                <span className={`text-xs ${isDark ? "text-amber-300/80" : "text-amber-800"}`}>
+                  The interview has been paused to protect your progress. Reconnect to resume.
+                </span>
+              </div>
             </div>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => {
-                if (apiError.retryAction === "submit" && apiError.failedAnswer) {
-                  submitCandidateAnswer(apiError.failedAnswer, { skipTranscript: true });
-                } else if (apiError.retryAction === "next") {
-                  handleAdvanceToNextQuestion();
-                } else if (apiError.retryAction === "complete") {
-                  handleInterviewCompletion();
+              onClick={async () => {
+                try {
+                  const newStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                  micStreamRef.current = newStream;
+                  setInterruptionMessage(null);
+                  setRoomState("WAITING_FOR_CANDIDATE");
+                  startListening();
+                } catch {
+                  setInterruptionMessage("Unable to reconnect devices. Please check browser permissions and click again.");
                 }
               }}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-md transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-sm transition-colors shrink-0"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span>Retry</span>
+              Reconnect &amp; Continue
             </button>
-            {apiError.retryAction === "complete" && onExit ? (
-              <button
-                type="button"
-                onClick={onExit}
-                className={`px-3 py-2 rounded-xl border font-semibold text-xs transition-colors cursor-pointer ${
-                  isDark
-                    ? "border-rose-500/30 hover:bg-rose-500/20 text-rose-200"
-                    : "border-rose-300 hover:bg-rose-100 text-rose-800"
-                }`}
-              >
-                Exit Room
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setApiError(null)}
-                className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                  isDark ? "hover:bg-rose-500/20 text-rose-300" : "hover:bg-rose-100 text-rose-700"
-                }`}
-                title="Dismiss"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
           </div>
-        </div>
-      )}
+        )}
 
-      {/* ══════════════ 2. CLEAN 2-COLUMN STAGE (CHAT LEFT, VIDEOS RIGHT) ══════════════ */}
-      <InterviewStage
-        className="flex-1 min-h-0"
-        state={roomState}
-        interviewerAvatar="/avatars/female_interviewer_hd.jpg"
-        interviewerName="AI Interviewer"
-        candidateName={candidateName}
-        stream={sessionData?.stream}
-        micMuted={micMuted}
-        cameraOff={cameraOff}
-        speakerMuted={speakerMuted}
-        currentSubtitle={currentSubtitle}
-        speechCharIndex={speechCharIndex}
-        audioAnalyser={audioAnalyser}
-        currentQuestionNumber={questionNumber}
-        totalQuestions={totalQuestions}
-        currentTopic={currentQuestion?.title || "Technical Deep Dive"}
-        activeProjectName={activeProject}
-        messages={messages}
-        interimTranscript={interimTranscript}
-        candidateSpeechText={candidateSpeechText}
-        onToggleSpeaker={() => setSpeakerMuted((prev) => !prev)}
-        onToggleMic={() => {
-          setMicMuted((prev) => {
-            const next = !prev;
-            if (next) stopListening();
-            else startListening();
-            return next;
-          });
-        }}
-        onToggleCamera={() => setCameraOff((prev) => !prev)}
-      />
-
-      {/* ══════════════ 3. TEXT MODE ACCESSIBILITY FALLBACK DRAWER ══════════════ */}
-      {isTextModeOpen && (
-        <div className="w-full rounded-2xl bg-[#0f1322] border border-purple-500/40 p-4 sm:p-5 shadow-2xl animate-in slide-in-from-bottom duration-200">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <Keyboard className="w-4 h-4 text-purple-400" />
-              <h4 className="text-sm font-bold text-white">
-                Manual Text Input Fallback (Accessibility)
-              </h4>
+        {/* API Connection / Timeout Error Alert */}
+        {apiError && (
+          <div
+            className={`w-full p-4 rounded-2xl border text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in ${
+              isDark
+                ? "bg-red-500/10 border-red-500/30 text-red-200"
+                : "bg-red-50 border-red-200 text-red-950"
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <AlertCircle className={`w-5 h-5 shrink-0 ${isDark ? "text-red-400" : "text-red-600"}`} />
+              <div>
+                <span className={`font-bold block ${isDark ? "text-red-100" : "text-red-950"}`}>
+                  AI Service Connection Issue
+                </span>
+                <span className={`text-xs ${isDark ? "text-red-300/90" : "text-red-700"}`}>
+                  {apiError.message}
+                </span>
+              </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setIsTextModeOpen(false)}
-              className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-          <p className="text-xs text-slate-400 mb-2">
-            Type or refine your response below. You can use this if you are in a noisy room or prefer typing:
-          </p>
-          <textarea
-            value={manualTextAnswer}
-            onChange={(e) => setManualTextAnswer(e.target.value)}
-            placeholder="Type your technical explanation here..."
-            rows={3}
-            className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 text-xs sm:text-sm focus:border-purple-500 focus:outline-none resize-none font-mono"
-          />
-          <div className="flex justify-end gap-2 mt-3">
-            <button
-              type="button"
-              onClick={() => setIsTextModeOpen(false)}
-              className="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                submitCandidateAnswer(manualTextAnswer);
-                setIsTextModeOpen(false);
-              }}
-              disabled={!manualTextAnswer.trim()}
-              className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold disabled:opacity-40"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>Submit Typed Answer</span>
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* ══════════════ 4. FIXED BOTTOM ACTION BAR ══════════════ */}
-      <InterviewControls
-        micMuted={micMuted}
-        cameraOff={cameraOff}
-        speakerMuted={speakerMuted}
-        isCandidateSpeaking={roomState === "CANDIDATE_SPEAKING"}
-        isListening={roomState === "WAITING_FOR_CANDIDATE"}
-        isEvaluating={roomState === "PROCESSING" || roomState === "THINKING"}
-        canFinishAnswer={
-          roomState === "CANDIDATE_SPEAKING" ||
-          (roomState === "WAITING_FOR_CANDIDATE" && candidateSpeechText.trim().length > 3) ||
-          manualTextAnswer.trim().length > 3
-        }
-        onToggleMic={() => {
-          setMicMuted((prev) => {
-            const next = !prev;
-            if (next) stopListening();
-            else startListening();
-            return next;
-          });
-        }}
-        onToggleCamera={() => setCameraOff((prev) => !prev)}
-        onToggleSpeaker={() => {
-          setSpeakerMuted((prev) => {
-            const next = !prev;
-            if (next) stopAISpeech();
-            return next;
-          });
-        }}
-        onFinishAnswer={() => {
-          const answer = manualTextAnswer.trim() || candidateSpeechText.trim() || speechAccumulatorRef.current.trim();
-          submitCandidateAnswer(answer);
-        }}
-        onNextQuestion={handleAdvanceToNextQuestion}
-        onEndInterview={() => {
-          if (confirm("Are you sure you want to conclude the interview and view your final Bar Raiser feedback report?")) {
-            handleInterviewCompletion();
-          }
-        }}
-        onToggleTextInput={() => setIsTextModeOpen((prev) => !prev)}
-        isTextModeOpen={isTextModeOpen}
-      />
-
-      {/* ══════════════ CV BLUEPRINT SLIDE-OVER DRAWER ══════════════ */}
-      {isCVSummaryOpen && sessionData?.candidateProfile && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex justify-end animate-in fade-in duration-200">
-          <div className="w-full max-w-md bg-[#0d111a] border-l border-slate-800 p-6 h-full overflow-y-auto shadow-2xl flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-5">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400">
-                    <FileText className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-white">Extracted CV Blueprint</h3>
-                    <span className="text-[11px] text-purple-400 font-medium">Session Roadmap</span>
-                  </div>
-                </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  if (apiError.retryAction === "submit" && apiError.failedAnswer) {
+                    submitCandidateAnswer(apiError.failedAnswer, { skipTranscript: true });
+                  } else if (apiError.retryAction === "next") {
+                    handleAdvanceToNextQuestion();
+                  } else if (apiError.retryAction === "complete") {
+                    handleInterviewCompletion();
+                  }
+                }}
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-sm transition-colors cursor-pointer"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>Retry</span>
+              </button>
+              {apiError.retryAction === "complete" && onExit ? (
                 <button
                   type="button"
-                  onClick={() => setIsCVSummaryOpen(false)}
-                  className="p-1.5 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                  onClick={onExit}
+                  className={`px-3 py-2 rounded-xl border font-semibold text-xs transition-colors cursor-pointer ${
+                    isDark
+                      ? "border-red-500/30 hover:bg-red-500/20 text-red-200"
+                      : "border-red-300 hover:bg-red-100 text-red-800"
+                  }`}
+                >
+                  Exit Room
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setApiError(null)}
+                  className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                    isDark ? "hover:bg-red-500/20 text-red-300" : "hover:bg-red-100 text-red-700"
+                  }`}
+                  title="Dismiss"
                 >
                   <X className="w-4 h-4" />
                 </button>
-              </div>
-
-              {/* Candidate Info */}
-              <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 mb-4">
-                <h4 className="text-sm font-bold text-white">
-                  {sessionData.candidateProfile.candidate?.name || candidateName}
-                </h4>
-                <p className="text-xs text-purple-400 font-medium mt-0.5">
-                  {sessionData.candidateProfile.candidate?.headline || "Software Engineer"}
-                </p>
-                <div className="flex flex-wrap gap-1.5 mt-3">
-                  {(sessionData.candidateProfile.technicalProfile?.primarySkills || []).slice(0, 6).map((s, idx) => (
-                    <span key={idx} className="px-2 py-0.5 rounded-md bg-purple-500/10 border border-purple-500/20 text-purple-200 text-[10px] font-medium">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Detected Projects */}
-              <div className="mb-4">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
-                  Detected Projects ({sessionData.candidateProfile.projects?.length || 0})
-                </span>
-                <div className="space-y-2">
-                  {(sessionData.candidateProfile.projects || []).map((proj, pIdx) => (
-                    <div
-                      key={pIdx}
-                      className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 text-xs"
-                    >
-                      <span className="font-bold text-white block">{proj.name}</span>
-                      <span className="text-[11px] text-slate-400 block mt-0.5 line-clamp-2">{proj.description}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Planned Stages */}
-              <div>
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
-                  Interview Stage Progression
-                </span>
-                <div className="space-y-2">
-                  {(sessionData.candidateProfile.recommendedInterviewPath?.stages || []).map((stg, sIdx) => {
-                    const isCurrent = sIdx + 1 === questionNumber;
-                    const isPast = sIdx + 1 < questionNumber;
-                    return (
-                      <div
-                        key={sIdx}
-                        className={`p-2.5 rounded-xl border text-xs flex items-center justify-between ${
-                          isCurrent
-                            ? "bg-purple-950/40 border-purple-500/50 text-purple-200"
-                            : isPast
-                            ? "bg-slate-900/40 border-emerald-500/20 text-emerald-300"
-                            : "bg-slate-900/20 border-slate-800/40 text-slate-500"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <span className="w-5 h-5 rounded-md bg-slate-800 flex items-center justify-center font-bold text-[10px]">
-                            {sIdx + 1}
-                          </span>
-                          <span className="font-medium text-[11px]">{stg.title}</span>
-                        </div>
-                        {isCurrent && (
-                          <span className="text-[10px] bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded font-bold">
-                            Current
-                          </span>
-                        )}
-                        {isPast && (
-                          <span className="text-[10px] text-emerald-400 font-bold">
-                            ✓ Done
-                          </span>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+              )}
             </div>
+          </div>
+        )}
 
-            <div className="pt-4 border-t border-slate-800 mt-4">
+        {/* ══════════════ 2. CLEAN 2-COLUMN STAGE (CHAT LEFT, VIDEOS RIGHT) ══════════════ */}
+        <InterviewStage
+          className="flex-1 min-h-0"
+          state={roomState}
+          interviewerAvatar="/avatars/female_interviewer_hd.jpg"
+          interviewerName="AI Interviewer"
+          candidateName={candidateName}
+          stream={sessionData?.stream}
+          micMuted={micMuted}
+          cameraOff={cameraOff}
+          speakerMuted={speakerMuted}
+          currentSubtitle={currentSubtitle}
+          speechCharIndex={speechCharIndex}
+          audioAnalyser={audioAnalyser}
+          currentQuestionNumber={questionNumber}
+          totalQuestions={totalQuestions}
+          currentTopic={currentQuestion?.title || "Technical Deep Dive"}
+          activeProjectName={activeProject}
+          messages={messages}
+          interimTranscript={interimTranscript}
+          candidateSpeechText={candidateSpeechText}
+          isDark={isDark}
+          onToggleSpeaker={() => setSpeakerMuted((prev) => !prev)}
+          onToggleMic={() => {
+            setMicMuted((prev) => {
+              const next = !prev;
+              if (next) stopListening();
+              else startListening();
+              return next;
+            });
+          }}
+          onToggleCamera={() => setCameraOff((prev) => !prev)}
+        />
+
+        {/* ══════════════ 3. TEXT MODE ACCESSIBILITY FALLBACK DRAWER ══════════════ */}
+        {isTextModeOpen && (
+          <div
+            className={`w-full rounded-2xl border p-4 sm:p-5 shadow-2xl animate-in slide-in-from-bottom duration-200 ${
+              isDark
+                ? "bg-zinc-950 border-white/15 text-zinc-100"
+                : "bg-white border-zinc-200 text-zinc-950"
+            }`}
+          >
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <Keyboard className="w-4 h-4" />
+                <h4 className="text-sm font-bold">
+                  Manual Text Input Fallback (Accessibility)
+                </h4>
+              </div>
               <button
                 type="button"
-                onClick={() => setIsCVSummaryOpen(false)}
-                className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer"
+                onClick={() => setIsTextModeOpen(false)}
+                className={`p-1 rounded-lg transition-colors ${
+                  isDark ? "hover:bg-zinc-900 text-zinc-400 hover:text-white" : "hover:bg-zinc-100 text-zinc-500 hover:text-zinc-950"
+                }`}
               >
-                Close Drawer
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className={`text-xs mb-2 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+              Type or refine your response below. You can use this if you are in a noisy room or prefer typing:
+            </p>
+            <textarea
+              value={manualTextAnswer}
+              onChange={(e) => setManualTextAnswer(e.target.value)}
+              placeholder="Type your technical explanation here..."
+              rows={3}
+              className={`w-full p-3 rounded-xl border text-xs sm:text-sm focus:outline-none resize-none font-mono ${
+                isDark
+                  ? "bg-black border-white/15 text-zinc-100 focus:border-white/40 placeholder:text-zinc-600"
+                  : "bg-zinc-50 border-zinc-300 text-zinc-950 focus:border-zinc-950 placeholder:text-zinc-400"
+              }`}
+            />
+            <div className="flex justify-end gap-2 mt-3">
+              <button
+                type="button"
+                onClick={() => setIsTextModeOpen(false)}
+                className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors ${
+                  isDark
+                    ? "bg-zinc-900 border-white/10 text-zinc-300 hover:bg-zinc-800"
+                    : "bg-zinc-100 border-zinc-200 text-zinc-700 hover:bg-zinc-200"
+                }`}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  submitCandidateAnswer(manualTextAnswer);
+                  setIsTextModeOpen(false);
+                }}
+                disabled={!manualTextAnswer.trim()}
+                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold disabled:opacity-40 transition-colors ${
+                  isDark
+                    ? "bg-white hover:bg-zinc-200 text-black"
+                    : "bg-zinc-950 hover:bg-zinc-800 text-white"
+                }`}
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>Submit Typed Answer</span>
               </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+
+        {/* ══════════════ 4. FIXED BOTTOM ACTION BAR ══════════════ */}
+        <InterviewControls
+          micMuted={micMuted}
+          cameraOff={cameraOff}
+          speakerMuted={speakerMuted}
+          isCandidateSpeaking={roomState === "CANDIDATE_SPEAKING"}
+          isListening={roomState === "WAITING_FOR_CANDIDATE"}
+          isEvaluating={roomState === "PROCESSING" || roomState === "THINKING"}
+          canFinishAnswer={
+            roomState === "CANDIDATE_SPEAKING" ||
+            (roomState === "WAITING_FOR_CANDIDATE" && candidateSpeechText.trim().length > 3) ||
+            manualTextAnswer.trim().length > 3
+          }
+          isDark={isDark}
+          onToggleMic={() => {
+            setMicMuted((prev) => {
+              const next = !prev;
+              if (next) stopListening();
+              else startListening();
+              return next;
+            });
+          }}
+          onToggleCamera={() => setCameraOff((prev) => !prev)}
+          onToggleSpeaker={() => {
+            setSpeakerMuted((prev) => {
+              const next = !prev;
+              if (next) stopAISpeech();
+              return next;
+            });
+          }}
+          onFinishAnswer={() => {
+            const answer = manualTextAnswer.trim() || candidateSpeechText.trim() || speechAccumulatorRef.current.trim();
+            submitCandidateAnswer(answer);
+          }}
+          onNextQuestion={handleAdvanceToNextQuestion}
+          onEndInterview={() => {
+            if (confirm("Are you sure you want to conclude the interview and view your final Bar Raiser feedback report?")) {
+              handleInterviewCompletion();
+            }
+          }}
+          onToggleTextInput={() => setIsTextModeOpen((prev) => !prev)}
+          isTextModeOpen={isTextModeOpen}
+        />
+
+        {/* ══════════════ CV BLUEPRINT SLIDE-OVER DRAWER ══════════════ */}
+        {isCVSummaryOpen && sessionData?.candidateProfile && (
+          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-end animate-in fade-in duration-200">
+            <div
+              className={`w-full max-w-md border-l p-6 h-full overflow-y-auto shadow-2xl flex flex-col justify-between ${
+                isDark ? "bg-zinc-950 border-white/10 text-zinc-50" : "bg-white border-zinc-200 text-zinc-950"
+              }`}
+            >
+              <div>
+                <div className={`flex items-center justify-between pb-4 border-b mb-5 ${isDark ? "border-white/10" : "border-zinc-200"}`}>
+                  <div className="flex items-center gap-2">
+                    <div
+                      className={`w-8 h-8 rounded-xl border flex items-center justify-center ${
+                        isDark ? "bg-zinc-900 border-white/15 text-white" : "bg-zinc-100 border-zinc-200 text-zinc-950"
+                      }`}
+                    >
+                      <FileText className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold">Extracted CV Blueprint</h3>
+                      <span className={`text-[11px] font-medium ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                        Session Roadmap
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsCVSummaryOpen(false)}
+                    className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
+                      isDark ? "hover:bg-zinc-900 text-zinc-400 hover:text-white" : "hover:bg-zinc-100 text-zinc-500 hover:text-zinc-950"
+                    }`}
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Candidate Info */}
+                <div
+                  className={`p-4 rounded-xl border mb-4 ${
+                    isDark ? "bg-zinc-900/70 border-white/10" : "bg-zinc-50 border-zinc-200"
+                  }`}
+                >
+                  <h4 className="text-sm font-bold">
+                    {sessionData.candidateProfile.candidate?.name || candidateName}
+                  </h4>
+                  <p className={`text-xs font-medium mt-0.5 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                    {sessionData.candidateProfile.candidate?.headline || "Software Engineer"}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 mt-3">
+                    {(sessionData.candidateProfile.technicalProfile?.primarySkills || []).slice(0, 6).map((s, idx) => (
+                      <span
+                        key={idx}
+                        className={`px-2 py-0.5 rounded-md border text-[10px] font-medium ${
+                          isDark ? "bg-zinc-950 border-white/15 text-zinc-200" : "bg-white border-zinc-200 text-zinc-800"
+                        }`}
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Detected Projects */}
+                <div className="mb-4">
+                  <span className={`text-[11px] font-bold uppercase tracking-wider block mb-2 ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                    Detected Projects ({sessionData.candidateProfile.projects?.length || 0})
+                  </span>
+                  <div className="space-y-2">
+                    {(sessionData.candidateProfile.projects || []).map((proj, pIdx) => (
+                      <div
+                        key={pIdx}
+                        className={`p-3 rounded-xl border text-xs ${
+                          isDark ? "bg-zinc-900/50 border-white/10" : "bg-zinc-50 border-zinc-200"
+                        }`}
+                      >
+                        <span className="font-bold block">{proj.name}</span>
+                        <span className={`text-[11px] block mt-0.5 line-clamp-2 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+                          {proj.description}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Planned Stages */}
+                <div>
+                  <span className={`text-[11px] font-bold uppercase tracking-wider block mb-2 ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
+                    Interview Stage Progression
+                  </span>
+                  <div className="space-y-2">
+                    {(sessionData.candidateProfile.recommendedInterviewPath?.stages || []).map((stg, sIdx) => {
+                      const isCurrent = sIdx + 1 === questionNumber;
+                      const isPast = sIdx + 1 < questionNumber;
+                      return (
+                        <div
+                          key={sIdx}
+                          className={`p-2.5 rounded-xl border text-xs flex items-center justify-between ${
+                            isCurrent
+                              ? isDark
+                                ? "bg-zinc-900 border-white/30 text-white"
+                                : "bg-zinc-100 border-zinc-950 text-zinc-950"
+                              : isPast
+                              ? isDark
+                                ? "bg-zinc-900/40 border-white/10 text-zinc-300"
+                                : "bg-zinc-50 border-zinc-200 text-zinc-700"
+                              : isDark
+                              ? "bg-zinc-950 border-white/5 text-zinc-500"
+                              : "bg-white border-zinc-200 text-zinc-400"
+                          }`}
+                        >
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`w-5 h-5 rounded-md flex items-center justify-center font-bold text-[10px] ${
+                                isCurrent
+                                  ? isDark
+                                    ? "bg-white text-black"
+                                    : "bg-zinc-950 text-white"
+                                  : isDark
+                                  ? "bg-zinc-800 text-zinc-300"
+                                  : "bg-zinc-200 text-zinc-700"
+                              }`}
+                            >
+                              {sIdx + 1}
+                            </span>
+                            <span className="font-medium text-[11px]">{stg.title}</span>
+                          </div>
+                          {isCurrent && (
+                            <span
+                              className={`text-[10px] px-2 py-0.5 rounded font-bold ${
+                                isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+                              }`}
+                            >
+                              Current
+                            </span>
+                          )}
+                          {isPast && (
+                            <span className={`text-[10px] font-bold ${isDark ? "text-emerald-400" : "text-emerald-600"}`}>
+                              ✓ Done
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <div className={`pt-4 border-t mt-4 ${isDark ? "border-white/10" : "border-zinc-200"}`}>
+                <button
+                  type="button"
+                  onClick={() => setIsCVSummaryOpen(false)}
+                  className={`w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
+                    isDark
+                      ? "bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10"
+                      : "bg-zinc-100 hover:bg-zinc-200 text-zinc-900 border border-zinc-200"
+                  }`}
+                >
+                  Close Drawer
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -231,10 +231,12 @@ export default function AdminDashboard() {
   const initial      = displayName[0]?.toUpperCase() || "C";
   const isVerified   = profile.isVerified !== false && user?.isActive !== false;
 
-  const cardBg  = isDark ? "bg-[#080E18]/80 backdrop-blur-xl border-white/10" : "bg-white border-slate-200/80 shadow-sm";
-  const innerBg = isDark ? "bg-[#0B151E]/90 border-white/5" : "bg-slate-50 border-slate-100";
-  const inputCls = `w-full rounded-xl border p-3 text-xs outline-none transition-all focus:ring-2 focus:ring-cyan-400/20 focus:border-cyan-400 ${
-    isDark ? "border-white/10 bg-[#080E18] text-white placeholder-slate-500" : "border-slate-200 bg-white text-slate-900 placeholder-slate-400"
+  const cardBg  = isDark ? "bg-zinc-950 border-white/10 text-zinc-50" : "bg-white border-zinc-200 text-zinc-950 shadow-xs";
+  const innerBg = isDark ? "bg-zinc-900 border-white/10" : "bg-zinc-50 border-zinc-200";
+  const inputCls = `w-full rounded-xl border p-3 text-xs outline-none transition-all ${
+    isDark
+      ? "border-white/10 bg-zinc-900 text-white placeholder-zinc-500 focus:border-white/40"
+      : "border-zinc-200 bg-zinc-50 text-zinc-950 placeholder-zinc-400 focus:border-zinc-950"
   }`;
 
   const sidebarNavItems = [
@@ -263,30 +265,38 @@ export default function AdminDashboard() {
 
   return (
     <ProtectedRoute allowedRoles={["admin", "company"]}>
-      <div className={`flex h-screen overflow-hidden ${isDark ? "bg-[#04080F] text-white" : "bg-slate-50 text-slate-900"}`}>
+      <div className={`flex h-screen overflow-hidden transition-colors ${isDark ? "bg-black text-zinc-50" : "bg-white text-zinc-950"}`}>
         {/* Mobile Overlay Backdrop */}
         {mobileSidebarOpen && (
           <div
             onClick={() => setMobileSidebarOpen(false)}
-            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden transition-opacity"
+            className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden transition-opacity"
           />
         )}
 
         {/* Sidebar */}
         <aside className={`${sidebarOpen ? "w-64" : "w-16"} fixed lg:sticky top-0 z-50 lg:z-auto h-screen flex flex-col justify-between transition-all duration-300 border-r shrink-0 overflow-hidden ${
-          isDark ? "bg-[#080E18] border-white/8 text-white" : "bg-white border-slate-200 text-slate-900"
+          isDark ? "bg-zinc-950 border-white/10 text-zinc-50" : "bg-white border-zinc-200 text-zinc-950"
         } ${
           mobileSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}>
           {/* Logo & Header */}
           <div className="flex items-center justify-between h-14 px-4 border-b border-inherit flex-shrink-0">
             <div className="flex items-center gap-2.5 overflow-hidden">
-              <div className="h-8 w-8 flex-shrink-0 rounded-xl bg-gradient-to-tr from-sky-400 via-cyan-400 to-teal-400 flex items-center justify-center font-black text-xs text-[#0B151E]">iF</div>
-              {sidebarOpen && <span className="font-extrabold text-sm tracking-tight whitespace-nowrap">Interview<span className="text-cyan-400">Flow</span></span>}
+              <div className={`h-8 w-8 flex-shrink-0 rounded-xl flex items-center justify-center font-black text-xs shadow-xs ${
+                isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+              }`}>iF</div>
+              {sidebarOpen && (
+                <span className="font-extrabold text-sm tracking-tight whitespace-nowrap">
+                  Interview<span className={isDark ? "text-zinc-400" : "text-zinc-500"}>Flow</span>
+                </span>
+              )}
             </div>
             <button
               onClick={() => setMobileSidebarOpen(false)}
-              className="p-1 rounded-lg hover:bg-white/10 text-slate-400 lg:hidden"
+              className={`p-1 rounded-lg lg:hidden transition-colors ${
+                isDark ? "hover:bg-white/10 text-zinc-400 hover:text-white" : "hover:bg-zinc-100 text-zinc-500 hover:text-zinc-950"
+              }`}
             >
               <X className="h-4 w-4" />
             </button>
@@ -297,16 +307,18 @@ export default function AdminDashboard() {
             <div className="px-3 pt-3">
               <div
                 onClick={() => { setActiveTab("profile"); setMobileSidebarOpen(false); }}
-                className={`p-2.5 rounded-xl border cursor-pointer transition-all hover:border-cyan-400/40 ${isDark ? "bg-[#0B151E]/90 border-white/5" : "bg-slate-50 border-slate-100"}`}
+                className={`p-2.5 rounded-xl border cursor-pointer transition-all ${
+                  isDark ? "bg-zinc-900 border-white/10 hover:border-white/25" : "bg-zinc-50 border-zinc-200 hover:border-zinc-400"
+                }`}
               >
                 <div className="flex items-center justify-between text-[11px] font-bold">
-                  <span className="text-slate-400">Profile Strength</span>
-                  <span className="text-cyan-400 font-extrabold">{pct}%</span>
+                  <span className={isDark ? "text-zinc-400" : "text-zinc-500"}>Profile Strength</span>
+                  <span className={`font-extrabold ${isDark ? "text-white" : "text-zinc-950"}`}>{pct}%</span>
                 </div>
-                <div className="mt-1.5 w-full h-1.5 rounded-full bg-slate-700/30 overflow-hidden">
+                <div className={`mt-1.5 w-full h-1.5 rounded-full overflow-hidden ${isDark ? "bg-zinc-800" : "bg-zinc-200"}`}>
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
-                      pct === 100 ? "bg-emerald-400" : pct >= 50 ? "bg-cyan-400" : "bg-amber-400"
+                      pct === 100 ? "bg-emerald-500" : isDark ? "bg-white" : "bg-zinc-950"
                     }`}
                     style={{ width: `${pct}%` }}
                   />
@@ -320,7 +332,7 @@ export default function AdminDashboard() {
             {sidebarNavItems.map((group) => (
               <div key={group.group} className="space-y-1">
                 {sidebarOpen && (
-                  <p className="px-2 text-[10px] font-black uppercase tracking-wider text-slate-500">
+                  <p className={`px-2 text-[10px] font-black uppercase tracking-wider ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>
                     {group.group}
                   </p>
                 )}
@@ -337,17 +349,17 @@ export default function AdminDashboard() {
                       title={!sidebarOpen ? tab.label : undefined}
                       className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl transition-all text-xs font-medium cursor-pointer ${
                         isActive
-                          ? isDark ? "bg-cyan-500/15 text-cyan-300 border border-cyan-500/20 font-bold" : "bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold"
-                          : isDark ? "text-slate-400 hover:bg-white/5 hover:text-slate-200 border border-transparent" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent"
+                          ? isDark ? "bg-white text-black font-semibold shadow-xs" : "bg-zinc-950 text-white font-semibold shadow-xs"
+                          : isDark ? "text-zinc-400 hover:bg-white/5 hover:text-white border border-transparent" : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 border border-transparent"
                       } ${!sidebarOpen ? "justify-center !px-0" : ""}`}
                     >
-                      <Icon className={`h-4 w-4 shrink-0 ${isActive ? (isDark ? "text-cyan-300" : "text-indigo-600") : "text-slate-400"}`} />
+                      <Icon className="h-4 w-4 shrink-0" />
                       {sidebarOpen && <span className="truncate flex-1 text-left">{tab.label}</span>}
                       {sidebarOpen && tab.count !== null && tab.count > 0 && (
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
                           isActive
-                            ? "bg-cyan-400/20 text-cyan-300"
-                            : isDark ? "bg-white/10 text-slate-300" : "bg-slate-200 text-slate-700"
+                            ? isDark ? "bg-black/15 text-black" : "bg-white/20 text-white"
+                            : isDark ? "bg-zinc-800 text-zinc-200" : "bg-zinc-200 text-zinc-800"
                         }`}>
                           {tab.count}
                         </span>
@@ -360,11 +372,13 @@ export default function AdminDashboard() {
           </nav>
 
           {/* Bottom toggle + CTA */}
-          <div className={`p-3 border-t space-y-2 flex-shrink-0 ${isDark ? "border-white/8" : "border-slate-200"}`}>
+          <div className={`p-3 border-t space-y-2 flex-shrink-0 ${isDark ? "border-white/10" : "border-zinc-200"}`}>
             {sidebarOpen && (
               <button
                 onClick={() => { setActiveTab("jobs"); setMobileSidebarOpen(false); }}
-                className="w-full py-2 px-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 text-cyan-400 font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-95"
+                className={`w-full py-2 px-3 rounded-xl border font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer ${
+                  isDark ? "bg-zinc-900 hover:bg-zinc-800 border-white/15 text-white" : "bg-zinc-100 hover:bg-zinc-200 border-zinc-300 text-zinc-950"
+                }`}
               >
                 <Briefcase className="h-3.5 w-3.5" /> Post Job Opening
               </button>
@@ -372,7 +386,7 @@ export default function AdminDashboard() {
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
               className={`w-full hidden lg:flex items-center justify-center h-9 rounded-xl border text-xs font-bold transition-all ${
-                isDark ? "border-white/10 bg-white/5 text-slate-400 hover:text-white" : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                isDark ? "border-white/10 bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800" : "border-zinc-200 bg-zinc-50 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
               }`}
             >
               {sidebarOpen ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
@@ -387,8 +401,8 @@ export default function AdminDashboard() {
           {toast && (
             <div className={`fixed top-5 right-5 z-[100] flex items-center gap-3 px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold border backdrop-blur-md animate-in slide-in-from-top-3 duration-200 ${
               toast.type === "success"
-                ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300"
-                : "bg-red-500/20 border-red-400/40 text-red-300"
+                ? isDark ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300" : "bg-emerald-50 border-emerald-200 text-emerald-800"
+                : isDark ? "bg-red-500/20 border-red-400/40 text-red-300" : "bg-red-50 border-red-200 text-red-800"
             }`}>
               {toast.type === "success" ? <Check className="h-4 w-4 shrink-0" /> : <AlertCircle className="h-4 w-4 shrink-0" />}
               <span>{toast.message}</span>
@@ -398,22 +412,24 @@ export default function AdminDashboard() {
           <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full space-y-6">
 
             {/* Top Bar for Mobile Toggle & Breadcrumb */}
-            <div className="flex items-center justify-between gap-4 pb-2 border-b border-white/10 lg:border-none">
+            <div className={`flex items-center justify-between gap-4 pb-2 border-b lg:border-none ${isDark ? "border-white/10" : "border-zinc-200"}`}>
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setMobileSidebarOpen(true)}
-                  className="p-2 rounded-xl border border-white/10 bg-white/5 text-slate-300 lg:hidden hover:text-white"
+                  className={`p-2 rounded-xl border lg:hidden transition-colors ${
+                    isDark ? "border-white/10 bg-zinc-900 text-zinc-300 hover:text-white" : "border-zinc-200 bg-zinc-100 text-zinc-700 hover:text-zinc-950"
+                  }`}
                 >
                   <Menu className="h-5 w-5" />
                 </button>
 
                 <div>
-                  <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400">
+                  <div className={`flex items-center gap-2 text-[11px] font-bold ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                     <span>Company Workspace</span>
                     <ChevronRight className="h-3 w-3" />
-                    <span className="text-cyan-400">{activeTabMeta.label}</span>
+                    <span className={isDark ? "text-white" : "text-zinc-950"}>{activeTabMeta.label}</span>
                   </div>
-                  <h1 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
+                  <h1 className={`text-lg sm:text-xl font-extrabold tracking-tight ${isDark ? "text-white" : "text-zinc-950"}`}>
                     {activeTabMeta.label}
                   </h1>
                 </div>
@@ -423,7 +439,9 @@ export default function AdminDashboard() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => openEdit("general")}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-cyan-400/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 font-bold text-xs transition-all"
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-bold text-xs transition-all cursor-pointer ${
+                    isDark ? "border-white/15 bg-zinc-900 hover:bg-zinc-800 text-white" : "border-zinc-300 bg-zinc-100 hover:bg-zinc-200 text-zinc-950"
+                  }`}
                 >
                   <Edit2 className="h-3.5 w-3.5" /> Edit Profile
                 </button>
@@ -432,8 +450,8 @@ export default function AdminDashboard() {
 
             {loading ? (
               <div className="flex flex-col items-center justify-center py-28 space-y-3">
-                <Loader2 className="h-9 w-9 animate-spin text-cyan-400" />
-                <p className="text-xs text-slate-400 font-semibold tracking-wide">Loading workspace profile...</p>
+                <Loader2 className={`h-9 w-9 animate-spin ${isDark ? "text-white" : "text-zinc-950"}`} />
+                <p className={`text-xs font-semibold tracking-wide ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>Loading workspace profile...</p>
               </div>
             ) : (
               <div className="space-y-6">
@@ -443,28 +461,23 @@ export default function AdminDashboard() {
                   <div className="space-y-6 animate-in fade-in duration-200">
 
                     {/* Executive Hero Banner */}
-                    <div className={`relative rounded-3xl border overflow-hidden shadow-2xl transition-all ${
-                      isDark
-                        ? "bg-gradient-to-br from-[#0e1d2c] via-[#080E18] to-[#0b151e] border-white/10"
-                        : "bg-gradient-to-br from-cyan-500/10 via-sky-50 to-white border-slate-200"
-                    }`}>
-                      <div className="absolute top-0 right-0 -mt-16 -mr-16 w-80 h-80 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
-                      <div className="absolute bottom-0 left-1/3 -mb-16 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
-
+                    <div className={`relative rounded-3xl border overflow-hidden shadow-sm transition-all ${cardBg}`}>
                       <div className="relative p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
                         
                         <div className="flex items-start sm:items-center gap-5">
                           <div className="relative group shrink-0">
-                            <div className="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl p-1 bg-gradient-to-tr from-cyan-400 via-sky-400 to-teal-400 shadow-xl overflow-hidden flex items-center justify-center">
+                            <div className={`h-20 w-20 sm:h-24 sm:w-24 rounded-2xl p-1 border shadow-sm overflow-hidden flex items-center justify-center ${
+                              isDark ? "bg-zinc-900 border-white/15" : "bg-zinc-100 border-zinc-300"
+                            }`}>
                               {profile.logoUrl ? (
                                 <img
                                   src={profile.logoUrl}
                                   alt={displayName}
-                                  className="h-full w-full rounded-xl object-cover bg-black/40"
+                                  className="h-full w-full rounded-xl object-cover"
                                 />
                               ) : (
                                 <div className={`h-full w-full rounded-xl flex items-center justify-center font-black text-3xl ${
-                                  isDark ? "bg-[#0B151E] text-cyan-400" : "bg-white text-cyan-600"
+                                  isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
                                 }`}>
                                   {initial}
                                 </div>
@@ -473,7 +486,9 @@ export default function AdminDashboard() {
                             <button
                               onClick={() => openEdit("general")}
                               title="Change Logo"
-                              className="absolute -bottom-1 -right-1 p-1.5 rounded-lg bg-cyan-500 text-black hover:bg-cyan-400 shadow-md transition-transform active:scale-95"
+                              className={`absolute -bottom-1 -right-1 p-1.5 rounded-lg shadow-md transition-transform active:scale-95 border ${
+                                isDark ? "bg-white text-black border-black hover:bg-zinc-200" : "bg-zinc-950 text-white border-white hover:bg-zinc-800"
+                              }`}
                             >
                               <Edit2 className="h-3.5 w-3.5" />
                             </button>
@@ -481,34 +496,38 @@ export default function AdminDashboard() {
 
                           <div className="space-y-1.5">
                             <div className="flex flex-wrap items-center gap-2.5">
-                              <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white flex items-center gap-2">
-                                <span className={isDark ? "text-white" : "text-slate-900"}>{displayName}</span>
+                              <h2 className="text-xl sm:text-2xl font-black tracking-tight flex items-center gap-2">
+                                <span className={isDark ? "text-white" : "text-zinc-950"}>{displayName}</span>
                               </h2>
 
                               {isVerified ? (
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+                                  isDark ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/30" : "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                }`}>
                                   <CheckCircle2 className="h-3.5 w-3.5" /> Verified Partner
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+                                  isDark ? "bg-amber-500/20 text-amber-300 border-amber-500/30" : "bg-amber-50 text-amber-700 border-amber-200"
+                                }`}>
                                   <Clock className="h-3.5 w-3.5" /> Pending Review
                                 </span>
                               )}
                             </div>
 
-                            <p className="text-xs sm:text-sm font-medium text-cyan-400/90 max-w-xl">
+                            <p className={`text-xs sm:text-sm font-medium max-w-xl ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                               {profile.tagline || "Add an inspiring company tagline to attract top engineering talent"}
                             </p>
 
-                            <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-semibold text-slate-400">
+                            <div className={`flex flex-wrap items-center gap-3 pt-1 text-[11px] font-semibold ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                               {profile.location && (
                                 <span className="flex items-center gap-1">
-                                  <MapPin className="h-3.5 w-3.5 text-cyan-400" /> {profile.location}
+                                  <MapPin className="h-3.5 w-3.5" /> {profile.location}
                                 </span>
                               )}
                               {profile.industry && (
                                 <span className="flex items-center gap-1">
-                                  <Briefcase className="h-3.5 w-3.5 text-cyan-400" /> {profile.industry}
+                                  <Briefcase className="h-3.5 w-3.5" /> {profile.industry}
                                 </span>
                               )}
                               {profile.website && (
@@ -516,7 +535,7 @@ export default function AdminDashboard() {
                                   href={profile.website.startsWith("http") ? profile.website : `https://${profile.website}`}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="flex items-center gap-1 text-cyan-400 hover:underline"
+                                  className={`flex items-center gap-1 hover:underline ${isDark ? "text-white" : "text-zinc-950"}`}
                                 >
                                   <Globe className="h-3.5 w-3.5" /> {profile.website.replace(/^https?:\/\//, "")}
                                   <ArrowUpRight className="h-3 w-3" />
@@ -529,13 +548,17 @@ export default function AdminDashboard() {
                         <div className="flex flex-wrap items-center gap-2.5 self-start md:self-center">
                           <button
                             onClick={() => openEdit("general")}
-                            className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-cyan-400/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 font-bold text-xs transition-all shadow-sm active:scale-95"
+                            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border font-bold text-xs transition-all shadow-xs active:scale-95 cursor-pointer ${
+                              isDark ? "border-white/15 bg-zinc-900 hover:bg-zinc-800 text-white" : "border-zinc-300 bg-zinc-100 hover:bg-zinc-200 text-zinc-950"
+                            }`}
                           >
                             <Edit2 className="h-3.5 w-3.5" /> Edit Profile
                           </button>
                           <button
                             onClick={() => setActiveTab("jobs")}
-                            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-teal-400 hover:from-cyan-300 hover:to-teal-300 text-black font-extrabold text-xs shadow-lg shadow-cyan-500/20 transition-all active:scale-95"
+                            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-extrabold text-xs shadow-xs transition-all active:scale-95 cursor-pointer ${
+                              isDark ? "bg-white hover:bg-zinc-200 text-black" : "bg-zinc-950 hover:bg-zinc-800 text-white"
+                            }`}
                           >
                             <Briefcase className="h-3.5 w-3.5" /> Post New Job
                           </button>
@@ -548,26 +571,26 @@ export default function AdminDashboard() {
                     <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                       <div
                         onClick={() => setActiveTab("profile")}
-                        className={`p-4 rounded-2xl border cursor-pointer transition-all hover:scale-[1.01] group ${cardBg} ${
-                          activeTab === "profile" ? "ring-2 ring-cyan-400/40" : ""
+                        className={`p-4 rounded-2xl border cursor-pointer transition-all group ${cardBg} ${
+                          activeTab === "profile" ? (isDark ? "ring-1 ring-white/30" : "ring-1 ring-zinc-950/20") : ""
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Profile Strength</span>
+                          <span className={`text-[11px] font-bold uppercase tracking-wider ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Profile Strength</span>
                           <div className={`p-2 rounded-xl border ${
-                            pct === 100 ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400" : "bg-cyan-500/10 border-cyan-500/20 text-cyan-400"
+                            isDark ? "bg-zinc-900 border-white/10 text-zinc-200" : "bg-zinc-100 border-zinc-200 text-zinc-800"
                           }`}>
                             <Sparkles className="h-4 w-4" />
                           </div>
                         </div>
                         <div className="mt-3 flex items-baseline gap-2">
                           <span className="text-2xl font-black tracking-tight">{pct}%</span>
-                          <span className="text-[11px] text-slate-400">({filled}/{total} details)</span>
+                          <span className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>({filled}/{total} details)</span>
                         </div>
-                        <div className="mt-2.5 w-full h-1.5 rounded-full bg-slate-700/30 overflow-hidden">
+                        <div className={`mt-2.5 w-full h-1.5 rounded-full overflow-hidden ${isDark ? "bg-zinc-800" : "bg-zinc-200"}`}>
                           <div
                             className={`h-full rounded-full transition-all duration-500 ${
-                              pct === 100 ? "bg-emerald-400" : pct >= 50 ? "bg-cyan-400" : "bg-amber-400"
+                              pct === 100 ? "bg-emerald-500" : isDark ? "bg-white" : "bg-zinc-950"
                             }`}
                             style={{ width: `${pct}%` }}
                           />
@@ -576,57 +599,69 @@ export default function AdminDashboard() {
 
                       <div
                         onClick={() => setActiveTab("jobs")}
-                        className={`p-4 rounded-2xl border cursor-pointer transition-all hover:scale-[1.01] group ${cardBg}`}
+                        className={`p-4 rounded-2xl border cursor-pointer transition-all group ${cardBg} ${
+                          isDark ? "hover:border-white/30" : "hover:border-zinc-400"
+                        }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Active Jobs</span>
-                          <div className="p-2 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400 group-hover:rotate-12 transition-transform">
+                          <span className={`text-[11px] font-bold uppercase tracking-wider ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Active Jobs</span>
+                          <div className={`p-2 rounded-xl border group-hover:scale-105 transition-transform ${
+                            isDark ? "bg-zinc-900 border-white/10 text-zinc-200" : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                          }`}>
                             <Briefcase className="h-4 w-4" />
                           </div>
                         </div>
                         <div className="mt-3 flex items-baseline gap-2">
                           <span className="text-2xl font-black tracking-tight">{stats.jobsCount}</span>
-                          <span className="text-[11px] text-slate-400">Postings</span>
+                          <span className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Postings</span>
                         </div>
-                        <p className="mt-1 text-[10px] text-cyan-400 font-bold flex items-center gap-1">
+                        <p className={`mt-1 text-[10px] font-bold flex items-center gap-1 ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
                           Manage roles & applicants <ChevronRight className="h-3 w-3" />
                         </p>
                       </div>
 
                       <div
                         onClick={() => setActiveTab("assessments")}
-                        className={`p-4 rounded-2xl border cursor-pointer transition-all hover:scale-[1.01] group ${cardBg}`}
+                        className={`p-4 rounded-2xl border cursor-pointer transition-all group ${cardBg} ${
+                          isDark ? "hover:border-white/30" : "hover:border-zinc-400"
+                        }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Assessments</span>
-                          <div className="p-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 group-hover:rotate-12 transition-transform">
+                          <span className={`text-[11px] font-bold uppercase tracking-wider ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Assessments</span>
+                          <div className={`p-2 rounded-xl border group-hover:scale-105 transition-transform ${
+                            isDark ? "bg-zinc-900 border-white/10 text-zinc-200" : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                          }`}>
                             <Users className="h-4 w-4" />
                           </div>
                         </div>
                         <div className="mt-3 flex items-baseline gap-2">
                           <span className="text-2xl font-black tracking-tight">{stats.submissionsCount}</span>
-                          <span className="text-[11px] text-slate-400">Evaluated</span>
+                          <span className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Evaluated</span>
                         </div>
-                        <p className="mt-1 text-[10px] text-indigo-400 font-bold flex items-center gap-1">
+                        <p className={`mt-1 text-[10px] font-bold flex items-center gap-1 ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
                           View candidate code <ChevronRight className="h-3 w-3" />
                         </p>
                       </div>
 
                       <div
                         onClick={() => setActiveTab("questions")}
-                        className={`p-4 rounded-2xl border cursor-pointer transition-all hover:scale-[1.01] group ${cardBg}`}
+                        className={`p-4 rounded-2xl border cursor-pointer transition-all group ${cardBg} ${
+                          isDark ? "hover:border-white/30" : "hover:border-zinc-400"
+                        }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Question Bank</span>
-                          <div className="p-2 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400 group-hover:rotate-12 transition-transform">
+                          <span className={`text-[11px] font-bold uppercase tracking-wider ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Question Bank</span>
+                          <div className={`p-2 rounded-xl border group-hover:scale-105 transition-transform ${
+                            isDark ? "bg-zinc-900 border-white/10 text-zinc-200" : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                          }`}>
                             <Code2 className="h-4 w-4" />
                           </div>
                         </div>
                         <div className="mt-3 flex items-baseline gap-2">
                           <span className="text-2xl font-black tracking-tight">{stats.questionsCount}</span>
-                          <span className="text-[11px] text-slate-400">Challenges</span>
+                          <span className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Challenges</span>
                         </div>
-                        <p className="mt-1 text-[10px] text-teal-400 font-bold flex items-center gap-1">
+                        <p className={`mt-1 text-[10px] font-bold flex items-center gap-1 ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
                           Custom test library <ChevronRight className="h-3 w-3" />
                         </p>
                       </div>
@@ -634,9 +669,13 @@ export default function AdminDashboard() {
 
                     {/* Verification Status Banner */}
                     {!isVerified ? (
-                      <div className="p-5 rounded-3xl border border-amber-500/30 bg-gradient-to-r from-amber-500/15 via-amber-500/5 to-transparent text-amber-200 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className={`p-5 rounded-3xl border shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                        isDark ? "border-amber-500/30 bg-amber-500/10 text-amber-200" : "border-amber-200 bg-amber-50 text-amber-900"
+                      }`}>
                         <div className="flex items-start gap-3.5">
-                          <div className="p-2.5 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30 shrink-0">
+                          <div className={`p-2.5 rounded-2xl border shrink-0 ${
+                            isDark ? "bg-amber-500/20 text-amber-400 border-amber-500/30" : "bg-amber-100 text-amber-700 border-amber-300"
+                          }`}>
                             <Clock className="h-6 w-6 animate-pulse" />
                           </div>
                           <div className="space-y-1">
@@ -645,10 +684,10 @@ export default function AdminDashboard() {
                                 ⏳ Super Admin Review in Progress
                               </span>
                             </div>
-                            <h3 className="text-sm sm:text-base font-extrabold text-white">
+                            <h3 className={`text-sm sm:text-base font-extrabold ${isDark ? "text-white" : "text-zinc-950"}`}>
                               Company Account Verification Pending
                             </h3>
-                            <p className="text-xs text-amber-200/80 max-w-2xl leading-relaxed">
+                            <p className={`text-xs max-w-2xl leading-relaxed ${isDark ? "text-amber-200/80" : "text-amber-800"}`}>
                               Your company account details are being verified by our platform team. You can still customize your company profile and build technical question banks.
                             </p>
                           </div>
@@ -656,26 +695,32 @@ export default function AdminDashboard() {
                         <div className="flex items-center gap-2 self-start sm:self-center shrink-0">
                           <button
                             onClick={() => openEdit("verification")}
-                            className="px-3.5 py-1.5 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 hover:bg-amber-400/30 text-xs font-bold transition-all"
+                            className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-all ${
+                              isDark ? "bg-amber-400/20 border-amber-400/40 text-amber-300 hover:bg-amber-400/30" : "bg-white border-amber-300 text-amber-900 hover:bg-amber-100"
+                            }`}
                           >
                             Update Verification Doc
                           </button>
                         </div>
                       </div>
                     ) : (
-                      <div className="p-4 rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-transparent text-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
+                      <div className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs ${
+                        isDark ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200" : "border-emerald-200 bg-emerald-50 text-emerald-900"
+                      }`}>
                         <div className="flex items-center gap-3">
-                          <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shrink-0">
+                          <div className={`p-2 rounded-xl border shrink-0 ${
+                            isDark ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30" : "bg-emerald-100 text-emerald-700 border-emerald-300"
+                          }`}>
                             <ShieldCheck className="h-5 w-5" />
                           </div>
                           <div>
-                            <div className="text-xs font-extrabold text-white flex items-center gap-2">
+                            <div className={`text-xs font-extrabold flex items-center gap-2 ${isDark ? "text-white" : "text-zinc-950"}`}>
                               Super Admin Verified Partner
-                              <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-400 text-black uppercase">
+                              <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500 text-black uppercase">
                                 Active Status
                               </span>
                             </div>
-                            <p className="text-[11px] text-emerald-300/80">
+                            <p className={`text-[11px] ${isDark ? "text-emerald-300/80" : "text-emerald-800"}`}>
                               Your organization is verified to host hiring assessments, publish jobs, and contact candidates directly.
                             </p>
                           </div>
@@ -684,10 +729,14 @@ export default function AdminDashboard() {
                     )}
 
                     {/* Profile Strength & Missing Checklist */}
-                    <div className={`p-6 rounded-3xl border shadow-xl ${cardBg}`}>
-                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+                    <div className={`p-6 rounded-3xl border shadow-sm ${cardBg}`}>
+                      <div className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b ${
+                        isDark ? "border-white/10" : "border-zinc-200"
+                      }`}>
                         <div className="flex items-center gap-3">
-                          <div className="p-2.5 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                          <div className={`p-2.5 rounded-2xl border ${
+                            isDark ? "bg-zinc-900 text-zinc-100 border-white/10" : "bg-zinc-100 text-zinc-900 border-zinc-200"
+                          }`}>
                             <Sparkles className="h-5 w-5" />
                           </div>
                           <div>
@@ -695,15 +744,13 @@ export default function AdminDashboard() {
                               Profile Completion Status
                               <span className={`text-xs px-2.5 py-0.5 rounded-full font-black border ${
                                 pct === 100
-                                  ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-400"
-                                  : pct >= 50
-                                  ? "bg-cyan-500/20 border-cyan-400/40 text-cyan-400"
-                                  : "bg-amber-500/20 border-amber-400/40 text-amber-400"
+                                  ? isDark ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-300" : "bg-emerald-50 border-emerald-200 text-emerald-700"
+                                  : isDark ? "bg-white/10 border-white/15 text-zinc-200" : "bg-zinc-100 border-zinc-200 text-zinc-800"
                               }`}>
                                 {pct}% Complete
                               </span>
                             </h2>
-                            <p className="text-xs text-slate-400 mt-0.5">
+                            <p className={`text-xs mt-0.5 ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                               {filled} of {total} profile parameters configured
                             </p>
                           </div>
@@ -711,15 +758,19 @@ export default function AdminDashboard() {
 
                         <button
                           onClick={() => openEdit("general")}
-                          className="flex items-center gap-2 px-4 py-2 rounded-xl border border-cyan-400/40 text-cyan-400 hover:bg-cyan-400/10 text-xs font-bold transition-all"
+                          className={`flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                            isDark ? "border-white/15 bg-zinc-900 text-white hover:bg-zinc-800" : "border-zinc-300 bg-zinc-100 text-zinc-950 hover:bg-zinc-200"
+                          }`}
                         >
                           <Edit2 className="h-3.5 w-3.5" /> Edit Profile Details
                         </button>
                       </div>
 
                       {missing.length > 0 ? (
-                        <div className="mt-4 p-4 rounded-2xl border border-amber-500/20 bg-amber-500/10 text-amber-200 text-xs space-y-2.5">
-                          <div className="flex items-center gap-2 font-bold text-amber-300">
+                        <div className={`mt-4 p-4 rounded-2xl border text-xs space-y-2.5 ${
+                          isDark ? "border-amber-500/25 bg-amber-500/10 text-amber-200" : "border-amber-200 bg-amber-50 text-amber-900"
+                        }`}>
+                          <div className={`flex items-center gap-2 font-bold ${isDark ? "text-amber-300" : "text-amber-800"}`}>
                             <AlertCircle className="h-4 w-4 shrink-0" />
                             Recommended fields to complete your profile:
                           </div>
@@ -728,7 +779,11 @@ export default function AdminDashboard() {
                               <button
                                 key={i}
                                 onClick={() => openEdit(item.tab)}
-                                className="px-3 py-1.5 rounded-xl bg-black/30 border border-amber-500/30 text-[11px] font-semibold text-amber-200 hover:bg-amber-500/20 hover:text-white transition-all flex items-center gap-1.5"
+                                className={`px-3 py-1.5 rounded-xl border text-[11px] font-semibold transition-all flex items-center gap-1.5 ${
+                                  isDark
+                                    ? "bg-zinc-950 border-amber-500/30 text-amber-200 hover:bg-amber-500/20 hover:text-white"
+                                    : "bg-white border-amber-300 text-amber-900 hover:bg-amber-100"
+                                }`}
                               >
                                 <span>+ Add {item.name}</span>
                                 <ChevronRight className="h-3 w-3 opacity-60" />
@@ -737,7 +792,9 @@ export default function AdminDashboard() {
                           </div>
                         </div>
                       ) : (
-                        <div className="mt-4 p-3.5 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-300 text-xs font-bold flex items-center gap-2">
+                        <div className={`mt-4 p-3.5 rounded-2xl border text-xs font-bold flex items-center gap-2 ${
+                          isDark ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-300" : "border-emerald-200 bg-emerald-50 text-emerald-800"
+                        }`}>
                           <ShieldCheck className="h-4 w-4" />
                           Awesome! Your company profile is fully completed and optimized.
                         </div>
@@ -745,26 +802,32 @@ export default function AdminDashboard() {
                     </div>
 
                     {/* Company Details Showcase */}
-                    <div className={`p-6 rounded-3xl border shadow-xl space-y-6 ${cardBg}`}>
-                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+                    <div className={`p-6 rounded-3xl border shadow-sm space-y-6 ${cardBg}`}>
+                      <div className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b ${
+                        isDark ? "border-white/10" : "border-zinc-200"
+                      }`}>
                         <div>
-                          <h2 className="text-base font-extrabold text-white flex items-center gap-2">
-                            <Building2 className="h-5 w-5 text-cyan-400" /> Organization Overview
+                          <h2 className={`text-base font-extrabold flex items-center gap-2 ${isDark ? "text-white" : "text-zinc-950"}`}>
+                            <Building2 className="h-5 w-5" /> Organization Overview
                           </h2>
-                          <p className="text-xs text-slate-400">Public metadata and official recruiter credentials</p>
+                          <p className={`text-xs ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>Public metadata and official recruiter credentials</p>
                         </div>
 
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => copyToClipboard(typeof window !== "undefined" ? window.location.href : "", "page-url")}
-                            className="px-3.5 py-1.5 rounded-xl border border-white/10 hover:bg-white/5 text-slate-300 text-xs font-bold transition-all flex items-center gap-1.5"
+                            className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${
+                              isDark ? "border-white/10 hover:bg-white/5 text-zinc-300" : "border-zinc-200 hover:bg-zinc-100 text-zinc-700"
+                            }`}
                           >
-                            <Share2 className="h-3.5 w-3.5 text-cyan-400" />
+                            <Share2 className="h-3.5 w-3.5" />
                             {copiedKey === "page-url" ? "Link Copied!" : "Share Link"}
                           </button>
                           <button
                             onClick={() => openEdit("general")}
-                            className="px-3.5 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-400/30 text-cyan-400 hover:bg-cyan-400/20 font-bold text-xs flex items-center gap-1.5 transition-colors"
+                            className={`px-3.5 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
+                              isDark ? "bg-white text-black border-white hover:bg-zinc-200" : "bg-zinc-950 text-white border-zinc-950 hover:bg-zinc-800"
+                            }`}
                           >
                             <Edit2 className="h-3.5 w-3.5" /> Modify Details
                           </button>
@@ -811,10 +874,12 @@ export default function AdminDashboard() {
                         ].map((item) => {
                           const Icon = item.icon;
                           return (
-                            <div key={item.label} className={`p-4 rounded-2xl border space-y-1.5 transition-all hover:border-cyan-400/30 ${innerBg}`}>
-                              <div className="flex items-center justify-between text-slate-400 font-bold">
+                            <div key={item.label} className={`p-4 rounded-2xl border space-y-1.5 transition-all ${innerBg} ${
+                              isDark ? "hover:border-white/25" : "hover:border-zinc-400"
+                            }`}>
+                              <div className={`flex items-center justify-between font-bold ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>
                                 <span className="flex items-center gap-2">
-                                  <Icon className="h-4 w-4 text-cyan-400 shrink-0" />
+                                  <Icon className="h-4 w-4 shrink-0" />
                                   {item.label}
                                 </span>
 
@@ -822,10 +887,12 @@ export default function AdminDashboard() {
                                   <button
                                     type="button"
                                     onClick={() => copyToClipboard(item.value, item.key)}
-                                    className="text-slate-400 hover:text-cyan-400 p-1 rounded transition-colors"
+                                    className={`p-1 rounded transition-colors ${
+                                      isDark ? "text-zinc-400 hover:text-white" : "text-zinc-500 hover:text-zinc-950"
+                                    }`}
                                     title="Copy to clipboard"
                                   >
-                                    {copiedKey === item.key ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                                    {copiedKey === item.key ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
                                   </button>
                                 )}
                               </div>
@@ -835,17 +902,21 @@ export default function AdminDashboard() {
                                   href={item.linkUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="font-extrabold text-sm text-cyan-400 hover:underline flex items-center gap-1 truncate block"
+                                  className={`font-extrabold text-sm hover:underline flex items-center gap-1 truncate block ${
+                                    isDark ? "text-white" : "text-zinc-950"
+                                  }`}
                                 >
                                   {item.value} <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                                 </a>
                               ) : item.link && item.value ? (
-                                <a href={item.link} className="font-extrabold text-sm text-slate-100 hover:text-cyan-400 truncate block">
+                                <a href={item.link} className={`font-extrabold text-sm hover:underline truncate block ${
+                                  isDark ? "text-zinc-100" : "text-zinc-900"
+                                }`}>
                                   {item.value}
                                 </a>
                               ) : (
-                                <p className="font-extrabold text-sm text-slate-100 truncate">
-                                  {item.value || <span className="text-slate-500 font-normal italic">Not specified</span>}
+                                <p className={`font-extrabold text-sm truncate ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>
+                                  {item.value || <span className={`font-normal italic ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>Not specified</span>}
                                 </p>
                               )}
                             </div>
@@ -857,14 +928,16 @@ export default function AdminDashboard() {
                       <div className={`p-5 rounded-2xl border space-y-3 ${innerBg}`}>
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div className="flex items-center gap-3">
-                            <div className="p-2.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400">
+                            <div className={`p-2.5 rounded-xl border ${
+                              isDark ? "bg-zinc-950 border-white/10 text-zinc-200" : "bg-white border-zinc-200 text-zinc-800"
+                            }`}>
                               <FileText className="h-5 w-5" />
                             </div>
                             <div>
-                              <h3 className="text-xs font-black uppercase text-cyan-400 flex items-center gap-2">
+                              <h3 className={`text-xs font-black uppercase flex items-center gap-2 ${isDark ? "text-white" : "text-zinc-950"}`}>
                                 Legal Verification Document (PDF)
                               </h3>
-                              <p className="text-[11px] text-slate-400">Certificate of Incorporation, Tax ID, or Business License</p>
+                              <p className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>Certificate of Incorporation, Tax ID, or Business License</p>
                             </div>
                           </div>
 
@@ -875,21 +948,27 @@ export default function AdminDashboard() {
                                   href={profile.verificationDoc}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="px-3.5 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-400/30 text-cyan-400 hover:bg-cyan-400/20 text-xs font-bold transition-all flex items-center gap-1.5"
+                                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                                    isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                                  }`}
                                 >
                                   <Eye className="h-3.5 w-3.5" /> View PDF
                                 </a>
                                 <button
                                   onClick={() => openEdit("verification")}
-                                  className="px-3.5 py-1.5 rounded-xl border border-white/10 hover:bg-white/5 text-slate-300 text-xs font-bold transition-all flex items-center gap-1.5"
+                                  className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${
+                                    isDark ? "border-white/15 bg-zinc-950 hover:bg-zinc-800 text-zinc-200" : "border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-800"
+                                  }`}
                                 >
-                                  <Upload className="h-3.5 w-3.5 text-cyan-400" /> Replace
+                                  <Upload className="h-3.5 w-3.5" /> Replace
                                 </button>
                               </>
                             ) : (
                               <button
                                 onClick={() => openEdit("verification")}
-                                className="px-3.5 py-1.5 rounded-xl bg-red-500/10 border border-red-400/40 text-red-300 hover:bg-red-400/20 text-xs font-bold transition-all flex items-center gap-1.5"
+                                className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${
+                                  isDark ? "bg-red-500/10 border-red-400/40 text-red-300 hover:bg-red-400/20" : "bg-red-50 border-red-200 text-red-700 hover:bg-red-100"
+                                }`}
                               >
                                 <Upload className="h-3.5 w-3.5" /> Upload Document
                               </button>
@@ -898,14 +977,14 @@ export default function AdminDashboard() {
                         </div>
 
                         {profile.verificationDoc ? (
-                          <div className="flex items-center gap-2 text-xs font-bold text-slate-300 pt-1">
-                            <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-                            <span className="font-mono text-[11px] text-slate-400 truncate max-w-lg">
+                          <div className={`flex items-center gap-2 text-xs font-bold pt-1 ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
+                            <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
+                            <span className={`font-mono text-[11px] truncate max-w-lg ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                               {profile.verificationDoc}
                             </span>
                           </div>
                         ) : (
-                          <p className="text-xs text-amber-300/80 italic">
+                          <p className={`text-xs italic ${isDark ? "text-amber-300/80" : "text-amber-700"}`}>
                             No verification document uploaded. Uploading a valid certificate expedites super admin approval.
                           </p>
                         )}
@@ -985,31 +1064,33 @@ export default function AdminDashboard() {
         {editOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
             <div className={`w-full max-w-2xl rounded-3xl border shadow-2xl overflow-hidden flex flex-col max-h-[90vh] ${
-              isDark ? "border-white/10 bg-[#0B151E] text-white" : "border-slate-200 bg-white text-slate-900"
+              isDark ? "border-white/15 bg-zinc-950 text-white" : "border-zinc-200 bg-white text-zinc-950"
             }`}>
               
               {/* Modal Header */}
-              <div className={`flex items-center justify-between px-6 py-4 border-b ${isDark ? "border-white/10" : "border-slate-200"}`}>
+              <div className={`flex items-center justify-between px-6 py-4 border-b ${isDark ? "border-white/10" : "border-zinc-200"}`}>
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                  <div className={`p-2 rounded-xl border ${
+                    isDark ? "bg-zinc-900 text-zinc-100 border-white/10" : "bg-zinc-100 text-zinc-900 border-zinc-200"
+                  }`}>
                     <Building2 className="h-5 w-5" />
                   </div>
                   <div>
                     <h3 className="text-base font-extrabold">Edit Company Profile</h3>
-                    <p className="text-[11px] text-slate-400">Update company identity, contact channels, and verification assets</p>
+                    <p className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Update company identity, contact channels, and verification assets</p>
                   </div>
                 </div>
 
                 <button
                   onClick={() => setEditOpen(false)}
-                  className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+                  className={`p-1.5 rounded-lg transition-colors ${isDark ? "hover:bg-white/10 text-zinc-400 hover:text-white" : "hover:bg-zinc-100 text-zinc-500 hover:text-zinc-950"}`}
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
               {/* Modal Sub-Tabs (General / Contact / Verification) */}
-              <div className={`px-6 pt-3 pb-1 border-b flex gap-2 ${isDark ? "border-white/10 bg-[#080E18]" : "border-slate-100 bg-slate-50"}`}>
+              <div className={`px-6 pt-3 pb-1 border-b flex gap-2 ${isDark ? "border-white/10 bg-zinc-900/50" : "border-zinc-200 bg-zinc-50"}`}>
                 {[
                   { id: "general", label: "Brand & Identity", icon: Building2 },
                   { id: "contact", label: "Contact & Location", icon: MapPin },
@@ -1024,10 +1105,12 @@ export default function AdminDashboard() {
                       onClick={() => setModalTab(t.id)}
                       className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
                         isCurrent
-                          ? "bg-cyan-500 text-black shadow font-extrabold"
+                          ? isDark
+                            ? "bg-white text-black shadow-xs font-extrabold"
+                            : "bg-zinc-950 text-white shadow-xs font-extrabold"
                           : isDark
-                          ? "text-slate-400 hover:text-white hover:bg-white/5"
-                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-200"
+                          ? "text-zinc-400 hover:text-white hover:bg-white/5"
+                          : "text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" />
@@ -1046,24 +1129,28 @@ export default function AdminDashboard() {
                     
                     {/* Logo Dropzone / Upload Box */}
                     <div className={`p-4 rounded-2xl border ${innerBg} flex flex-col sm:flex-row items-center gap-4`}>
-                      <div className="h-16 w-16 rounded-2xl p-1 bg-gradient-to-tr from-cyan-400 to-teal-400 shrink-0 overflow-hidden flex items-center justify-center">
+                      <div className={`h-16 w-16 rounded-2xl p-1 border shrink-0 overflow-hidden flex items-center justify-center ${
+                        isDark ? "bg-zinc-950 border-white/15" : "bg-white border-zinc-300"
+                      }`}>
                         {editForm.logoUrl ? (
                           <img src={editForm.logoUrl} alt="Preview" className="h-full w-full rounded-xl object-cover" />
                         ) : (
-                          <Building2 className="h-8 w-8 text-[#0B151E]" />
+                          <Building2 className={`h-8 w-8 ${isDark ? "text-zinc-400" : "text-zinc-500"}`} />
                         )}
                       </div>
 
                       <div className="flex-1 space-y-1.5 text-center sm:text-left">
-                        <label className="block font-bold text-slate-200">Company Logo</label>
-                        <p className="text-[11px] text-slate-400">Upload a crisp square logo (JPG, PNG, WEBP)</p>
+                        <label className={`block font-bold ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>Company Logo</label>
+                        <p className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Upload a crisp square logo (JPG, PNG, WEBP)</p>
                         
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
                           <button
                             type="button"
                             disabled={uploading}
                             onClick={() => imgInputRef.current?.click()}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-400/40 text-cyan-400 hover:bg-cyan-400/20 text-xs font-bold transition-all disabled:opacity-50"
+                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all disabled:opacity-50 ${
+                              isDark ? "bg-zinc-950 border-white/15 text-white hover:bg-zinc-800" : "bg-white border-zinc-300 text-zinc-900 hover:bg-zinc-100"
+                            }`}
                           >
                             {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ImageIcon className="h-3.5 w-3.5" />}
                             {uploading ? "Uploading..." : "Upload New Image"}
@@ -1072,7 +1159,9 @@ export default function AdminDashboard() {
                             <button
                               type="button"
                               onClick={() => setEditForm((prev) => ({ ...prev, logoUrl: "" }))}
-                              className="px-2.5 py-1.5 rounded-xl border border-red-500/30 text-red-400 hover:bg-red-500/10 text-xs font-bold"
+                              className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold ${
+                                isDark ? "border-red-500/30 text-red-400 hover:bg-red-500/10" : "border-red-200 text-red-700 hover:bg-red-50"
+                              }`}
                             >
                               Remove
                             </button>
@@ -1082,7 +1171,7 @@ export default function AdminDashboard() {
                     </div>
 
                     <div>
-                      <label className="block mb-1 font-bold text-slate-300">Company Name *</label>
+                      <label className={`block mb-1 font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Company Name *</label>
                       <input
                         type="text"
                         required
@@ -1094,7 +1183,7 @@ export default function AdminDashboard() {
                     </div>
 
                     <div>
-                      <label className="block mb-1 font-bold text-slate-300">Company Tagline</label>
+                      <label className={`block mb-1 font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Company Tagline</label>
                       <input
                         type="text"
                         value={editForm.tagline || ""}
@@ -1106,7 +1195,7 @@ export default function AdminDashboard() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block mb-1 font-bold text-slate-300">Industry / Domain</label>
+                        <label className={`block mb-1 font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Industry / Domain</label>
                         <input
                           type="text"
                           value={editForm.industry || ""}
@@ -1116,7 +1205,7 @@ export default function AdminDashboard() {
                         />
                       </div>
                       <div>
-                        <label className="block mb-1 font-bold text-slate-300">Company Size</label>
+                        <label className={`block mb-1 font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Company Size</label>
                         <input
                           type="text"
                           value={editForm.companySize || ""}
@@ -1133,7 +1222,7 @@ export default function AdminDashboard() {
                 {modalTab === "contact" && (
                   <div className="space-y-4 animate-in fade-in duration-150">
                     <div>
-                      <label className="block mb-1 font-bold text-slate-300">Headquarters / Location</label>
+                      <label className={`block mb-1 font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Headquarters / Location</label>
                       <input
                         type="text"
                         value={editForm.location || ""}
@@ -1145,7 +1234,7 @@ export default function AdminDashboard() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block mb-1 font-bold text-slate-300">Contact Phone</label>
+                        <label className={`block mb-1 font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Contact Phone</label>
                         <input
                           type="text"
                           value={editForm.contactPhone || ""}
@@ -1155,7 +1244,7 @@ export default function AdminDashboard() {
                         />
                       </div>
                       <div>
-                        <label className="block mb-1 font-bold text-slate-300">Contact Email</label>
+                        <label className={`block mb-1 font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Contact Email</label>
                         <input
                           type="email"
                           value={editForm.contactEmail || ""}
@@ -1167,7 +1256,7 @@ export default function AdminDashboard() {
                     </div>
 
                     <div>
-                      <label className="block mb-1 font-bold text-slate-300">Official Website URL</label>
+                      <label className={`block mb-1 font-bold ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>Official Website URL</label>
                       <input
                         type="text"
                         value={editForm.website || ""}
@@ -1184,12 +1273,14 @@ export default function AdminDashboard() {
                   <div className="space-y-4 animate-in fade-in duration-150">
                     <div className={`p-5 rounded-2xl border ${innerBg} space-y-3`}>
                       <div className="flex items-center gap-3">
-                        <div className="p-2.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400">
+                        <div className={`p-2.5 rounded-xl border ${
+                          isDark ? "bg-zinc-950 border-white/10 text-zinc-200" : "bg-white border-zinc-200 text-zinc-800"
+                        }`}>
                           <FileText className="h-5 w-5" />
                         </div>
                         <div>
-                          <label className="block font-bold text-slate-200">Legal Verification Certificate (PDF)</label>
-                          <p className="text-[11px] text-slate-400">Upload Certificate of Incorporation or GST/Tax Registration</p>
+                          <label className={`block font-bold ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>Legal Verification Certificate (PDF)</label>
+                          <p className={`text-[11px] ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>Upload Certificate of Incorporation or GST/Tax Registration</p>
                         </div>
                       </div>
 
@@ -1198,14 +1289,18 @@ export default function AdminDashboard() {
                           type="button"
                           disabled={uploading}
                           onClick={() => pdfInputRef.current?.click()}
-                          className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-500/10 border border-red-400/40 text-red-300 hover:bg-red-400/20 text-xs font-bold transition-all disabled:opacity-50"
+                          className={`w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-bold transition-all disabled:opacity-50 ${
+                            isDark ? "bg-white text-black border-white hover:bg-zinc-200" : "bg-zinc-950 text-white border-zinc-950 hover:bg-zinc-800"
+                          }`}
                         >
                           {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
                           {uploading ? "Uploading Document..." : "Select & Upload PDF"}
                         </button>
 
                         {editForm.verificationDoc && (
-                          <div className="flex items-center gap-2 text-[11px] text-emerald-400 font-semibold truncate">
+                          <div className={`flex items-center gap-2 text-[11px] font-semibold truncate ${
+                            isDark ? "text-emerald-400" : "text-emerald-700"
+                          }`}>
                             <CheckCircle2 className="h-4 w-4 shrink-0" />
                             <span className="truncate max-w-xs">{editForm.verificationDoc}</span>
                           </div>
@@ -1213,11 +1308,11 @@ export default function AdminDashboard() {
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-cyan-500/5 border border-cyan-500/20 text-cyan-300 text-xs space-y-1">
-                      <p className="font-bold flex items-center gap-1.5">
-                        <ShieldCheck className="h-4 w-4 text-cyan-400" /> Super Admin Verification Guarantee
+                    <div className={`p-3.5 rounded-xl border text-xs space-y-1 ${innerBg}`}>
+                      <p className={`font-bold flex items-center gap-1.5 ${isDark ? "text-white" : "text-zinc-950"}`}>
+                        <ShieldCheck className="h-4 w-4" /> Super Admin Verification Guarantee
                       </p>
-                      <p className="text-[11px] text-slate-400 leading-relaxed">
+                      <p className={`text-[11px] leading-relaxed ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                         Uploaded verification documents are strictly confidential and only accessed by the platform Super Admin to approve your company hiring account.
                       </p>
                     </div>
@@ -1225,12 +1320,12 @@ export default function AdminDashboard() {
                 )}
 
                 {/* Modal Footer Controls */}
-                <div className={`flex items-center justify-between gap-3 pt-4 border-t ${isDark ? "border-white/10" : "border-slate-200"}`}>
+                <div className={`flex items-center justify-between gap-3 pt-4 border-t ${isDark ? "border-white/10" : "border-zinc-200"}`}>
                   <button
                     type="button"
                     onClick={() => setEditOpen(false)}
                     className={`px-5 py-2.5 rounded-xl border font-bold ${
-                      isDark ? "border-white/10 hover:bg-white/5 text-slate-300" : "border-slate-200 hover:bg-slate-100 text-slate-700"
+                      isDark ? "border-white/10 hover:bg-zinc-900 text-zinc-300" : "border-zinc-200 hover:bg-zinc-100 text-zinc-700"
                     }`}
                   >
                     Cancel
@@ -1244,7 +1339,9 @@ export default function AdminDashboard() {
                           if (modalTab === "general") setModalTab("contact");
                           else if (modalTab === "contact") setModalTab("verification");
                         }}
-                        className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold transition-colors"
+                        className={`px-4 py-2.5 rounded-xl border font-bold transition-colors ${
+                          isDark ? "bg-zinc-900 border-white/15 hover:bg-zinc-800 text-white" : "bg-zinc-100 border-zinc-300 hover:bg-zinc-200 text-zinc-950"
+                        }`}
                       >
                         Next Step →
                       </button>
@@ -1253,7 +1350,9 @@ export default function AdminDashboard() {
                     <button
                       type="submit"
                       disabled={saving || uploading}
-                      className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-teal-400 text-black font-extrabold shadow-lg shadow-cyan-500/20 hover:brightness-110 flex items-center gap-2 disabled:opacity-60"
+                      className={`px-6 py-2.5 rounded-xl font-extrabold shadow-xs flex items-center gap-2 disabled:opacity-60 ${
+                        isDark ? "bg-white text-black hover:bg-zinc-200" : "bg-zinc-950 text-white hover:bg-zinc-800"
+                      }`}
                     >
                       {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                       {saving ? "Saving Changes..." : "Save Profile"}

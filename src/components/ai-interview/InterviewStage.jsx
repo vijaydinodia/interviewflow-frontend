@@ -3,14 +3,13 @@
 import React from "react";
 import AIInterviewerPanel from "./AIInterviewerPanel";
 import CandidateVideoPanel from "./CandidateVideoPanel";
-import InterviewStatus from "./InterviewStatus";
 import ConversationPanel from "./ConversationPanel";
 
 /**
  * InterviewStage
- * Orchestrates the 16:9 desktop workspace layout:
- * - Top Row: AI Interviewer (top-left 1:1) <──> Clean Center (InterviewStatus) <──> Candidate (top-right 1:1)
- * - Middle: Wide horizontal ConversationPanel (below the video panels)
+ * Orchestrates the 2-column desktop workspace layout:
+ * - Left: ConversationPanel + compact topic strip
+ * - Right: AI Interviewer (top) & Candidate Video (bottom)
  */
 export default function InterviewStage({
   state = "LISTENING", // "AI_SPEAKING" | "WAITING_FOR_CANDIDATE" | "CANDIDATE_SPEAKING" | "THINKING" | "PROCESSING" | "IDLE"
@@ -34,6 +33,7 @@ export default function InterviewStage({
   onToggleSpeaker = null,
   onToggleMic = null,
   onToggleCamera = null,
+  isDark = true,
   className = "",
 }) {
   const isAISpeaking =
@@ -48,24 +48,32 @@ export default function InterviewStage({
       {/* ══════════════ LEFT SIDE: CHAT / CONVERSATION ══════════════ */}
       <div className="lg:col-span-8 flex flex-col min-h-0 gap-2.5">
         {/* Compact Status & Topic Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 rounded-xl bg-[#0d111a]/90 border border-slate-800/80 text-xs shrink-0">
+        <div
+          className={`flex flex-wrap items-center justify-between gap-2 px-4 py-2 rounded-xl border text-xs shrink-0 transition-colors ${
+            isDark
+              ? "bg-zinc-950 border-white/10 text-zinc-200"
+              : "bg-white border-zinc-200 text-zinc-900 shadow-xs"
+          }`}
+        >
           <div className="flex items-center gap-2 min-w-0">
             <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold ${
-                isAISpeaking
-                  ? "bg-purple-500/15 text-purple-300 border border-purple-500/30"
-                  : isCandidateSpeaking
-                  ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                  : "bg-slate-800 text-slate-300 border border-slate-700"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold border ${
+                isDark
+                  ? "bg-zinc-900 border-white/15 text-zinc-100"
+                  : "bg-zinc-100 border-zinc-200 text-zinc-900"
               }`}
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
                   isAISpeaking
-                    ? "bg-purple-400 animate-pulse"
+                    ? isDark
+                      ? "bg-white animate-pulse"
+                      : "bg-zinc-950 animate-pulse"
                     : isCandidateSpeaking
-                    ? "bg-emerald-400 animate-pulse"
-                    : "bg-slate-400"
+                    ? "bg-emerald-500 animate-pulse"
+                    : isDark
+                    ? "bg-zinc-500"
+                    : "bg-zinc-400"
                 }`}
               />
               {isAISpeaking
@@ -76,13 +84,13 @@ export default function InterviewStage({
                 ? "Evaluating..."
                 : "Your Turn"}
             </span>
-            <span className="font-semibold text-slate-200 truncate">
+            <span className={`font-semibold truncate ${isDark ? "text-zinc-200" : "text-zinc-900"}`}>
               {currentTopic}
             </span>
           </div>
           {activeProjectName && (
-            <span className="text-[11px] text-slate-400 truncate">
-              Project: <strong className="text-slate-200">{activeProjectName}</strong>
+            <span className={`text-[11px] truncate ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
+              Project: <strong className={isDark ? "text-zinc-100" : "text-zinc-950"}>{activeProjectName}</strong>
             </span>
           )}
         </div>
@@ -98,6 +106,7 @@ export default function InterviewStage({
           interviewerName={interviewerName}
           candidateName={candidateName}
           interviewerAvatar={interviewerAvatar}
+          isDark={isDark}
         />
       </div>
 

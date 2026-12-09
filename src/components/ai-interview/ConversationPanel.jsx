@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { MessageSquare, Sparkles, User, Mic } from "lucide-react";
+import { MessageSquare, User } from "lucide-react";
 
 /**
  * ConversationPanel
- * Wide horizontal conversation section placed below the two 1:1 video panels:
+ * Live conversation transcript panel:
  * - Auto-scrolls to latest message
  * - Visually distinct AI Interviewer vs You cards
  * - Shows timestamps
@@ -22,6 +22,7 @@ export default function ConversationPanel({
   interviewerName = "AI Interviewer",
   candidateName = "You",
   interviewerAvatar = "/avatars/female_interviewer_hd.jpg",
+  isDark = true,
   className = "",
 }) {
   const scrollRef = useRef(null);
@@ -38,13 +39,23 @@ export default function ConversationPanel({
 
   return (
     <div
-      className={`w-full h-full rounded-2xl bg-[#0b0e17]/95 border border-slate-800/80 shadow-xl backdrop-blur-xl flex flex-col overflow-hidden select-none ${className}`}
+      className={`w-full h-full rounded-2xl border backdrop-blur-xl flex flex-col overflow-hidden select-none transition-colors ${
+        isDark
+          ? "bg-zinc-950 border-white/10 text-zinc-50 shadow-xl"
+          : "bg-white border-zinc-200 text-zinc-950 shadow-sm"
+      } ${className}`}
     >
       {/* ── Section Title Bar ── */}
-      <div className="flex items-center justify-between px-5 sm:px-6 py-3 border-b border-slate-800/80 bg-[#0d111a]/70">
+      <div
+        className={`flex items-center justify-between px-5 sm:px-6 py-3 border-b ${
+          isDark
+            ? "border-white/10 bg-zinc-900/60"
+            : "border-zinc-200 bg-zinc-50"
+        }`}
+      >
         <div className="flex items-center gap-2">
-          <MessageSquare className="w-4 h-4 text-purple-400" />
-          <h2 className="text-xs sm:text-sm font-bold text-white tracking-tight uppercase">
+          <MessageSquare className={`w-4 h-4 ${isDark ? "text-zinc-200" : "text-zinc-800"}`} />
+          <h2 className="text-xs sm:text-sm font-bold tracking-tight uppercase">
             Conversation
           </h2>
         </div>
@@ -52,17 +63,29 @@ export default function ConversationPanel({
         {/* Active Speaker Status */}
         <div className="flex items-center gap-2 text-xs">
           {isAISpeaking ? (
-            <span className="flex items-center gap-1.5 text-purple-300 font-semibold bg-purple-500/10 border border-purple-500/20 px-2.5 py-0.5 rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
+            <span
+              className={`flex items-center gap-1.5 font-semibold border px-2.5 py-0.5 rounded-full ${
+                isDark
+                  ? "bg-zinc-900 border-white/15 text-zinc-200"
+                  : "bg-zinc-100 border-zinc-200 text-zinc-800"
+              }`}
+            >
+              <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${isDark ? "bg-white" : "bg-zinc-950"}`} />
               Sarah is speaking
             </span>
           ) : isCandidateSpeaking ? (
-            <span className="flex items-center gap-1.5 text-emerald-300 font-semibold bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span
+              className={`flex items-center gap-1.5 font-semibold border px-2.5 py-0.5 rounded-full ${
+                isDark
+                  ? "bg-zinc-900 border-white/15 text-zinc-200"
+                  : "bg-zinc-100 border-zinc-200 text-zinc-800"
+              }`}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Listening to you...
             </span>
           ) : (
-            <span className="text-slate-500 text-[11px] font-medium">
+            <span className={`text-[11px] font-medium ${isDark ? "text-zinc-500" : "text-zinc-500"}`}>
               Live Transcript Active
             </span>
           )}
@@ -73,10 +96,13 @@ export default function ConversationPanel({
       <div
         ref={scrollRef}
         className="flex-1 min-h-0 p-4 space-y-3 overflow-y-auto scroll-smooth"
-        style={{ scrollbarWidth: "thin", scrollbarColor: "#334155 transparent" }}
+        style={{
+          scrollbarWidth: "thin",
+          scrollbarColor: isDark ? "#3f3f46 transparent" : "#d4d4d8 transparent",
+        }}
       >
         {messages.length === 0 && !candidateSpeechText && !interimTranscript && (
-          <div className="py-6 text-center text-slate-500 text-xs">
+          <div className={`py-6 text-center text-xs ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>
             Interview conversation will appear here in real-time...
           </div>
         )}
@@ -88,16 +114,24 @@ export default function ConversationPanel({
               key={idx}
               className={`flex items-start gap-3 p-3.5 rounded-2xl border transition-all ${
                 isAI
-                  ? "bg-[#101422]/90 border-purple-500/20 text-slate-200"
-                  : "bg-[#09151c]/90 border-emerald-500/20 text-slate-200 ml-4 sm:ml-8"
+                  ? isDark
+                    ? "bg-zinc-900/80 border-white/10 text-zinc-100"
+                    : "bg-zinc-50 border-zinc-200 text-zinc-900"
+                  : isDark
+                  ? "bg-zinc-900 border-white/20 text-zinc-50 ml-4 sm:ml-8"
+                  : "bg-white border-zinc-300 text-zinc-950 ml-4 sm:ml-8 shadow-xs"
               }`}
             >
               {/* Avatar Icon */}
               <div
-                className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 overflow-hidden ${
+                className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 overflow-hidden border ${
                   isAI
-                    ? "bg-purple-600/20 border border-purple-500/40 text-purple-300 shadow-md shadow-purple-600/10"
-                    : "bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 shadow-md shadow-emerald-600/10"
+                    ? isDark
+                      ? "bg-zinc-800 border-white/15 text-zinc-200"
+                      : "bg-zinc-100 border-zinc-200 text-zinc-800"
+                    : isDark
+                    ? "bg-white border-white text-black"
+                    : "bg-zinc-950 border-zinc-950 text-white"
                 }`}
               >
                 {isAI ? (
@@ -110,7 +144,7 @@ export default function ConversationPanel({
                     }}
                   />
                 ) : (
-                  <User className="w-4 h-4 text-emerald-400" />
+                  <User className="w-4 h-4" />
                 )}
               </div>
 
@@ -119,19 +153,19 @@ export default function ConversationPanel({
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <span
                     className={`text-xs font-bold ${
-                      isAI ? "text-purple-400" : "text-emerald-400"
+                      isDark ? "text-white" : "text-zinc-950"
                     }`}
                   >
                     {isAI ? interviewerName : candidateName}
                   </span>
                   {msg.timestamp && (
-                    <span className="text-[10px] text-slate-500 font-mono">
+                    <span className={`text-[10px] font-mono ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>
                       {msg.timestamp}
                     </span>
                   )}
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-sans whitespace-pre-line">
+                <p className={`text-xs sm:text-sm leading-relaxed font-sans whitespace-pre-line ${isDark ? "text-zinc-200" : "text-zinc-800"}`}>
                   {msg.content || msg.text}
                 </p>
               </div>
@@ -141,24 +175,34 @@ export default function ConversationPanel({
 
         {/* ── Live Transcription while Candidate Speaks ── */}
         {(candidateSpeechText || interimTranscript) && (
-          <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 text-slate-200 ml-4 sm:ml-8 animate-in fade-in duration-150">
-            <div className="w-7 h-7 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center shrink-0 shadow-md">
-              <User className="w-4 h-4 text-emerald-400" />
+          <div
+            className={`flex items-start gap-3 p-3.5 rounded-2xl border ml-4 sm:ml-8 animate-in fade-in duration-150 ${
+              isDark
+                ? "bg-zinc-900 border-white/25 text-zinc-100"
+                : "bg-zinc-50 border-zinc-400 text-zinc-950"
+            }`}
+          >
+            <div
+              className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${
+                isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+              }`}
+            >
+              <User className="w-4 h-4" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                <span className={`text-xs font-bold flex items-center gap-1.5 ${isDark ? "text-white" : "text-zinc-950"}`}>
                   <span>{candidateName}</span>
-                  <span className="text-[10px] text-emerald-300 font-normal animate-pulse">
+                  <span className={`text-[10px] font-normal animate-pulse ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
                     (transcribing live...)
                   </span>
                 </span>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
               </div>
-              <p className="text-xs sm:text-sm text-slate-100 leading-relaxed font-sans">
+              <p className={`text-xs sm:text-sm leading-relaxed font-sans ${isDark ? "text-zinc-100" : "text-zinc-900"}`}>
                 {candidateSpeechText}
-                <span className="text-emerald-300 italic">{interimTranscript}</span>
-                <span className="inline-block w-1 h-3.5 ml-1 bg-emerald-400 animate-pulse align-middle" />
+                <span className={`italic ${isDark ? "text-zinc-400" : "text-zinc-500"}`}>{interimTranscript}</span>
+                <span className={`inline-block w-1 h-3.5 ml-1 animate-pulse align-middle ${isDark ? "bg-white" : "bg-zinc-950"}`} />
               </p>
             </div>
           </div>

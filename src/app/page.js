@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import Header from "@/components/Header/page";
 import Footer from "@/components/Footer/page";
@@ -11,35 +10,17 @@ import {
   ArrowRight,
   Video as VideoIcon,
   ShieldCheck,
-  Code2,
-  Play,
-  Users,
-  CheckCircle2,
-  Zap,
   Terminal,
   Award,
-  Clock,
   BookOpen,
   Star,
   Building2,
   Briefcase,
   ChevronRight,
   Check,
-  Send,
   Mail,
-  RefreshCw,
-  Layers,
-  TrendingUp,
-  Cpu,
-  Target,
-  HelpCircle,
-  ExternalLink,
   SlidersHorizontal,
-  Eye,
-  Quote,
-  BadgeCheck,
-  Flame,
-  Binary
+  Target,
 } from "lucide-react";
 
 // Rupee currency icon component
@@ -62,10 +43,10 @@ export const RupeeIcon = ({ className = "h-3.5 w-3.5" }) => (
 
 // Key metric counters
 export const KEY_METRICS = [
-  { value: "10,000+", label: "1:1 Mock Interviews Completed", icon: VideoIcon, accent: "text-cyan-400" },
-  { value: "4,500+", label: "Verified Senior Engineers", icon: ShieldCheck, accent: "text-teal-400" },
-  { value: "120+", label: "Direct Hiring Tech Companies", icon: Building2, accent: "text-purple-400" },
-  { value: "88%", label: "Direct Placement Rate (≥70%)", icon: Target, accent: "text-emerald-400" },
+  { value: "10,000+", label: "1:1 Mock Interviews Completed", icon: VideoIcon, accent: "text-zinc-100" },
+  { value: "4,500+", label: "Verified Senior Engineers", icon: ShieldCheck, accent: "text-zinc-100" },
+  { value: "120+", label: "Direct Hiring Tech Companies", icon: Building2, accent: "text-zinc-100" },
+  { value: "88%", label: "Direct Placement Rate (≥70%)", icon: Target, accent: "text-zinc-100" },
 ];
 
 // 4-step end-to-end workflow
@@ -76,7 +57,7 @@ export const WORKFLOW_STEPS = [
     desc: "Book sessions with verified senior engineers from Google, Amazon, and top startups. Solve real problems on a live Monaco code editor with multi-language execution.",
     icon: VideoIcon,
     tag: "Candidate & Interviewer",
-    color: "from-cyan-500 to-blue-500",
+    color: "from-zinc-200 to-zinc-400",
   },
   {
     step: "02",
@@ -84,7 +65,7 @@ export const WORKFLOW_STEPS = [
     desc: "After the session, the interviewer grades your specific technical skills out of 10 across DSA, System Design, and Code Cleanliness with structured written feedback.",
     icon: Award,
     tag: "Verified Evaluation",
-    color: "from-amber-500 to-orange-500",
+    color: "from-zinc-200 to-zinc-400",
   },
   {
     step: "03",
@@ -92,7 +73,7 @@ export const WORKFLOW_STEPS = [
     desc: "Hiring companies post open technical roles with custom target ratings for each required skill and choose their minimum match percentage threshold.",
     icon: SlidersHorizontal,
     tag: "Recruiter Portal",
-    color: "from-purple-500 to-indigo-500",
+    color: "from-zinc-200 to-zinc-400",
   },
   {
     step: "04",
@@ -100,7 +81,7 @@ export const WORKFLOW_STEPS = [
     desc: "Zero manual applications or resume spam. Companies directly email qualifying candidates, who respond and schedule final rounds inside their portal inbox.",
     icon: Mail,
     tag: "Direct Hiring",
-    color: "from-emerald-500 to-teal-500",
+    color: "from-zinc-200 to-zinc-400",
   },
 ];
 
@@ -118,9 +99,10 @@ export const ROLE_PORTALS = [
     ],
     cta: "Candidate Portal",
     link: "/dashboard/candidate",
-    color: "from-cyan-500/20 to-blue-500/10",
-    border: "border-cyan-500/30",
-    btnColor: "bg-gradient-to-r from-cyan-400 to-teal-400 hover:brightness-110 text-slate-950 font-bold",
+    color: "",
+    border: "",
+    btnColor: "",
+    featured: true,
   },
   {
     role: "Interviewer",
@@ -134,9 +116,10 @@ export const ROLE_PORTALS = [
     ],
     cta: "Interviewer Portal",
     link: "/dashboard/interviewer",
-    color: "from-amber-500/20 to-orange-500/10",
-    border: "border-amber-500/30",
-    btnColor: "bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-110 text-slate-950 font-bold",
+    color: "",
+    border: "",
+    btnColor: "",
+    featured: false,
   },
   {
     role: "Company",
@@ -150,9 +133,10 @@ export const ROLE_PORTALS = [
     ],
     cta: "Company Portal",
     link: "/dashboard/admin",
-    color: "from-purple-500/20 to-indigo-500/10",
-    border: "border-purple-500/30",
-    btnColor: "bg-gradient-to-r from-purple-500 to-indigo-500 hover:brightness-110 text-white font-bold",
+    color: "",
+    border: "",
+    btnColor: "",
+    featured: false,
   },
 ];
 
@@ -177,48 +161,48 @@ const FEATURES = [
     title: "Live 1:1 Interviews",
     description: "High-definition WebRTC video sessions with sub-50ms latency, built-in recording, whiteboard, and collaborative workspace.",
     badge: "Real-Time WebRTC",
-    gradient: "from-cyan-500/10 via-transparent to-transparent",
-    accent: "text-cyan-400",
+    gradient: "",
+    accent: "",
   },
   {
     icon: Terminal,
     title: "Monaco Code Editor",
     description: "Full-featured VS Code engine with syntax highlighting, IntelliSense autocomplete, custom themes, and Judge0 multi-language compiler.",
     badge: "Judge0 Engine",
-    gradient: "from-blue-500/10 via-transparent to-transparent",
-    accent: "text-blue-400",
+    gradient: "",
+    accent: "",
   },
   {
     icon: BookOpen,
     title: "1,000+ DSA Problems",
     description: "Comprehensive bank categorized by patterns: Graphs, Dynamic Programming, Trees, System Design, with test cases and complexity analysis.",
     badge: "Curated Library",
-    gradient: "from-amber-500/10 via-transparent to-transparent",
-    accent: "text-amber-400",
+    gradient: "",
+    accent: "",
   },
   {
     icon: Award,
     title: "Verified Skill Scorecard",
     description: "Objective 1-10 granular rating matrix across discrete competencies verified by experienced FAANG and unicorn engineering mentors.",
     badge: "1–10 Rubric",
-    gradient: "from-purple-500/10 via-transparent to-transparent",
-    accent: "text-purple-400",
+    gradient: "",
+    accent: "",
   },
   {
     icon: Briefcase,
     title: "Direct Company Hiring",
     description: "Skip resume black holes. Recruiters set exact skill weights and reach out directly to candidates meeting 70%+ match scores.",
     badge: "Zero Resume Spam",
-    gradient: "from-emerald-500/10 via-transparent to-transparent",
-    accent: "text-emerald-400",
+    gradient: "",
+    accent: "",
   },
   {
     icon: Sparkles,
     title: "AI Interview Practice",
     description: "24/7 autonomous AI simulated interviewer with voice recognition, dynamic coding challenges, and instant diagnostics feedback.",
     badge: "24/7 Available",
-    gradient: "from-pink-500/10 via-transparent to-transparent",
-    accent: "text-pink-400",
+    gradient: "",
+    accent: "",
   },
 ];
 
@@ -229,7 +213,6 @@ const TESTIMONIALS = [
     role: "Senior SDE-1",
     company: "PhonePe",
     initials: "RS",
-    gradient: "from-cyan-500 to-blue-600",
     stars: 5,
     text: "The 1:1 mock interview gave me unvarnished, actionable feedback on my concurrency and distributed caching knowledge. Two weeks later, PhonePe reached out directly through the portal because of my 9/10 score.",
   },
@@ -238,7 +221,6 @@ const TESTIMONIALS = [
     role: "Frontend Engineer",
     company: "Swiggy",
     initials: "PN",
-    gradient: "from-purple-500 to-pink-600",
     stars: 5,
     text: "No other platform evaluates you on actual coding nuances with a calibrated 1-10 rubric. The direct recruiter outreach bypassed resume screening entirely and I closed my dream role in 10 days.",
   },
@@ -247,7 +229,6 @@ const TESTIMONIALS = [
     role: "Lead Interviewer",
     company: "Razorpay",
     initials: "AV",
-    gradient: "from-amber-500 to-orange-600",
     stars: 5,
     text: "Mentoring candidates while earning transparent compensation in Rupees has been fantastic. The integrated Monaco editor and structured evaluation form make conducting high-signal interviews effortless.",
   },
@@ -256,18 +237,33 @@ const TESTIMONIALS = [
 export default function HomePage() {
   const { isDark } = useTheme();
 
-  // Theme-aware utility classes
+  // Monochrome theme-aware utility classes (Vercel / shadcn inspired)
   const cardBg = isDark
-    ? "bg-[#080E18] border-white/[0.08] text-white shadow-xl hover:border-cyan-500/30"
-    : "bg-white border-slate-200 text-slate-900 shadow-lg hover:border-cyan-500/40";
+    ? "bg-zinc-950 border-white/10 text-zinc-50 hover:border-white/25"
+    : "bg-white border-zinc-200 text-zinc-950 shadow-sm hover:border-zinc-400";
   const innerBg = isDark
-    ? "bg-[#0B151E] border-white/[0.06]"
-    : "bg-slate-50 border-slate-200/80";
-  const subtleText = isDark ? "text-slate-400" : "text-slate-600";
-  const highlightText = isDark ? "text-slate-200" : "text-slate-800";
+    ? "bg-zinc-900/60 border-white/10"
+    : "bg-zinc-50 border-zinc-200";
+  const dividerBorder = isDark ? "border-white/10" : "border-zinc-200";
+  const subtleText = isDark ? "text-zinc-400" : "text-zinc-600";
+  const highlightText = isDark ? "text-zinc-200" : "text-zinc-800";
+
+  const primaryCta = isDark
+    ? "bg-white text-black hover:bg-zinc-200"
+    : "bg-zinc-950 text-white hover:bg-zinc-800";
+  const secondaryCta = isDark
+    ? "bg-zinc-900 text-white border border-white/15 hover:bg-zinc-800"
+    : "bg-zinc-100 text-zinc-900 border border-zinc-200 hover:bg-zinc-200";
+
+  const iconBox = isDark
+    ? "bg-zinc-900 border-white/15 text-white"
+    : "bg-zinc-100 border-zinc-200 text-zinc-950";
+  const pillBadge = isDark
+    ? "bg-zinc-900 border-white/10 text-zinc-300"
+    : "bg-zinc-100 border-zinc-200 text-zinc-700";
 
   return (
-    <div className={`min-h-screen flex flex-col ${isDark ? "bg-[#04080F] text-slate-100" : "bg-slate-50 text-slate-900"}`}>
+    <div className={`min-h-screen flex flex-col transition-colors duration-300 ${isDark ? "bg-black text-zinc-50" : "bg-white text-zinc-950"}`}>
       <Header />
 
       {/* Main Content Area */}
@@ -277,95 +273,119 @@ export default function HomePage() {
            1. HERO SECTION
            ───────────────────────────────────────────────────────────── */}
         <section className="relative px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-6 sm:pt-12">
-          {/* Blurred Gradient Background Glow Orbs */}
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[720px] bg-gradient-to-tr from-cyan-500/15 via-teal-500/10 to-purple-600/15 rounded-full blur-3xl pointer-events-none -z-10" />
-          <div className="absolute top-1/3 -left-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
-          <div className="absolute top-1/2 -right-32 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
+          {/* Subtle Monochrome Grid & Neutral Radial Spotlight */}
+          <div
+            className="absolute inset-x-0 -top-24 h-[640px] pointer-events-none -z-10 opacity-60"
+            style={{
+              backgroundImage: isDark
+                ? "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)"
+                : "linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px)",
+              backgroundSize: "64px 64px",
+              maskImage: "radial-gradient(ellipse 70% 60% at 50% 25%, #000 30%, transparent 100%)",
+              WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 25%, #000 30%, transparent 100%)",
+            }}
+          />
+          <div
+            className={`absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[420px] rounded-full blur-3xl pointer-events-none -z-10 ${
+              isDark ? "bg-white/[0.04]" : "bg-zinc-950/[0.03]"
+            }`}
+          />
 
           <div className="text-center space-y-8 max-w-4xl mx-auto">
-            {/* Animated Social Trust Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs sm:text-sm font-extrabold tracking-wide shadow-sm animate-fade-in-up">
+            {/* Social Trust Badge */}
+            <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs sm:text-sm font-semibold tracking-wide animate-fade-in-up ${
+              isDark
+                ? "border-white/15 bg-zinc-950 text-zinc-200"
+                : "border-zinc-200 bg-zinc-50 text-zinc-800"
+            }`}>
               <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span>🚀 Trusted by 10,000+ Engineers Across India</span>
+              <span>Trusted by 10,000+ Engineers Across India</span>
             </div>
 
             {/* Large Hero Headline */}
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08]">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.06]">
               The Complete Technical <br className="hidden sm:inline" />
-              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-400 bg-clip-text text-transparent">
+              <span className={isDark ? "text-zinc-400" : "text-zinc-500"}>
                 Interview Platform
               </span>
             </h1>
 
             {/* Hero Subheadline */}
-            <p className={`text-base sm:text-xl max-w-2xl mx-auto leading-relaxed font-medium ${subtleText}`}>
+            <p className={`text-base sm:text-xl max-w-2xl mx-auto leading-relaxed font-normal ${subtleText}`}>
               Book live 1-to-1 mock interviews with verified senior engineers, receive verified ratings out of 10 across technical skills, and let companies directly connect with you based on your verified performance.
             </p>
 
             {/* 3 CTA Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
               <Link
                 href="/dashboard/candidate"
-                className="px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 font-black text-sm hover:brightness-110 transition-all flex items-center gap-2 shadow-xl shadow-cyan-500/20 hover:scale-[1.02]"
+                className={`px-7 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ${primaryCta}`}
               >
                 <VideoIcon className="h-4 w-4" /> Start Mock Interview
               </Link>
 
               <Link
                 href="/dashboard/admin"
-                className="px-7 py-4 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-extrabold text-sm hover:brightness-110 transition-all flex items-center gap-2 shadow-xl shadow-purple-500/20 hover:scale-[1.02]"
+                className={`px-7 py-3.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ${secondaryCta}`}
               >
                 <Building2 className="h-4 w-4" /> Hire Pre-Vetted Talent
               </Link>
 
               <Link
                 href="/compiler"
-                className={`px-6 py-4 rounded-2xl border text-sm font-bold transition-all flex items-center gap-2 hover:scale-[1.02] ${
-                  isDark
-                    ? "border-white/10 bg-white/5 hover:bg-white/10 text-slate-200"
-                    : "border-slate-300 bg-white hover:bg-slate-100 text-slate-800 shadow-sm"
-                }`}
+                className={`px-6 py-3.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2 ${secondaryCta}`}
               >
-                <Terminal className="h-4 w-4 text-cyan-400" /> Open Code Runner
+                <Terminal className="h-4 w-4" /> Open Code Runner
               </Link>
             </div>
 
             {/* 4 Trust Stat Pills */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-3xl mx-auto">
               {[
-                { value: "10,000+", label: "Interviews", color: "text-cyan-400" },
-                { value: "4,500+", label: "Engineers", color: "text-teal-400" },
-                { value: "120+", label: "Companies", color: "text-purple-400" },
-                { value: "88%", label: "Success Rate", color: "text-emerald-400" },
+                { value: "10,000+", label: "Interviews" },
+                { value: "4,500+", label: "Engineers" },
+                { value: "120+", label: "Companies" },
+                { value: "88%", label: "Success Rate" },
               ].map((pill, i) => (
                 <div
                   key={i}
-                  className={`p-3 rounded-2xl border text-center transition-all ${
-                    isDark ? "bg-[#080E18]/80 border-white/[0.06]" : "bg-white border-slate-200/80 shadow-sm"
+                  className={`p-3.5 rounded-2xl border text-center transition-all ${
+                    isDark ? "bg-zinc-950 border-white/10" : "bg-white border-zinc-200 shadow-xs"
                   }`}
                 >
-                  <p className={`text-lg sm:text-xl font-black ${pill.color}`}>{pill.value}</p>
-                  <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">{pill.label}</p>
+                  <p className={`text-lg sm:text-xl font-black tracking-tight ${isDark ? "text-white" : "text-zinc-950"}`}>
+                    {pill.value}
+                  </p>
+                  <p className={`text-[11px] font-semibold uppercase tracking-wider ${subtleText}`}>
+                    {pill.label}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Hero Product Preview Card */}
-          <div className="mt-14 max-w-5xl mx-auto rounded-3xl border border-cyan-500/30 p-2 sm:p-4 bg-gradient-to-b from-cyan-500/10 via-purple-500/5 to-transparent backdrop-blur-xl shadow-2xl">
+          <div className={`mt-14 max-w-5xl mx-auto rounded-3xl border p-2 sm:p-3 transition-colors ${
+            isDark
+              ? "border-white/10 bg-zinc-950/60 shadow-2xl"
+              : "border-zinc-200 bg-zinc-100/70 shadow-xl"
+          }`}>
             <div className={`rounded-2xl border overflow-hidden ${cardBg} p-5 sm:p-8 space-y-6`}>
               {/* Product Card Toolbar */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+              <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-5 ${dividerBorder}`}>
                 <div className="flex items-center gap-3.5">
-                  <div className="h-11 w-11 rounded-2xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300 font-bold shadow-inner">
+                  <div className={`h-11 w-11 rounded-xl border flex items-center justify-center font-bold ${iconBox}`}>
                     <VideoIcon className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="font-extrabold text-sm sm:text-base flex items-center gap-2">
-                      Full-Stack Technical Mock Session • Room: <span className="font-mono text-cyan-400">IF-9281-LIVE</span>
+                    <h3 className="font-bold text-sm sm:text-base flex items-center gap-2 flex-wrap">
+                      <span>Full-Stack Technical Mock Session • Room:</span>
+                      <span className={`font-mono text-xs px-2 py-0.5 rounded-md border ${pillBadge}`}>
+                        IF-9281-LIVE
+                      </span>
                     </h3>
                     <p className={`text-xs ${subtleText}`}>
                       Interviewer: Senior SDE at Tech Unicorn • Candidate: Rahul Sharma
@@ -374,12 +394,14 @@ export default function HomePage() {
                 </div>
 
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+                  <span className={`text-xs font-semibold px-3 py-1 rounded-full border flex items-center gap-1.5 ${pillBadge}`}>
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
                     Session Completed
                   </span>
-                  <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 border border-purple-500/30">
-                    🎯 88% Company Match
+                  <span className={`text-xs font-bold px-3 py-1 rounded-full border ${
+                    isDark ? "bg-white text-black border-white" : "bg-zinc-950 text-white border-zinc-950"
+                  }`}>
+                    88% Company Match
                   </span>
                 </div>
               </div>
@@ -388,13 +410,16 @@ export default function HomePage() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 {/* Left: Code Editor Preview (7 cols) */}
                 <div className={`lg:col-span-7 rounded-xl border p-4 space-y-3 font-mono text-xs ${innerBg}`}>
-                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-2 text-[11px] text-slate-400">
-                    <span className="flex items-center gap-1.5 text-cyan-400 font-bold">
+                  <div className={`flex items-center justify-between border-b pb-2 text-[11px] ${dividerBorder} ${subtleText}`}>
+                    <span className={`flex items-center gap-1.5 font-bold ${isDark ? "text-zinc-200" : "text-zinc-900"}`}>
                       <Terminal className="h-3.5 w-3.5" /> Solution.cpp • Judge0 Multi-Language Runner
                     </span>
-                    <span className="text-emerald-400 font-bold">All 3 Testcases Passed (2ms)</span>
+                    <span className={`font-bold flex items-center gap-1.5 ${isDark ? "text-emerald-400" : "text-emerald-600"}`}>
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      All 3 Testcases Passed (2ms)
+                    </span>
                   </div>
-                  <pre className={`leading-relaxed overflow-x-auto text-[11px] py-1 ${isDark ? "text-slate-300" : "text-slate-800"}`}>
+                  <pre className={`leading-relaxed overflow-x-auto text-[11px] py-1 ${isDark ? "text-zinc-300" : "text-zinc-800"}`}>
 {`// 1:1 Live Coding with Synchronized Execution
 vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
     unordered_map<int, int> lookup;
@@ -408,20 +433,28 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
     return {};
 }`}
                   </pre>
-                  <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-300 flex items-center justify-between font-mono">
+                  <div className={`p-3 rounded-lg border text-[11px] flex items-center justify-between font-mono ${
+                    isDark
+                      ? "bg-zinc-950 border-white/10 text-zinc-300"
+                      : "bg-white border-zinc-200 text-zinc-700"
+                  }`}>
                     <span>Input: [8, 9, 7, 10], Target: 17</span>
-                    <span className="font-bold">Output: [1, 0] ✓ Accepted</span>
+                    <span className={`font-bold ${isDark ? "text-emerald-400" : "text-emerald-600"}`}>
+                      Output: [1, 0] ✓ Accepted
+                    </span>
                   </div>
                 </div>
 
                 {/* Right: Verified Skill Scorecard (5 cols) */}
                 <div className={`lg:col-span-5 rounded-xl border p-4 space-y-3 ${innerBg}`}>
-                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-2">
-                    <span className="text-xs font-extrabold flex items-center gap-1.5">
-                      <Award className="h-4 w-4 text-amber-400" /> Verified Skill Scorecard
+                  <div className={`flex items-center justify-between border-b pb-2 ${dividerBorder}`}>
+                    <span className="text-xs font-bold flex items-center gap-1.5">
+                      <Award className="h-4 w-4" /> Verified Skill Scorecard
                     </span>
-                    <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">
-                      4.8 / 5.0 ⭐
+                    <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                      isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+                    }`}>
+                      4.8 / 5.0
                     </span>
                   </div>
 
@@ -435,8 +468,8 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
                     ].map((item, idx) => (
                       <div key={idx} className="flex items-center justify-between text-xs">
                         <span className={`font-medium ${highlightText}`}>{item.skill}</span>
-                        <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/30 text-amber-300 font-mono font-bold text-[11px] flex items-center gap-1">
-                          <Star className="h-2.5 w-2.5 fill-amber-300 text-amber-300" />
+                        <span className={`px-2 py-0.5 rounded-md border font-mono font-bold text-[11px] flex items-center gap-1 ${pillBadge}`}>
+                          <Star className="h-2.5 w-2.5 fill-current" />
                           {item.rating}/10
                         </span>
                       </div>
@@ -444,14 +477,21 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
                   </div>
 
                   {/* Direct hiring match status */}
-                  <div className="p-3 rounded-xl bg-purple-500/15 border border-purple-500/30 text-xs text-purple-200 space-y-1">
+                  <div className={`p-3 rounded-xl border text-xs space-y-1 ${
+                    isDark
+                      ? "bg-zinc-950 border-white/15 text-zinc-200"
+                      : "bg-white border-zinc-300 text-zinc-900"
+                  }`}>
                     <div className="flex items-center justify-between font-bold">
-                      <span className="flex items-center gap-1 text-purple-300">
+                      <span className="flex items-center gap-1">
                         <Sparkles className="h-3.5 w-3.5" /> High Match (88% ≥ 70%)
                       </span>
-                      <span className="text-[10px] uppercase font-black text-emerald-400">Direct Invite Sent</span>
+                      <span className={`text-[10px] uppercase font-bold flex items-center gap-1 ${isDark ? "text-emerald-400" : "text-emerald-600"}`}>
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                        Direct Invite Sent
+                      </span>
                     </div>
-                    <p className={`text-[10.5px] leading-snug ${isDark ? "text-slate-300" : "text-slate-700"}`}>
+                    <p className={`text-[11px] leading-snug ${subtleText}`}>
                       PhonePe directly connected with Rahul for Senior SDE Role with ₹24 - ₹32 LPA package.
                     </p>
                   </div>
@@ -466,8 +506,8 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
            ───────────────────────────────────────────────────────────── */}
         <section className="relative px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="text-center space-y-2 mb-8">
-            <p className="text-xs font-black tracking-widest text-slate-400 uppercase">
-              Engineers from Top Tech Companies Interview & Hire on InterviewFlow
+            <p className={`text-xs font-bold tracking-widest uppercase ${subtleText}`}>
+              Engineers from Top Tech Companies Interview &amp; Hire on InterviewFlow
             </p>
           </div>
 
@@ -482,14 +522,14 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
                   key={index}
                   className={`flex items-center gap-3 px-5 py-2.5 rounded-2xl border transition-all shrink-0 ${
                     isDark
-                      ? "bg-[#080E18] border-white/[0.08] text-slate-300 hover:border-cyan-500/40 hover:text-white"
-                      : "bg-white border-slate-200 text-slate-700 shadow-sm hover:border-cyan-500/40 hover:text-slate-900"
+                      ? "bg-zinc-950 border-white/10 text-zinc-300 hover:border-white/30 hover:text-white"
+                      : "bg-white border-zinc-200 text-zinc-700 shadow-xs hover:border-zinc-400 hover:text-zinc-950"
                   }`}
                 >
-                  <span className="h-6 w-6 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center font-black text-xs">
+                  <span className={`h-6 w-6 rounded-lg border flex items-center justify-center font-black text-xs ${iconBox}`}>
                     {company.symbol}
                   </span>
-                  <span className="font-extrabold text-sm tracking-tight">{company.name}</span>
+                  <span className="font-bold text-sm tracking-tight">{company.name}</span>
                 </div>
               ))}
             </div>
@@ -499,7 +539,7 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
         {/* ─────────────────────────────────────────────────────────────
            3. HOW IT WORKS (4-STEP PIPELINE)
            ───────────────────────────────────────────────────────────── */}
-        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+        <section id="why" className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <span className="if-section-label">
               The Modern Hiring Pipeline
@@ -518,25 +558,23 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
               return (
                 <div
                   key={idx}
-                  className={`p-7 rounded-3xl border flex flex-col justify-between space-y-5 relative overflow-hidden group hover:scale-[1.02] transition-all duration-300 ${cardBg}`}
+                  className={`p-7 rounded-2xl border flex flex-col justify-between space-y-5 relative overflow-hidden group transition-all duration-200 ${cardBg}`}
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-3xl font-black text-slate-500/70 font-mono">
+                      <span className={`text-3xl font-black font-mono ${isDark ? "text-zinc-600" : "text-zinc-300"}`}>
                         {item.step}
                       </span>
-                      <span className={`text-[10px] font-extrabold px-3 py-1 rounded-full border uppercase ${
-                        isDark ? "bg-white/5 border-white/10 text-slate-300" : "bg-slate-100 border-slate-200 text-slate-700"
-                      }`}>
+                      <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full border uppercase tracking-wider ${pillBadge}`}>
                         {item.tag}
                       </span>
                     </div>
 
-                    <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-cyan-500/20 to-teal-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shadow-md">
-                      <Icon className="h-6 w-6" />
+                    <div className={`h-11 w-11 rounded-xl border flex items-center justify-center ${iconBox}`}>
+                      <Icon className="h-5 w-5" />
                     </div>
 
-                    <h3 className="text-lg font-black tracking-tight group-hover:text-cyan-400 transition-colors">
+                    <h3 className="text-lg font-bold tracking-tight">
                       {item.title}
                     </h3>
 
@@ -545,7 +583,7 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-white/[0.08] flex items-center text-xs font-bold text-cyan-400 gap-1">
+                  <div className={`pt-3 border-t flex items-center text-xs font-semibold gap-1 ${dividerBorder} ${isDark ? "text-zinc-300 group-hover:text-white" : "text-zinc-700 group-hover:text-zinc-950"}`}>
                     Explore Step <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
@@ -557,7 +595,7 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
         {/* ─────────────────────────────────────────────────────────────
            4. FEATURES GRID (6-FEATURE BENTO GRID)
            ───────────────────────────────────────────────────────────── */}
-        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+        <section id="features" className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <span className="if-section-label">
               Industry-Standard Capabilities
@@ -576,22 +614,19 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
               return (
                 <div
                   key={idx}
-                  className={`p-7 rounded-3xl border flex flex-col justify-between space-y-6 relative overflow-hidden group hover:scale-[1.02] transition-all duration-300 ${cardBg}`}
+                  className={`p-7 rounded-2xl border flex flex-col justify-between space-y-6 relative overflow-hidden group transition-all duration-200 ${cardBg}`}
                 >
-                  {/* Subtle Top Gradient Accent */}
-                  <div className={`absolute top-0 left-0 right-0 h-32 bg-gradient-to-b ${feature.gradient} pointer-events-none`} />
-
                   <div className="space-y-4 relative z-10">
                     <div className="flex items-center justify-between">
-                      <div className="h-12 w-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shadow-inner">
-                        <Icon className={`h-6 w-6 ${feature.accent}`} />
+                      <div className={`h-11 w-11 rounded-xl border flex items-center justify-center ${iconBox}`}>
+                        <Icon className="h-5 w-5" />
                       </div>
-                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                      <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${pillBadge}`}>
                         {feature.badge}
                       </span>
                     </div>
 
-                    <h3 className="text-xl font-black tracking-tight group-hover:text-cyan-400 transition-colors">
+                    <h3 className="text-xl font-bold tracking-tight">
                       {feature.title}
                     </h3>
 
@@ -600,7 +635,7 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-white/[0.08] flex items-center text-xs font-bold text-cyan-400 gap-1.5 relative z-10">
+                  <div className={`pt-4 border-t flex items-center text-xs font-semibold gap-1.5 relative z-10 ${dividerBorder} ${isDark ? "text-zinc-300 group-hover:text-white" : "text-zinc-700 group-hover:text-zinc-950"}`}>
                     Learn more about {feature.title} <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
@@ -629,13 +664,17 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
             {ROLE_PORTALS.map((portal, idx) => (
               <div
                 key={idx}
-                className={`p-8 rounded-3xl border flex flex-col justify-between space-y-8 hover:scale-[1.02] transition-all duration-300 ${cardBg} ${portal.border}`}
+                className={`p-8 rounded-2xl border flex flex-col justify-between space-y-8 transition-all duration-200 ${cardBg} ${
+                  portal.featured
+                    ? isDark
+                      ? "border-white/25"
+                      : "border-zinc-950"
+                    : ""
+                }`}
               >
                 <div className="space-y-5">
                   <div className="flex items-center justify-between">
-                    <span className={`text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full border ${
-                      isDark ? "bg-white/5 border-white/10 text-slate-300" : "bg-slate-100 border-slate-200 text-slate-800"
-                    }`}>
+                    <span className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${pillBadge}`}>
                       {portal.role}
                     </span>
                   </div>
@@ -648,17 +687,19 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
                   <ul className="space-y-3 pt-2">
                     {portal.bullets.map((bullet, bIdx) => (
                       <li key={bIdx} className={`text-xs sm:text-sm flex items-start gap-2.5 ${highlightText}`}>
-                        <Check className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
+                        <Check className={`h-4 w-4 shrink-0 mt-0.5 ${isDark ? "text-white" : "text-zinc-950"}`} />
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-white/[0.08]">
+                <div className={`pt-4 border-t ${dividerBorder}`}>
                   <Link
                     href={portal.link}
-                    className={`w-full py-3.5 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md ${portal.btnColor}`}
+                    className={`w-full py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+                      portal.featured ? primaryCta : secondaryCta
+                    }`}
                   >
                     Enter {portal.cta} <ArrowRight className="h-4 w-4" />
                   </Link>
@@ -686,101 +727,101 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             {/* Free Tier */}
-            <div className={`p-8 rounded-3xl border flex flex-col justify-between space-y-8 hover:scale-[1.02] transition-all duration-300 ${cardBg}`}>
+            <div className={`p-8 rounded-2xl border flex flex-col justify-between space-y-8 transition-all duration-200 ${cardBg}`}>
               <div className="space-y-5">
-                <span className="text-xs font-black uppercase text-cyan-400 tracking-wider">Free Starter</span>
+                <span className={`text-xs font-bold uppercase tracking-wider ${subtleText}`}>Free Starter</span>
                 <div className="flex items-baseline gap-1.5">
-                  <RupeeIcon className="h-7 w-7 text-cyan-400" />
-                  <span className="text-4xl sm:text-5xl font-black">0</span>
-                  <span className={`text-xs font-bold ${subtleText}`}>/ forever</span>
+                  <RupeeIcon className="h-7 w-7" />
+                  <span className="text-4xl sm:text-5xl font-black tracking-tight">0</span>
+                  <span className={`text-xs font-semibold ${subtleText}`}>/ forever</span>
                 </div>
                 <p className={`text-xs sm:text-sm leading-relaxed ${subtleText}`}>
                   Perfect for exploring curated DSA questions and peer problem-solving without payment.
                 </p>
 
                 <ul className="space-y-3 pt-3 text-xs sm:text-sm">
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-cyan-400" /> 1,000+ Algorithmic Questions</li>
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-cyan-400" /> In-Browser Judge0 Code Runner</li>
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-cyan-400" /> Submission Tracker &amp; Heatmap</li>
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-cyan-400" /> Public Candidate Profile</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> 1,000+ Algorithmic Questions</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> In-Browser Judge0 Code Runner</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> Submission Tracker &amp; Heatmap</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> Public Candidate Profile</li>
                 </ul>
               </div>
 
               <Link
                 href="/dashboard/candidate"
-                className={`w-full py-3.5 rounded-2xl border font-bold text-xs sm:text-sm flex items-center justify-center transition-all ${
-                  isDark
-                    ? "bg-white/5 border-white/10 hover:bg-white/10 text-white"
-                    : "bg-slate-100 border-slate-200 hover:bg-slate-200 text-slate-800"
-                }`}
+                className={`w-full py-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center transition-all ${secondaryCta}`}
               >
                 Start Practicing Free
               </Link>
             </div>
 
             {/* Pro Mock Tier (Featured) */}
-            <div className={`p-8 rounded-3xl border shadow-2xl flex flex-col justify-between space-y-8 relative overflow-hidden ${cardBg} border-cyan-400/60 bg-gradient-to-b from-cyan-500/15 via-transparent to-transparent hover:scale-[1.02] transition-all duration-300 ring-2 ring-cyan-400/20`}>
-              <div className="absolute top-5 right-5 px-3 py-1 rounded-full bg-cyan-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-md">
+            <div className={`p-8 rounded-2xl border flex flex-col justify-between space-y-8 relative overflow-hidden transition-all duration-200 ${cardBg} ${
+              isDark
+                ? "border-white/35 ring-1 ring-white/20 shadow-2xl"
+                : "border-zinc-950 ring-1 ring-zinc-950/15 shadow-xl"
+            }`}>
+              <div className={`absolute top-5 right-5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+              }`}>
                 Most Popular
               </div>
 
               <div className="space-y-5">
-                <span className="text-xs font-black uppercase text-cyan-300 tracking-wider">Verified Mock Interview</span>
+                <span className={`text-xs font-bold uppercase tracking-wider ${isDark ? "text-white" : "text-zinc-950"}`}>
+                  Verified Mock Interview
+                </span>
                 <div className="flex items-baseline gap-1.5">
-                  <RupeeIcon className="h-7 w-7 text-cyan-400" />
-                  <span className="text-4xl sm:text-5xl font-black">999</span>
-                  <span className={`text-xs font-bold ${subtleText}`}>/ 1:1 session</span>
+                  <RupeeIcon className="h-7 w-7" />
+                  <span className="text-4xl sm:text-5xl font-black tracking-tight">999</span>
+                  <span className={`text-xs font-semibold ${subtleText}`}>/ 1:1 session</span>
                 </div>
                 <p className={`text-xs sm:text-sm leading-relaxed ${subtleText}`}>
                   Full 60-minute live session with a verified FAANG or unicorn engineering interviewer.
                 </p>
 
                 <ul className="space-y-3 pt-3 text-xs sm:text-sm">
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-cyan-400" /> 1:1 Video Call with Senior Engineer</li>
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-cyan-400" /> Live Monaco Collaborative Coding</li>
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-cyan-400" /> Detailed 1–10 Skill Evaluation Form</li>
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-cyan-400" /> Direct 70%+ Company Match Activation</li>
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-cyan-400" /> Direct Recruiter Connection Inbox</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> 1:1 Video Call with Senior Engineer</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> Live Monaco Collaborative Coding</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> Detailed 1–10 Skill Evaluation Form</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> Direct 70%+ Company Match Activation</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> Direct Recruiter Connection Inbox</li>
                 </ul>
               </div>
 
               <Link
                 href="/dashboard/candidate"
-                className="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-teal-400 hover:brightness-110 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xl shadow-cyan-500/25 transition-all"
+                className={`w-full py-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${primaryCta}`}
               >
                 Book 1:1 Session Now <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
 
             {/* Enterprise Recruiter Tier */}
-            <div className={`p-8 rounded-3xl border flex flex-col justify-between space-y-8 hover:scale-[1.02] transition-all duration-300 ${cardBg}`}>
+            <div className={`p-8 rounded-2xl border flex flex-col justify-between space-y-8 transition-all duration-200 ${cardBg}`}>
               <div className="space-y-5">
-                <span className="text-xs font-black uppercase text-purple-400 tracking-wider">Company Recruiter</span>
+                <span className={`text-xs font-bold uppercase tracking-wider ${subtleText}`}>Company Recruiter</span>
                 <div className="flex items-baseline gap-1.5">
-                  <RupeeIcon className="h-7 w-7 text-purple-400" />
-                  <span className="text-4xl sm:text-5xl font-black">14,999</span>
-                  <span className={`text-xs font-bold ${subtleText}`}>/ month</span>
+                  <RupeeIcon className="h-7 w-7" />
+                  <span className="text-4xl sm:text-5xl font-black tracking-tight">14,999</span>
+                  <span className={`text-xs font-semibold ${subtleText}`}>/ month</span>
                 </div>
                 <p className={`text-xs sm:text-sm leading-relaxed ${subtleText}`}>
                   Unlimited direct outreach to candidates scoring ≥ 70% in your required engineering skills.
                 </p>
 
                 <ul className="space-y-3 pt-3 text-xs sm:text-sm">
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-purple-400" /> Post Unlimited Job Vacancies</li>
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-purple-400" /> Custom Rate Skills (1 to 10 points)</li>
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-purple-400" /> Custom Match Percentage (60%–90%)</li>
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-purple-400" /> Unlimited Direct Candidate Invites</li>
-                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 text-purple-400" /> Zero Agency / Placement Commission</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> Post Unlimited Job Vacancies</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> Custom Rate Skills (1 to 10 points)</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> Custom Match Percentage (60%–90%)</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> Unlimited Direct Candidate Invites</li>
+                  <li className={`flex items-center gap-2.5 ${highlightText}`}><Check className="h-4 w-4 shrink-0" /> Zero Agency / Placement Commission</li>
                 </ul>
               </div>
 
               <Link
                 href="/dashboard/admin"
-                className={`w-full py-3.5 rounded-2xl border font-bold text-xs sm:text-sm flex items-center justify-center transition-all ${
-                  isDark
-                    ? "bg-purple-500/20 border-purple-500/40 hover:bg-purple-500/30 text-purple-200"
-                    : "bg-purple-50 border-purple-200 hover:bg-purple-100 text-purple-800"
-                }`}
+                className={`w-full py-3.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center transition-all ${secondaryCta}`}
               >
                 Access Recruiter Portal
               </Link>
@@ -791,7 +832,7 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
         {/* ─────────────────────────────────────────────────────────────
            7. TESTIMONIALS SECTION
            ───────────────────────────────────────────────────────────── */}
-        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+        <section id="testimonials" className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <span className="if-section-label">
               Real Engineer Experiences
@@ -808,28 +849,32 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
             {TESTIMONIALS.map((t, idx) => (
               <div
                 key={idx}
-                className={`p-8 rounded-3xl border flex flex-col justify-between space-y-6 hover:scale-[1.02] transition-all duration-300 ${cardBg}`}
+                className={`p-8 rounded-2xl border flex flex-col justify-between space-y-6 transition-all duration-200 ${cardBg}`}
               >
                 <div className="space-y-4">
                   {/* Star Rating */}
-                  <div className="flex items-center gap-1 text-amber-400">
+                  <div className={`flex items-center gap-1 ${isDark ? "text-zinc-200" : "text-zinc-900"}`}>
                     {[...Array(t.stars)].map((_, sIdx) => (
-                      <Star key={sIdx} className="h-4 w-4 fill-amber-400" />
+                      <Star key={sIdx} className="h-4 w-4 fill-current" />
                     ))}
                   </div>
 
-                  <p className={`text-sm sm:text-base leading-relaxed italic ${isDark ? "text-slate-300" : "text-slate-700"}`}>
+                  <p className={`text-sm sm:text-base leading-relaxed italic ${isDark ? "text-zinc-300" : "text-zinc-700"}`}>
                     &ldquo;{t.text}&rdquo;
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3.5 pt-4 border-t border-white/[0.08]">
-                  <div className={`h-11 w-11 rounded-2xl bg-gradient-to-tr ${t.gradient} text-white font-black text-sm flex items-center justify-center shadow-md`}>
+                <div className={`flex items-center gap-3.5 pt-4 border-t ${dividerBorder}`}>
+                  <div className={`h-11 w-11 rounded-xl font-black text-sm flex items-center justify-center ${
+                    isDark ? "bg-white text-black" : "bg-zinc-950 text-white"
+                  }`}>
                     {t.initials}
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-sm">{t.name}</h4>
-                    <p className={`text-xs ${subtleText}`}>{t.role} • <span className="font-semibold text-cyan-400">{t.company}</span></p>
+                    <h4 className="font-bold text-sm">{t.name}</h4>
+                    <p className={`text-xs ${subtleText}`}>
+                      {t.role} • <span className={`font-semibold ${isDark ? "text-zinc-200" : "text-zinc-900"}`}>{t.company}</span>
+                    </p>
                   </div>
                 </div>
               </div>
@@ -841,22 +886,22 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
            8. FINAL CALL TO ACTION (FULL BANNER)
            ───────────────────────────────────────────────────────────── */}
         <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="relative rounded-3xl border border-cyan-500/30 p-8 sm:p-16 bg-gradient-to-r from-cyan-500/15 via-teal-500/10 to-purple-600/15 backdrop-blur-xl text-center space-y-8 overflow-hidden shadow-2xl">
-            {/* Ambient Background Glow in Final CTA */}
-            <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
-
+          <div className={`relative rounded-3xl border p-8 sm:p-16 text-center space-y-8 overflow-hidden ${
+            isDark
+              ? "bg-zinc-950 border-white/15 shadow-2xl"
+              : "bg-zinc-50 border-zinc-200 shadow-sm"
+          }`}>
             <div className="relative z-10 max-w-3xl mx-auto space-y-4">
               <span className="if-section-label">
                 Start Today
               </span>
               <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight">
                 Ready to Accelerate Your <br className="hidden sm:inline" />
-                <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-400 bg-clip-text text-transparent">
+                <span className={isDark ? "text-zinc-400" : "text-zinc-500"}>
                   Engineering Career?
                 </span>
               </h2>
-              <p className={`text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto ${isDark ? "text-slate-300" : "text-slate-700"}`}>
+              <p className={`text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto ${subtleText}`}>
                 Join thousands of software engineers practicing with verified experts and getting directly recruited by fast-growing engineering teams.
               </p>
             </div>
@@ -864,17 +909,13 @@ vector<int> findMatchingPairs(vector<int>& skills, int targetScore) {
             <div className="relative z-10 flex flex-wrap items-center justify-center gap-4 pt-2">
               <Link
                 href="/dashboard/candidate"
-                className="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 font-black text-sm hover:brightness-110 transition-all shadow-xl shadow-cyan-500/25 hover:scale-[1.02] flex items-center gap-2"
+                className={`px-8 py-4 rounded-xl font-bold text-sm transition-all flex items-center gap-2 ${primaryCta}`}
               >
                 Get Started as Candidate <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/dashboard/admin"
-                className={`px-8 py-4 rounded-2xl border font-extrabold text-sm transition-all hover:scale-[1.02] ${
-                  isDark
-                    ? "bg-white/5 border-white/15 text-white hover:bg-white/10"
-                    : "bg-white border-slate-300 text-slate-800 hover:bg-slate-100 shadow-sm"
-                }`}
+                className={`px-8 py-4 rounded-xl font-bold text-sm transition-all ${secondaryCta}`}
               >
                 Employer Portal
               </Link>

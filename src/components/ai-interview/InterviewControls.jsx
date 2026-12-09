@@ -9,7 +9,6 @@ import {
   Volume2,
   VolumeX,
   MessageSquare,
-  Settings,
   PhoneOff,
   CheckCircle,
 } from "lucide-react";
@@ -17,7 +16,7 @@ import {
 /**
  * InterviewControls
  * Floating bottom action bar matching reference UI design:
- * - Centered dock with rounded dark pill buttons: Mute, Camera, Transcript, Speaker, Settings
+ * - Centered dock with rounded pill buttons: Mute, Camera, Type Answer, Speaker, Submit Answer
  * - Prominent Red Pill button on the right: End Interview
  */
 export default function InterviewControls({
@@ -36,7 +35,12 @@ export default function InterviewControls({
   onEndInterview,
   onToggleTextInput,
   isTextModeOpen = false,
+  isDark = true,
 }) {
+  const neutralBtn = isDark
+    ? "bg-zinc-950 border-white/15 text-zinc-200 hover:border-white/30 hover:bg-zinc-900"
+    : "bg-white border-zinc-200 text-zinc-900 hover:border-zinc-400 hover:bg-zinc-100 shadow-xs";
+
   return (
     <div className="w-full flex flex-wrap items-center justify-center gap-2.5 py-1.5 shrink-0 select-none">
       {/* ── Mute Button ── */}
@@ -45,12 +49,14 @@ export default function InterviewControls({
         onClick={onToggleMic}
         className={`h-10 px-3.5 rounded-xl flex items-center gap-2 border text-xs font-medium transition-all active:scale-95 cursor-pointer ${
           micMuted
-            ? "bg-rose-500/20 border-rose-500/50 text-rose-300"
-            : "bg-[#141824] border-slate-800/80 text-slate-200 hover:border-slate-700 hover:bg-[#1a2030]"
+            ? isDark
+              ? "bg-red-500/15 border-red-500/40 text-red-300"
+              : "bg-red-50 border-red-300 text-red-700"
+            : neutralBtn
         }`}
         title={micMuted ? "Unmute Microphone" : "Mute Microphone"}
       >
-        {micMuted ? <MicOff className="w-4 h-4 text-rose-400" /> : <Mic className="w-4 h-4" />}
+        {micMuted ? <MicOff className="w-4 h-4 text-red-500" /> : <Mic className="w-4 h-4" />}
         <span>{micMuted ? "Unmute" : "Mute"}</span>
       </button>
 
@@ -60,12 +66,14 @@ export default function InterviewControls({
         onClick={onToggleCamera}
         className={`h-10 px-3.5 rounded-xl flex items-center gap-2 border text-xs font-medium transition-all active:scale-95 cursor-pointer ${
           cameraOff
-            ? "bg-rose-500/20 border-rose-500/50 text-rose-300"
-            : "bg-[#141824] border-slate-800/80 text-slate-200 hover:border-slate-700 hover:bg-[#1a2030]"
+            ? isDark
+              ? "bg-red-500/15 border-red-500/40 text-red-300"
+              : "bg-red-50 border-red-300 text-red-700"
+            : neutralBtn
         }`}
         title={cameraOff ? "Turn Camera On" : "Turn Camera Off"}
       >
-        {cameraOff ? <VideoOff className="w-4 h-4 text-rose-400" /> : <Video className="w-4 h-4" />}
+        {cameraOff ? <VideoOff className="w-4 h-4 text-red-500" /> : <Video className="w-4 h-4" />}
         <span>Camera</span>
       </button>
 
@@ -75,8 +83,10 @@ export default function InterviewControls({
         onClick={onToggleTextInput}
         className={`h-10 px-3.5 rounded-xl flex items-center gap-2 border text-xs font-medium transition-all active:scale-95 cursor-pointer ${
           isTextModeOpen
-            ? "bg-purple-600/30 border-purple-500/50 text-purple-200"
-            : "bg-[#141824] border-slate-800/80 text-slate-200 hover:border-slate-700 hover:bg-[#1a2030]"
+            ? isDark
+              ? "bg-white border-white text-black font-semibold"
+              : "bg-zinc-950 border-zinc-950 text-white font-semibold"
+            : neutralBtn
         }`}
         title="Type your answer"
       >
@@ -90,12 +100,14 @@ export default function InterviewControls({
         onClick={onToggleSpeaker}
         className={`h-10 px-3.5 rounded-xl flex items-center gap-2 border text-xs font-medium transition-all active:scale-95 cursor-pointer ${
           speakerMuted
-            ? "bg-amber-500/20 border-amber-500/50 text-amber-300"
-            : "bg-[#141824] border-slate-800/80 text-slate-200 hover:border-slate-700 hover:bg-[#1a2030]"
+            ? isDark
+              ? "bg-amber-500/15 border-amber-500/40 text-amber-300"
+              : "bg-amber-50 border-amber-300 text-amber-800"
+            : neutralBtn
         }`}
         title={speakerMuted ? "Unmute AI Voice" : "Mute AI Voice"}
       >
-        {speakerMuted ? <VolumeX className="w-4 h-4 text-amber-400" /> : <Volume2 className="w-4 h-4" />}
+        {speakerMuted ? <VolumeX className="w-4 h-4 text-amber-500" /> : <Volume2 className="w-4 h-4" />}
         <span>Speaker</span>
       </button>
 
@@ -105,11 +117,19 @@ export default function InterviewControls({
           type="button"
           onClick={onFinishAnswer}
           disabled={isEvaluating}
-          className="h-10 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+          className={`h-10 px-4 rounded-xl font-bold text-xs flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50 cursor-pointer ${
+            isDark
+              ? "bg-white hover:bg-zinc-200 text-black"
+              : "bg-zinc-950 hover:bg-zinc-800 text-white"
+          }`}
         >
           {isEvaluating ? (
             <>
-              <span className="w-3.5 h-3.5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+              <span
+                className={`w-3.5 h-3.5 border-2 border-t-transparent rounded-full animate-spin ${
+                  isDark ? "border-black" : "border-white"
+                }`}
+              />
               <span>Evaluating...</span>
             </>
           ) : (
@@ -121,11 +141,11 @@ export default function InterviewControls({
         </button>
       )}
 
-      {/* ── End Interview Button ── */}
+      {/* ── End Interview Button (semantic red) ── */}
       <button
         type="button"
         onClick={onEndInterview}
-        className="h-10 px-4 rounded-xl bg-[#ea4335] hover:bg-[#d9382b] text-white font-semibold text-xs flex items-center gap-2 transition-all active:scale-95 cursor-pointer"
+        className="h-10 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-xs flex items-center gap-2 transition-all active:scale-95 cursor-pointer"
         title="End Interview"
       >
         <PhoneOff className="w-4 h-4" />
